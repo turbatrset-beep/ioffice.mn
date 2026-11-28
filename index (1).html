@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOffice.mn — Улаанбаатарын оффисын зах зээл</title>
+<meta name="description" content="Улаанбаатар хотын түрээс, худалдааны оффисын баталгаажсан сул талбай, зэрэглэл, үнийн мэдээлэл. 7 хоног бүрийн мэдээ, сарын тойм, улирлын тайлан.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230c2552'/%3E%3Cstop offset='1' stop-color='%231f5fe0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='11' fill='url(%23g)'/%3E%3Cpath d='M7.5 24 24 8.5 40.5 24' fill='none' stroke='%23fff' stroke-width='6.5' stroke-linecap='square'/%3E%3Crect x='11.5' y='26' width='6' height='15' fill='%23fff'/%3E%3Ccircle cx='29' cy='33.5' r='5.2' fill='none' stroke='%23f2d391' stroke-width='4.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#050f24;--navy-900:#081a3a;--navy-800:#0c2552;--navy-700:#133672;
+  --blue:#1f5fe0;--blue-2:#3b82f6;--sky:#8cc8ff;--gold:#d6aa55;--gold-2:#f2d391;
+  --bur:#1f5fe0;--bur-d:#1747b0;--bur-l:#e8f0fe;
+  --cream:#f2f6fc;--cream2:#e6edf7;--paper:#fff;
+  --ink:#0e1a2f;--gra:#33415a;--mut:#64748b;--line:#e1e8f2;--field:#cdd7e5;
+  --ok:#0f7a55;--okbg:#e2f4ec;--warn:#93630a;--warnbg:#fdf3dc;--bad:#c2334d;--badbg:#fde8ec;
+  --r:16px;
+  --grad:linear-gradient(135deg,#081a3a 0%,#0c2552 45%,#1f5fe0 100%);
+  --grad-blue:linear-gradient(135deg,#1f5fe0 0%,#3b82f6 100%);
+  --grad-gold:linear-gradient(135deg,#f2d391 0%,#d6aa55 100%);
+  --shadow:0 1px 2px rgba(8,26,58,.06),0 18px 40px -18px rgba(8,26,58,.28);
+  --khee:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M0 25H28M5 25V5h18v14H11V11h6' fill='none' stroke='%23d6aa55' stroke-width='2'/%3E%3C/svg%3E");
+  --dots:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.4px) 0 0/22px 22px;
+  --head:"Montserrat",Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);line-height:1.18;margin:0 0 .45em;color:var(--ink);letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+a{color:var(--blue)}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.ic-lg{width:24px;height:24px}
+
+/* --- top --- */
+.testbar{background:var(--navy-950);color:#c7d3e8;font-size:12px;text-align:center;padding:6px 16px;border-bottom:1px solid rgba(214,170,85,.25)}
+.testbar b{color:var(--gold-2);letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:30;background:rgba(5,15,36,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px var(--head);color:#fff;text-decoration:none;white-space:nowrap;letter-spacing:-.02em}
+.logo .mark{width:42px;height:42px;display:block;flex:none;filter:drop-shadow(0 6px 12px rgba(31,95,224,.45))}
+.logo span{color:var(--gold-2)}
+.logo b{font-weight:800}
+nav{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;align-items:center;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:#c9d5ea;text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:8px}
+nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+nav a.nav-cta{background:var(--grad-gold);color:#1d1606;font-weight:700;margin-left:6px}
+nav a.nav-cta:hover{background:var(--grad-gold);filter:brightness(1.05)}
+nav a.nav-admin{color:#8193b3}
+@media(max-width:820px){.nav{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 16px}nav{width:100%}nav a{padding:6px 10px}}
+
+/* --- hero --- */
+.hero{position:relative;color:#fff;padding:64px 0 56px;overflow:hidden;
+  background:linear-gradient(110deg,rgba(5,15,36,.97) 0%,rgba(8,26,58,.92) 38%,rgba(19,54,114,.72) 68%,rgba(31,95,224,.45) 100%),
+  url("https://images.unsplash.com/photo-1684814833784-c9c8cdba1d20?auto=format&fit=crop&w=2000&q=70") center 40%/cover,var(--navy-900)}
+.hero:before{content:"";position:absolute;inset:0;background:var(--dots);-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 65%);mask-image:linear-gradient(90deg,#000 0%,transparent 65%);pointer-events:none}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;background:var(--khee) repeat-x;opacity:.45}
+.glow{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.35),transparent 65%);right:-140px;top:-180px;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:40px;align-items:center;margin-bottom:34px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:24px}}
+.hero h1{font-size:clamp(30px,4.8vw,54px);font-weight:800;color:#fff;margin-bottom:16px;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#c9d5ea;font-size:17.5px;max-width:600px;margin:0}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:var(--gold-2);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.live h3{color:#fff;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.live-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.live-item{background:rgba(5,15,36,.35);border-radius:12px;padding:12px}
+.live-item .v{font:800 22px var(--head);color:#fff}
+.live-item .l{font-size:12px;color:#a9b9d6;display:flex;gap:6px;align-items:center}
+.live-item .l .ic{width:14px;height:14px;color:var(--sky)}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.2);display:inline-block}
+
+/* --- search card --- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.search{color:var(--ink);padding:22px 24px;border:0;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.search-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;border-radius:12px;padding:4px;background:var(--cream2)}
+.seg button{border:0;background:none;padding:9px 20px;border-radius:9px;font:600 14px Inter,sans-serif;color:var(--gra);cursor:pointer;display:flex;gap:7px;align-items:center}
+.seg button.on{background:var(--grad);color:#fff;box-shadow:0 6px 14px -6px rgba(8,26,58,.6)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.01em}
+label .lt{display:flex;align-items:center;gap:6px}
+label .lt .ic{width:14px;height:14px;color:var(--blue)}
+label.inline{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--ink);font-weight:500}
+select,input,textarea{font:15px Inter,sans-serif;padding:11px 12px;border:1px solid var(--field);border-radius:10px;background:#fff;color:var(--ink);width:100%;transition:border-color .15s,box-shadow .15s}
+input[type=radio],input[type=checkbox]{width:auto}
+select:focus,input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,95,224,.15)}
+.grade-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.grade-row .lbl{font-size:12px;font-weight:600;color:var(--mut);display:flex;gap:6px;align-items:center}
+.grade-row .lbl .ic{width:14px;height:14px;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--field);background:#fff;border-radius:10px;padding:7px 14px;font:700 14px var(--head);cursor:pointer;color:var(--gra);min-width:50px;transition:.15s}
+.chip:hover{border-color:var(--blue)}
+.chip.on{background:var(--grad);border-color:transparent;color:#fff}
+.link{background:none;border:0;color:var(--blue);cursor:pointer;font:600 13.5px Inter,sans-serif;padding:0;display:inline-flex;gap:6px;align-items:center}
+.link:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 18px;font:600 14.5px Inter,sans-serif;cursor:pointer;border:1px solid transparent;text-decoration:none;line-height:1.2;transition:transform .12s,box-shadow .15s,filter .15s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--grad-blue);color:#fff;box-shadow:0 10px 22px -10px rgba(31,95,224,.8)}
+.btn-primary:hover{filter:brightness(1.07)}
+.btn-dark{background:var(--grad);color:#fff;box-shadow:0 10px 22px -10px rgba(8,26,58,.8)}
+.btn-gold{background:var(--grad-gold);color:#1d1606;box-shadow:0 10px 22px -10px rgba(214,170,85,.9)}
+.btn-ghost{background:#fff;border-color:var(--field);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn-lg{padding:15px 30px;font-size:16px;width:100%}
+.btn-block{width:100%}
+.btn-sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media(min-width:700px){.btn-lg{width:auto}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;color:#c9d5ea;font-size:13.5px}
+.trust span{display:flex;gap:8px;align-items:center}
+.trust .ic{color:var(--gold-2)}
+
+/* --- results --- */
+.results{padding:40px 16px 12px}
+.res-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.crumbs{margin:0;color:var(--gra);font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.res-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+@media(max-width:900px){.res-grid{grid-template-columns:1fr}}
+.count-card{position:relative;overflow:hidden}
+.count-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--grad)}
+.bignum{font:800 68px var(--head);line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0 10px}
+.stat{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border-radius:12px;padding:12px}
+.stat .ico{width:34px;height:34px;border-radius:9px;background:#fff;display:grid;place-items:center;color:var(--blue);flex:none;box-shadow:0 2px 6px -2px rgba(8,26,58,.15)}
+.stat small{display:block;color:var(--mut);font-size:12px}
+.stat b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.pkg{padding:0;overflow:hidden;border:0;background:var(--navy-900);color:#fff}
+.pkg-top{position:relative;padding:22px;background:linear-gradient(160deg,rgba(8,26,58,.65),rgba(8,26,58,.97)),url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=60") center/cover}
+.pkg-top:after{content:"";position:absolute;inset:0;background:var(--dots);opacity:.6;pointer-events:none}
+.pkg .eyebrow{color:var(--gold-2)}
+.pkg .price{font:800 38px var(--head);color:#fff;position:relative}
+.pkg .note{color:#a9b9d6}
+.pkg-body{padding:18px 22px 22px}
+.incl{list-style:none;padding:0;margin:0 0 18px;font-size:13.5px;color:#dbe4f3}
+.incl li{padding:7px 0;display:flex;gap:10px;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.incl li .ic{width:16px;height:16px;color:var(--gold-2)}
+.tag-demo{display:inline-flex;align-items:center;gap:5px;background:var(--warnbg);color:var(--warn);font:700 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:6px;border:1px solid #f0d9a4;white-space:nowrap}
+.empty{text-align:center;padding:40px 20px}
+.empty .bigico{width:64px;height:64px;border-radius:50%;background:var(--bur-l);color:var(--blue);display:grid;place-items:center;margin:0 auto 12px}
+
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.data{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+table.data th{text-align:left;font-weight:700;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;background:var(--cream);border-bottom:1px solid var(--line);padding:10px;white-space:nowrap}
+table.data td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+table.data tbody tr:hover td{background:#fafcff}
+table.data .num{text-align:right;white-space:nowrap}
+.masked{color:var(--mut);letter-spacing:.1em;filter:blur(.3px)}
+
+/* --- sections --- */
+section.section{padding:76px 0;position:relative}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gridbg{background-color:var(--cream);background-image:linear-gradient(rgba(19,54,114,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(19,54,114,.05) 1px,transparent 1px);background-size:44px 44px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head p.sub{color:var(--mut);margin:0;max-width:620px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;color:var(--blue);margin:0 0 10px}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--grad-gold);border-radius:2px}
+.dark{background:var(--grad);color:#fff;overflow:hidden}
+.dark:before{content:"";position:absolute;inset:0;background:var(--dots);opacity:.8;pointer-events:none}
+.dark:after{content:"";position:absolute;left:0;right:0;top:0;height:28px;background:var(--khee) repeat-x;opacity:.35;transform:scaleY(-1)}
+.dark .wrap{position:relative;z-index:1}
+.dark h2,.dark h3{color:#fff}
+.dark .eyebrow{color:var(--gold-2)}
+.dark .sub{color:#b9c7df!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+
+.feature{padding:0;overflow:hidden}
+.feature-head{background:var(--grad);color:#fff;padding:20px 22px;position:relative}
+.feature-head:after{content:"";position:absolute;inset:0;background:var(--dots);opacity:.7;pointer-events:none}
+.feature-head h3{color:#fff;margin:4px 0 0;position:relative}
+.feature-head .eyebrow{color:var(--gold-2);margin:0;position:relative}
+.feature-body{padding:6px 22px 22px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:700px){.kpis.k4{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--cream);border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+.kpi .l{font-size:12px;color:var(--mut);font-weight:600;display:flex;gap:6px;align-items:center}
+.kpi .l .ic{width:14px;height:14px;color:var(--blue)}
+.kpi .v{font:800 21px var(--head);font-variant-numeric:tabular-nums;margin:2px 0}
+.kpi .m{font-size:11.5px;color:var(--mut)}
+.up{color:var(--ok);font-weight:700}.down{color:var(--bad);font-weight:700}
+.tabs{display:flex;gap:4px;margin-bottom:14px;overflow-x:auto;background:var(--cream);padding:4px;border-radius:12px}
+.tabs button{background:none;border:0;padding:9px 14px;font:600 13.5px Inter,sans-serif;color:var(--mut);cursor:pointer;white-space:nowrap;border-radius:9px;display:flex;gap:6px;align-items:center}
+.tabs button.on{background:#fff;color:var(--navy-800);box-shadow:0 2px 8px -2px rgba(8,26,58,.2)}
+.li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.li:last-child{border-bottom:0}
+.li .t{font-weight:600;display:flex;gap:8px;align-items:center}
+.li .t .ic{color:var(--blue)}
+.li .d{font-size:12.5px;color:var(--mut)}
+.news p{margin:4px 0 0;font-size:14px;color:var(--gra)}
+.subscribe{background:var(--grad);color:#fff;border:0;position:relative;overflow:hidden}
+.subscribe:after{content:"";position:absolute;right:-40px;bottom:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(242,211,145,.35),transparent 70%)}
+.subscribe h3{color:#fff}.subscribe .eyebrow{color:var(--gold-2)}.subscribe .note{color:#b9c7df}
+.subscribe>*{position:relative;z-index:1}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{position:relative}
+.step .n{position:absolute;top:16px;right:18px;font:800 34px var(--head);color:rgba(255,255,255,.12)}
+.step .si{width:48px;height:48px;border-radius:12px;background:var(--grad-gold);color:#1d1606;display:grid;place-items:center;margin-bottom:14px;box-shadow:0 10px 22px -10px rgba(214,170,85,.9)}
+.step h3{font-size:17px}
+.step p{margin:0;color:#b9c7df;font-size:14px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:760px){.feats{grid-template-columns:1fr}}
+.feat{display:flex;gap:12px;align-items:flex-start;color:#dbe4f3;font-size:14px}
+.feat .ic{color:var(--sky);width:22px;height:22px}
+.feat b{color:#fff;display:block}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:220px 220px;gap:14px}
+.gallery figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;background:var(--grad);box-shadow:var(--shadow)}
+.gallery figure:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(0deg,rgba(5,15,36,.9),transparent);color:#fff;font-size:13px}
+.gallery figcaption b{display:block;font:700 15px var(--head)}
+@media(max-width:820px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px}.gallery figure:first-child{grid-column:span 2;grid-row:auto}}
+
+/* grades */
+.gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.gcards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.gcards{grid-template-columns:1fr}}
+.gcard{display:flex;gap:14px;align-items:flex-start}
+.gbadge{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font:800 20px var(--head);color:#fff;flex:none}
+.gcard p{margin:0;font-size:14px;color:var(--gra)}
+.gcard h3{font-size:16px;margin-bottom:4px}
+.method{margin-top:18px;display:flex;gap:14px;align-items:flex-start;background:var(--bur-l);border:1px solid #cddcfb;border-radius:var(--r);padding:16px 18px;font-size:14px;color:var(--gra)}
+.method .ic{color:var(--blue);width:22px;height:22px}
+
+/* CTA */
+.cta{position:relative;color:#fff;padding:76px 0;overflow:hidden;background:linear-gradient(100deg,rgba(5,15,36,.96) 0%,rgba(12,37,82,.88) 55%,rgba(31,95,224,.6) 100%),url("https://images.unsplash.com/photo-1653380550474-56f0b47da4cf?auto=format&fit=crop&w=2000&q=65") center/cover,var(--navy-900)}
+.cta:before{content:"";position:absolute;inset:0;background:var(--dots);-webkit-mask-image:linear-gradient(90deg,#000,transparent 60%);mask-image:linear-gradient(90deg,#000,transparent 60%)}
+.cta .wrap{position:relative}
+.cta h2{color:#fff}.cta .eyebrow{color:var(--gold-2)}.cta p{color:#c9d5ea}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(5,15,36,.65);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto}
+.modal[hidden]{display:none}
+.modal-box{background:var(--paper);border-radius:20px;max-width:860px;width:100%;padding:28px;position:relative;box-shadow:0 40px 80px -20px rgba(0,0,0,.5);border-top:5px solid transparent;border-image:var(--grad-blue) 1;border-image-slice:1}
+.modal-box{border-image:none;border-top:0;overflow:hidden}
+.modal-box:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--navy-800),var(--blue-2),var(--gold))}
+.x{position:absolute;top:12px;right:14px;border:0;background:var(--cream);width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer;color:var(--gra);line-height:1;display:grid;place-items:center}
+.mhead{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.mhead .mi{width:42px;height:42px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.mhead h3{margin:0}
+.testnote{display:flex;gap:10px;background:var(--warnbg);border:1px solid #f0d9a4;color:#6b4708;border-radius:12px;padding:11px 13px;font-size:13px;margin:14px 0}
+.testnote .ic{color:var(--warn)}
+.status{display:flex;gap:8px;align-items:center;padding:11px 13px;border-radius:12px;font-weight:600;font-size:14px;margin:12px 0}
+.status.pending{background:var(--cream2)}
+.status.ok{background:var(--okbg);color:var(--ok)}
+.status.bad{background:var(--badbg);color:var(--bad)}
+.qpay{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin:10px 0;background:var(--cream);border-radius:14px;padding:16px}
+#qr{background:#fff;padding:10px;border:1px solid var(--line);border-radius:12px;width:max-content;min-width:200px;min-height:200px}
+.banks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bank{padding:11px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;font:600 12.5px Inter,sans-serif;color:var(--gra)}
+@media(max-width:640px){.qpay{grid-template-columns:1fr}.qr-desk{display:none}.qr-desk.show{display:block}}
+@media(min-width:641px){.qr-toggle{display:none}}
+dl.sum{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:16px 0;background:var(--cream);border-radius:14px;padding:16px}
+dl.sum dt{color:var(--mut);font-size:13px}
+dl.sum dd{margin:0;font-weight:600}
+dl.sum dd.big{font:800 26px var(--head);color:var(--navy-800)}
+.note{font-size:12.5px;color:var(--mut)}
+.err{color:var(--bad);font-size:13px;font-weight:600}
+.testtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px dashed var(--field);margin-top:16px;padding-top:12px;font-size:12px;color:var(--mut)}
+.testtools button{font:600 12px Inter,sans-serif;border:1px dashed var(--warn);background:var(--warnbg);color:var(--warn);border-radius:8px;padding:6px 10px;cursor:pointer}
+.okicon{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#34d399,#0f7a55);color:#fff;display:grid;place-items:center;margin-bottom:10px;box-shadow:0 12px 26px -10px rgba(15,122,85,.8)}
+.okicon .ic{width:30px;height:30px;stroke-width:3}
+
+.bar-row{display:grid;grid-template-columns:46px 1fr 120px;gap:8px;align-items:center;font-size:13px;margin:7px 0;font-variant-numeric:tabular-nums}
+.bar-track{background:var(--cream2);border-radius:6px;height:14px;overflow:hidden}
+.bar{height:14px;background:linear-gradient(90deg,var(--navy-800),var(--blue-2));border-radius:6px}
+.bar-row .num{text-align:right}
+
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-ok{background:var(--okbg);color:var(--ok)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-bad{background:var(--badbg);color:var(--bad)}.b-mut{background:var(--cream2);color:var(--gra)}
+
+/* footer */
+footer{background:var(--navy-950);color:#9fb0cc;padding:48px 0 26px;font-size:13.5px;position:relative}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:28px;background:var(--khee) repeat-x;opacity:.3;transform:scaleY(-1)}
+footer a{color:#dbe4f3;text-decoration:none}
+footer a:hover{color:var(--gold-2)}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+.foot h4{color:#fff;font:700 14px var(--head);margin:0 0 10px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.foot .logo{margin-bottom:10px}
+.copy{border-top:1px solid rgba(255,255,255,.08);margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px}
+
+/* admin */
+.admin{padding:28px 0 60px;min-height:70vh}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.mini input,.mini select{padding:6px 8px;font-size:13px;width:auto;min-width:0;border-radius:8px}
+.mini input[type=number]{width:100px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c2552"/><stop offset="1" stop-color="#1f5fe0"/></linearGradient></defs>
+  <symbol id="logo-mark" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="11" fill="url(#logoGrad)"/>
+    <rect x=".75" y=".75" width="46.5" height="46.5" rx="10.3" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/>
+    <path d="M7.5 24 24 8.5 40.5 24" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="square"/>
+    <rect x="11.5" y="26" width="6" height="15" fill="#fff"/>
+    <circle cx="29" cy="33.5" r="5.2" fill="none" stroke="#f2d391" stroke-width="4.6"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-area" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h2M14 13h2M8 17h2M14 17h2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-9 5.7a2 2 0 0 1-2 0L2 7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+</svg>
+
+<div class="testbar"><b>ТУРШИЛТЫН ГОРИМ</b> · Бүх тоон мэдээлэл демо өгөгдөл · QPay, имэйл холбогдоогүй — бодит төлбөр авахгүй, имэйл илгээхгүй</div>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#" aria-label="iOffice.mn"><svg class="mark"><use href="#logo-mark"/></svg><b>i<span>Office</span>.mn</b></a>
+    <nav>
+      <a href="#market">Зах зээлийн тойм</a>
+      <a href="#how">Хэрхэн ажилладаг</a>
+      <a href="#grades">Зэрэглэл</a>
+      <a href="#order-check">Захиалга шалгах</a>
+      <a href="#admin" class="nav-admin">Админ</a>
+      <a href="#search" class="nav-cta">Сул оффис хайх</a>
+    </nav>
+  </div>
+</header>
+
+<main id="site">
+  <section class="hero" id="search">
+    <div class="glow"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="pill"><svg class="ic"><use href="#i-building"/></svg>Ажлын байраа iOffice.mn-ээс</div>
+          <h1>Улаанбаатарт сул байгаа <em>оффисоо олоорой</em></h1>
+          <p class="lead">Түрээс, худалдааны оффисын сул байгаа нь баталгаажсан талбай, зэрэглэл, үнийн мэдээллийг нэг дороос.</p>
+        </div>
+        <div class="glass live" id="liveBox"></div>
+      </div>
+
+      <form class="card search" id="searchForm" autocomplete="off">
+        <div class="search-top">
+          <div class="seg" id="typeSeg">
+            <button type="button" data-type="rent" class="on"><svg class="ic"><use href="#i-key"/></svg>Түрээслэх</button>
+            <button type="button" data-type="sale"><svg class="ic"><use href="#i-tag"/></svg>Худалдаж авах</button>
+          </div>
+          <button type="button" class="link" id="gradeHelp"><svg class="ic"><use href="#i-info"/></svg>Зэрэглэлийг хэрхэн тогтоодог вэ?</button>
+        </div>
+        <div class="fields">
+          <label><span class="lt"><svg class="ic"><use href="#i-pin"/></svg>Дүүрэг</span><select id="fDistrict"></select></label>
+          <label><span class="lt"><svg class="ic"><use href="#i-layers"/></svg>Бүс</span><select id="fZone"></select></label>
+          <label><span class="lt"><svg class="ic"><use href="#i-area"/></svg>Талбайн хэмжээ</span><select id="fArea"></select></label>
+          <label><span class="lt"><svg class="ic"><use href="#i-tag"/></svg>Үнийн ангилал</span><select id="fPrice"></select></label>
+          <label><span class="lt"><svg class="ic"><use href="#i-wallet"/></svg><span id="budgetLabel">Сарын нийт төсөв (сая ₮)</span></span><input id="fBudget" type="number" min="0" step="0.5" placeholder="Хязгааргүй" inputmode="decimal"></label>
+        </div>
+        <div class="grade-row">
+          <span class="lbl"><svg class="ic"><use href="#i-star"/></svg>Барилгын зэрэглэл</span>
+          <div class="chips" id="fGrades"></div>
+          <button class="btn btn-dark btn-lg" type="submit" style="margin-left:auto"><svg class="ic"><use href="#i-search"/></svg>Сул оффис хайх</button>
+        </div>
+      </form>
+
+      <div class="trust">
+        <span><svg class="ic"><use href="#i-shield"/></svg>Сул төлөв баталгаажсан</span>
+        <span><svg class="ic"><use href="#i-clock"/></svg>30 хоног тутам дахин шалгана</span>
+        <span><svg class="ic"><use href="#i-qr"/></svg>QPay-ээр төлнө</span>
+        <span><svg class="ic"><use href="#i-sheet"/></svg>PDF, Excel-ээр имэйлд</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="wrap results" hidden></section>
+
+  <section id="market" class="section gridbg">
+    <div class="wrap" id="marketBody"></div>
+  </section>
+
+  <section id="how" class="section dark">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">Хэрхэн ажилладаг вэ</p><h2>Дөрвөн алхмаар тохирох оффисоо олно</h2></div><p class="sub">Тохирох талбайн тоо, үнийн хүрээг үнэгүй харна. Бүрэн жагсаалтыг хэрэгтэй үедээ л худалдаж авна.</p></div>
+      <div class="steps">
+        <div class="glass step"><span class="n">01</span><div class="si"><svg class="ic ic-lg"><use href="#i-search"/></svg></div><h3>Шүүлтүүрээ сонгох</h3><p>Дүүрэг, бүс, зэрэглэл, талбайн хэмжээ, төсвөөрөө шүүнэ.</p></div>
+        <div class="glass step"><span class="n">02</span><div class="si"><svg class="ic ic-lg"><use href="#i-chart"/></svg></div><h3>Тоог үнэгүй харах</h3><p>Хэдэн сул талбай байгаа, үнийн хүрээ, жишээ мөрийг төлбөргүй үзнэ.</p></div>
+        <div class="glass step"><span class="n">03</span><div class="si"><svg class="ic ic-lg"><use href="#i-qr"/></svg></div><h3>QPay-ээр төлөх</h3><p>Багцын үнийг QR код эсвэл банкны аппаар төлнө.</p></div>
+        <div class="glass step"><span class="n">04</span><div class="si"><svg class="ic ic-lg"><use href="#i-mail"/></svg></div><h3>PDF, Excel авах</h3><p>Холбоо барих мэдээлэлтэй бүрэн жагсаалт имэйлд тань очно.</p></div>
+      </div>
+      <div class="feats">
+        <div class="feat"><svg class="ic"><use href="#i-shield"/></svg><div><b>Зөвхөн баталгаажсан сул талбай</b>Захиалагдсан, түрээслэгдсэн, зарагдсан талбайг багцаас хасна.</div></div>
+        <div class="feat"><svg class="ic"><use href="#i-layers"/></svg><div><b>Давхардалгүй</b>Ижил талбайг нэг л удаа тоолно.</div></div>
+        <div class="feat"><svg class="ic"><use href="#i-refresh"/></svg><div><b>Тохирох талбай байхгүй бол төлбөргүй</b>Шүүлтүүрээ өөрчлөх санал харуулна.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">Улаанбаатарын бизнесийн орчин</p><h2>Хотын төвөөс захын бүс хүртэл</h2></div><p class="sub">Сүхбаатар, Чингэлтэй, Хан-Уул, Баянгол, Баянзүрх, Сонгинохайрхан — 6 дүүргийн оффисын мэдээлэл.</p></div>
+      <div class="gallery">
+        <figure><img loading="lazy" alt="Улаанбаатар хотын төвийн өндөр барилгууд" src="https://images.unsplash.com/photo-1745339904558-b17c5c66eeea?auto=format&fit=crop&w=1100&q=70" onerror="this.style.display='none'"><figcaption><b>Хотын төв</b>Бизнесийн гол бүс, A+ ба A зэрэглэлийн оффисууд</figcaption></figure>
+        <figure><img loading="lazy" alt="Улаанбаатар хотын төвийн агаарын зураг" src="https://images.unsplash.com/photo-1653356549582-311057045381?auto=format&fit=crop&w=700&q=65" onerror="this.style.display='none'"><figcaption><b>Төвийн оффисын бүс</b>Олон давхар бизнес төвүүд</figcaption></figure>
+        <figure><img loading="lazy" alt="Орчин үеийн нээлттэй оффис" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=700&q=65" onerror="this.style.display='none'"><figcaption><b>Орчин үеийн оффис</b>Нээлттэй ажлын орчин</figcaption></figure>
+        <figure><img loading="lazy" alt="Шөнийн Улаанбаатар" src="https://images.unsplash.com/photo-1646700513730-235e99c61bf6?auto=format&fit=crop&w=700&q=65" onerror="this.style.display='none'"><figcaption><b>Шөнийн Улаанбаатар</b>Хурдацтай өсөж буй хот</figcaption></figure>
+        <figure><img loading="lazy" alt="Хамтын ажлын орчин" src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=700&q=65" onerror="this.style.display='none'"><figcaption><b>Хамтын ажлын орчин</b>Жижиг, дунд багуудад</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="grades" class="section gridbg">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">Оффисын зэрэглэл</p><h2>A+-аас C хүртэл 6 ангилал</h2></div><p class="sub">Барилга бүрийг байршил, чанар, инженерийн систем, менежмент, зогсоолоор үнэлж ангилна.</p></div>
+      <div id="gradeTable"></div>
+    </div>
+  </section>
+
+  <section id="order-check" class="cta">
+    <div class="wrap">
+      <div class="grid2" style="align-items:center">
+        <div>
+          <p class="eyebrow">Захиалга шалгах</p>
+          <h2>Төлсөн жагсаалтаа дахин татах</h2>
+          <p>Захиалгын дугаар, имэйлээ оруулаад төлбөрийн төлөв шалгах, файлаа дахин татах, имэйлээ дахин илгээх боломжтой. Дахин илгээхэд нэмэлт төлбөр авахгүй.</p>
+        </div>
+        <form class="card" id="checkForm">
+          <div class="split">
+            <label><span class="lt"><svg class="ic"><use href="#i-file"/></svg>Захиалгын дугаар</span><input id="ckNo" placeholder="IO-261126-AB12" required></label>
+            <label><span class="lt"><svg class="ic"><use href="#i-mail"/></svg>Имэйл</span><input id="ckEmail" type="email" placeholder="name@company.mn" required></label>
+          </div>
+          <div class="row" style="margin-top:14px"><button class="btn btn-primary"><svg class="ic"><use href="#i-search"/></svg>Шалгах</button><span class="err" id="ckErr"></span></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="admin" class="admin" hidden>
+  <div class="wrap">
+    <div class="admin-head">
+      <h2 style="margin:0">Админ удирдлага</h2>
+      <a href="#" class="btn btn-ghost">← Сайт руу буцах</a>
+    </div>
+    <div class="testnote"><svg class="ic"><use href="#i-alert"/></svg><span>Прототип: нэвтрэлтгүй, өгөгдөл зөвхөн энэ браузерт хадгалагдана. Бодит хувилбарт сервер, нэвтрэлт, мэдээллийн сан шаардлагатай.</span></div>
+    <div class="tabs" id="adminTabs">
+      <button data-t="import" class="on">Импорт</button>
+      <button data-t="spaces">Барилга, талбай</button>
+      <button data-t="recheck">Дахин шалгах</button>
+      <button data-t="orders">Захиалга, төлбөр</button>
+      <button data-t="reports">Тайлан</button>
+      <button data-t="settings">Тохиргоо</button>
+    </div>
+    <div id="adminBody"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#" aria-label="iOffice.mn"><svg class="mark"><use href="#logo-mark"/></svg><b>i<span>Office</span>.mn</b></a>
+        <p style="margin:0;max-width:380px">Улаанбаатар хотын оффисын түрээс, худалдааны зах зээлийн нэгдсэн мэдээлэл. Ажлын байраа iOffice.mn-ээс.</p>
+      </div>
+      <div><h4>Үйлчилгээ</h4><ul><li><a href="#search">Сул оффис хайх</a></li><li><a href="#market">Зах зээлийн тойм</a></li><li><a href="#grades">Оффисын зэрэглэл</a></li><li><a href="#order-check">Захиалга шалгах</a></li></ul></div>
+      <div><h4>Холбоо барих</h4><ul><li><a href="mailto:info@ioffice.mn"><svg class="ic"><use href="#i-mail"/></svg> info@ioffice.mn</a></li><li><svg class="ic"><use href="#i-pin"/></svg> Улаанбаатар, Монгол Улс</li></ul></div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> iOffice.mn · Тоон мэдээлэл: демо өгөгдөл</span><span>Зураг: Unsplash</span></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden><div class="modal-box"><button class="x" id="modalX" aria-label="Хаах">×</button><div id="modalBody"></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ================= Тохиргоо ================= */
+const TEST_MODE = true; // QPay болон имэйл үйлчилгээний эрх тохируулаагүй
+const KEY = 'ioffice_proto_v1';
+const GRADES = ['A+','A','B+','B','C+','C'];
+const DISTRICTS = ['Сүхбаатар','Чингэлтэй','Хан-Уул','Баянгол','Баянзүрх','Сонгинохайрхан'];
+const DIST_ALIAS = {'СБД':'Сүхбаатар','ЧД':'Чингэлтэй','ХУД':'Хан-Уул','БГД':'Баянгол','БЗД':'Баянзүрх','СХД':'Сонгинохайрхан'};
+const TYPE_LABEL = {rent:'Түрээс', sale:'Худалдаа'};
+const STATUS_LABEL = {vacant:'Сул', reserved:'Захиалагдсан', leased:'Түрээслэгдсэн', sold:'Зарагдсан'};
+const PRICE_CLASSES = {
+  rent:[{id:'eco',label:'Хэмнэлттэй',min:0,max:40000},{id:'mid',label:'Дундаж',min:40000,max:60000},{id:'high',label:'Өндөр',min:60000,max:80000},{id:'prem',label:'Премиум',min:80000,max:Infinity}],
+  sale:[{id:'eco',label:'Хэмнэлттэй',min:0,max:4.5e6},{id:'mid',label:'Дундаж',min:4.5e6,max:7e6},{id:'high',label:'Өндөр',min:7e6,max:9.5e6},{id:'prem',label:'Премиум',min:9.5e6,max:Infinity}]
+};
+const AREA_OPTS = [['','Бүх хэмжээ'],['0-50','50 м² хүртэл'],['50-100','50–100 м²'],['100-200','100–200 м²'],['200-400','200–400 м²'],['400-100000','400 м²-аас дээш']];
+const DEFAULT_SETTINGS = {base:25000, perSpace:3000, max:150000, recheckDays:30, invoiceMin:15};
+const BANKS = ['Хаан банк','Голомт','ХасБанк','ТДБ','Төрийн банк','Капитрон'];
+
+/* ================= Туслах ================= */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const ic = (n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
+const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n=>String(n).padStart(2,'0');
+const iso = d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd = s=>new Date(s+'T00:00:00');
+const addDays = (d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const TODAY = (()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
+const daysSince = s=>Math.round((TODAY-pd(s))/864e5);
+const nowStr = ()=>{const d=new Date();return iso(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const fmt = n=>Math.round(n).toLocaleString('en-US');
+const fmtT = n=>fmt(n)+' ₮';
+const money = v=>v>=1e9?(v/1e9).toFixed(2)+' тэрбум ₮':v>=1e6?(v/1e6).toFixed(1)+' сая ₮':fmtT(v);
+const unitOf = t=>t==='rent'?'₮/м²/сар':'₮/м²';
+const fmtPrice = (t,v)=>t==='rent'?fmtT(v):(v/1e6).toFixed(2)+' сая ₮';
+const median = a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const yn = b=>b?'Тийм':'Үгүй';
+const H = str=>{let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return((h>>>0)%10000)/10000};
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function chg(p){if(p==null||!isFinite(p))return '<span class="note">—</span>';const s=p>=0?'+':'';return `<span class="${p>=0?'up':'down'}">${p>=0?'▲':'▼'} ${s}${p.toFixed(1)}%</span>`}
+const testNote = t=>`<div class="testnote">${ic('alert')}<span>${t}</span></div>`;
+
+/* ================= Өгөгдөл ================= */
+let DB = {buildings:[],spaces:[],orders:[],settings:{...DEFAULT_SETTINGS},history:[],subs:[],pubOverride:{},reportSends:[],dataMode:'demo'};
+let BMAP = {};
+const S = ()=>DB.settings;
+
+function genDemo(){
+  const r=rng(20261126), pick=a=>a[Math.floor(r()*a.length)], rnd=(a,b)=>a+r()*(b-a), ri=(a,b)=>Math.floor(rnd(a,b+1));
+  const ZONES={'Сүхбаатар':['Төв талбай орчим','Сөүлийн гудамж','Их сургуулийн гудамж','Олимпын гудамж'],'Чингэлтэй':['Их дэлгүүр орчим','Бөмбөгөр орчим','Баруун 4 зам'],'Хан-Уул':['Зайсан','Яармаг','Чингисийн өргөн чөлөө','Үйлдвэрийн бүс'],'Баянгол':['Барс','3, 4-р хороолол','10-р хороолол'],'Баянзүрх':['Энхтайваны зүүн','Нарны зам','13-р хороолол'],'Сонгинохайрхан':['Толгойт','Мод түгээх']};
+  const PLAN={'Сүхбаатар':['B+','B+','B+','A+','A','A','B+','B','C+'],'Чингэлтэй':['A','B+','B','C+','C'],'Хан-Уул':['A+','A','B+','B','B','C+'],'Баянгол':['A','B+','B','C'],'Баянзүрх':['A','B+','B','C+','C'],'Сонгинохайрхан':['B','C']};
+  const NAMES=['Орчлон','Сүлд','Хөх тэнгэр','Алтан гадас','Эрдэнэ','Мөнх','Тэмүүлэл','Ирээдүй','Хангай','Хэрлэн','Сэлэнгэ','Туул','Оргил','Говь','Жаргалан','Наран','Саран','Цэлмэг','Төгөлдөр','Шонхор','Бүрэн','Энх','Мандал','Тал','Гэгээ','Номт','Түмэн','Хүслэн','Цогт','Уулс','Од'];
+  const SUF=['тауэр','бизнес төв','плаза','оффис центр','хаус'];
+  const RENT={'A+':92000,'A':76000,'B+':61000,'B':50000,'C+':40000,'C':32000};
+  const SALE={'A+':11.5e6,'A':9.2e6,'B+':7.2e6,'B':5.8e6,'C+':4.6e6,'C':3.7e6};
+  const DM={'Сүхбаатар':1.08,'Чингэлтэй':1.0,'Хан-Уул':1.03,'Баянгол':0.94,'Баянзүрх':0.95,'Сонгинохайрхан':0.84};
+  const GIVEN=['Анужин','Тэмүүлэн','Номин','Батзориг','Сарангэрэл','Ганбаатар','Оюунбилэг','Мөнхзул','Энхжаргал','Түвшин','Хулан','Билгүүн'];
+  const INIT='БГДЭМНОСТХЦЧ', SRC=['Эзэмшигчийн мэдээлэл','Брокер','Талбайн шалгалт','Утсаар баталгаажуулсан'];
+  const buildings=[], spaces=[]; let bi=0, si=0;
+  function mkSpace(b,o={}){
+    const type=o.type||(r()<0.74?'rent':'sale');
+    const area=o.area||Math.round(pick([rnd(40,100),rnd(80,220),rnd(150,400),rnd(300,800)]));
+    const x=r();
+    const status=o.status||(type==='rent'?(x<.7?'vacant':x<.8?'reserved':'leased'):(x<.72?'vacant':x<.8?'reserved':'sold'));
+    const base=(type==='rent'?RENT:SALE)[b.grade]*DM[b.district]*b._q*rnd(.95,1.05);
+    const price=type==='rent'?Math.round(base/500)*500:Math.round(base/10000)*10000;
+    spaces.push({id:'s'+(++si),buildingId:b.id,type,floor:ri(1,b.floors),area,price,vat:r()<.6,util:r()<.35,
+      availableFrom:iso(addDays(TODAY,ri(0,90))),status,verifiedAt:iso(addDays(TODAY,-(o.age??ri(0,44)))),
+      source:pick(SRC),contactName:INIT[ri(0,INIT.length-1)]+'. '+pick(GIVEN),contactPhone:'0000-'+String(ri(1000,9999)),demo:true});
+  }
+  for(const d of DISTRICTS){
+    PLAN[d].forEach((g,i)=>{
+      const name=NAMES[bi%NAMES.length]+' '+SUF[bi%SUF.length];
+      const b={id:'b'+(++bi),name,district:d,zone:ZONES[d][i%ZONES[d].length],address:`${d} дүүрэг, ${ri(1,20)}-р хороо, ${ZONES[d][i%ZONES[d].length]}`,grade:g,floors:ri(5,22),_q:rnd(.93,1.07),demo:true};
+      buildings.push(b);
+      const n=ri(3,7); for(let k=0;k<n;k++) mkSpace(b);
+      if(d==='Сүхбаатар'&&i<3){ for(let k=0;k<2;k++) mkSpace(b,{type:'rent',area:ri(100,200),status:'vacant',age:ri(0,9)}); }
+    });
+  }
+  buildings.forEach(b=>delete b._q);
+  return {buildings,spaces};
+}
+
+function load(){
+  try{const raw=localStorage.getItem(KEY);if(raw){const s=JSON.parse(raw);DB={...DB,...s,settings:{...DEFAULT_SETTINGS,...(s.settings||{})}}}}catch(e){}
+  if(DB.dataMode!=='custom'||!DB.spaces?.length){const g=genDemo();DB.buildings=g.buildings;DB.spaces=g.spaces;DB.dataMode='demo'}
+  idx();
+}
+function save(){
+  try{const c={...DB};if(DB.dataMode!=='custom'){delete c.spaces;delete c.buildings}localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}
+}
+function idx(){BMAP=Object.fromEntries(DB.buildings.map(b=>[b.id,b]))}
+function zonesFor(d){return [...new Set(DB.buildings.filter(b=>!d||b.district===d).map(b=>b.zone))].sort()}
+
+/* ================= Hero шууд үзүүлэлт ================= */
+function renderLive(){
+  const cutoff=addDays(TODAY,-S().recheckDays);
+  const vac=DB.spaces.filter(s=>s.status==='vacant'&&pd(s.verifiedAt)>=cutoff);
+  const m2=vac.filter(s=>s.type==='rent').reduce((a,s)=>a+s.area,0);
+  const med=median(DB.spaces.filter(s=>s.type==='rent').map(s=>s.price));
+  $('#liveBox').innerHTML=`<h3><span class="row" style="gap:8px"><span class="dot"></span>Өнөөдрийн байдлаар</span><span class="tag-demo">Демо</span></h3>
+    <div class="live-grid">
+      <div class="live-item"><div class="l">${ic('building')}Сул талбай</div><div class="v">${vac.length}</div></div>
+      <div class="live-item"><div class="l">${ic('area')}Сул түрээсийн м²</div><div class="v">${fmt(m2)}</div></div>
+      <div class="live-item"><div class="l">${ic('trend')}Түрээсийн медиан</div><div class="v">${fmt(med/1000)}<small style="font-size:13px;font-weight:600">мян ₮/м²</small></div></div>
+      <div class="live-item"><div class="l">${ic('pin')}Хамрах хүрээ</div><div class="v">${DB.buildings.length}<small style="font-size:13px;font-weight:600"> барилга</small></div></div>
+    </div>`;
+}
+
+/* ================= Хайлт ================= */
+let curType='rent', selGrades=new Set(), lastSearch=null;
+
+function buildFilterUI(){
+  $('#fDistrict').innerHTML='<option value="">Бүх дүүрэг</option>'+DISTRICTS.map(d=>`<option>${d}</option>`).join('');
+  fillZones();
+  $('#fArea').innerHTML=AREA_OPTS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+  $('#fGrades').innerHTML=GRADES.map(g=>`<button type="button" class="chip" data-g="${g}">${g}</button>`).join('');
+  fillPrice();
+}
+function fillZones(){const d=$('#fDistrict').value;$('#fZone').innerHTML='<option value="">Бүх бүс</option>'+zonesFor(d).map(z=>`<option>${esc(z)}</option>`).join('')}
+function fillPrice(){
+  const v=$('#fPrice').value;
+  $('#fPrice').innerHTML='<option value="">Бүх үнэ</option>'+PRICE_CLASSES[curType].map(c=>{
+    const f=x=>curType==='rent'?Math.round(x/1000)+'мян':(x/1e6).toFixed(1)+'сая';
+    const range=c.max===Infinity?`${f(c.min)}+`:c.min?`${f(c.min)}–${f(c.max)}`:`${f(c.max)} хүртэл`;
+    return `<option value="${c.id}">${c.label} (${range} ${unitOf(curType)})</option>`}).join('');
+  $('#fPrice').value=v;
+  $('#budgetLabel').textContent=curType==='rent'?'Сарын нийт төсөв (сая ₮)':'Нийт төсөв (сая ₮)';
+}
+function readFilters(){
+  const [amin,amax]=($('#fArea').value||'').split('-').map(Number);
+  return {type:curType,district:$('#fDistrict').value,zone:$('#fZone').value,grades:GRADES.filter(g=>selGrades.has(g)),
+    area:$('#fArea').value,areaMin:amin||0,areaMax:amax||0,priceClass:$('#fPrice').value,budget:parseFloat($('#fBudget').value)||0};
+}
+function filterSummary(f){
+  const p=[f.type==='rent'?'Түрээслэх':'Худалдаж авах',f.district?f.district+' дүүрэг':'Бүх дүүрэг'];
+  if(f.zone)p.push(f.zone);
+  p.push(f.area?AREA_OPTS.find(a=>a[0]===f.area)[1]:'Бүх хэмжээ');
+  p.push(f.grades.length?f.grades.join(', '):'Бүх зэрэглэл');
+  if(f.priceClass)p.push(PRICE_CLASSES[f.type].find(c=>c.id===f.priceClass).label+' үнэ');
+  if(f.budget)p.push('төсөв ≤ '+f.budget+' сая ₮');
+  return p.join(' → ');
+}
+function matchSpaces(f){
+  const cutoff=addDays(TODAY,-S().recheckDays), pc=f.priceClass&&PRICE_CLASSES[f.type].find(c=>c.id===f.priceClass);
+  const seen=new Map(), excl={status:0,stale:0,dup:0};
+  for(const s of DB.spaces){
+    const b=BMAP[s.buildingId]; if(!b||s.type!==f.type)continue;
+    if(f.district&&b.district!==f.district)continue;
+    if(f.zone&&b.zone!==f.zone)continue;
+    if(f.grades.length&&!f.grades.includes(b.grade))continue;
+    if(f.areaMin&&s.area<f.areaMin)continue;
+    if(f.areaMax&&s.area>f.areaMax)continue;
+    if(pc&&(s.price<pc.min||s.price>=pc.max))continue;
+    if(f.budget&&s.price*s.area>f.budget*1e6)continue;
+    if(s.status!=='vacant'){excl.status++;continue}
+    if(pd(s.verifiedAt)<cutoff){excl.stale++;continue}
+    const key=[s.buildingId,s.type,s.floor,s.area].join('|'), prev=seen.get(key);
+    if(prev){excl.dup++;if(prev.verifiedAt<s.verifiedAt)seen.set(key,s)}else seen.set(key,s);
+  }
+  return {list:[...seen.values()].sort((a,b)=>a.price-b.price),excl};
+}
+const calcPrice=n=>n?Math.min(S().max,S().base+S().perSpace*n):0;
+function snap(s){const b=BMAP[s.buildingId];return {id:s.id,building:b.name,address:b.address,district:b.district,zone:b.zone,grade:b.grade,floor:s.floor,area:s.area,price:s.price,total:s.price*s.area,vat:s.vat,util:s.util,availableFrom:s.availableFrom,contact:s.contactName,phone:s.contactPhone,verifiedAt:s.verifiedAt,source:s.source}}
+const mask=s=>s?s[0]+'•••••':'•••';
+const stat=(i,l,v,n='')=>`<div class="stat"><div class="ico">${ic(i)}</div><div><small>${l}</small><b>${v}</b>${n?`<span class="note">${n}</span>`:''}</div></div>`;
+
+function runSearch(scroll=true){
+  const f=readFilters(), {list,excl}=matchSpaces(f); lastSearch={f,list};
+  const el=$('#results'); el.hidden=false;
+  const head=`<div class="res-head"><div><p class="eyebrow">Хайлтын үр дүн</p><p class="crumbs">${ic('search')}${esc(filterSummary(f))}</p></div><span class="tag-demo">Демо өгөгдөл</span></div>`;
+  if(!list.length){
+    const sug=[];
+    if(f.grades.length)sug.push(['grades','Бүх зэрэглэлээр']);
+    if(f.area)sug.push(['area','Бүх хэмжээгээр']);
+    if(f.priceClass)sug.push(['price','Бүх үнээр']);
+    if(f.budget)sug.push(['budget','Төсвийн хязгааргүй']);
+    if(f.zone)sug.push(['zone','Бүх бүсээр']);
+    else if(f.district)sug.push(['district','Бүх дүүргээр']);
+    el.innerHTML=head+`<div class="card empty"><div class="bigico">${ic('search','ic-lg')}</div><h3>Энэ нөхцөлд тохирох сул талбай одоогоор алга</h3>
+      <p class="note" style="font-size:14px">Төлбөр авахгүй. Шүүлтүүрээ өөрчилж дахин хайна уу${excl.status+excl.stale?` (захиалагдсан/түрээслэгдсэн ${excl.status}, дахин шалгаагүй ${excl.stale} талбайг хассан)`:''}.</p>
+      <div class="row" style="justify-content:center;margin-top:14px">${sug.map(([k,l])=>`<button class="btn btn-ghost" data-relax="${k}">${ic('refresh')}${l}</button>`).join('')}</div></div>`;
+    $$('[data-relax]',el).forEach(b=>b.onclick=()=>relax(b.dataset.relax));
+  }else{
+    const n=list.length, areas=list.map(s=>s.area), prices=list.map(s=>s.price), totals=list.map(s=>s.price*s.area);
+    const zones=[...new Set(list.map(s=>BMAP[s.buildingId].zone))], vd=list.map(s=>s.verifiedAt).sort();
+    const price=calcPrice(n), x=snap(list[0]);
+    el.innerHTML=head+`<div class="res-grid">
+      <div class="card count-card">
+        <div class="row" style="align-items:flex-end;gap:16px"><div class="bignum">${n}</div><div><b style="font-size:18px;font-family:var(--head)">сул талбай</b><br><span class="note">таны нөхцөлд тохирох, сул төлөв нь баталгаажсан</span></div></div>
+        <div class="stats">
+          ${stat('pin','Хамрагдсан бүс',zones.length+' бүс',esc(zones.slice(0,3).join(', '))+(zones.length>3?'…':''))}
+          ${stat('area','Талбайн хэмжээ',`${Math.min(...areas)}–${Math.max(...areas)} м²`)}
+          ${stat('tag',`Үнэ (${unitOf(f.type)})`,`${fmtPrice(f.type,Math.min(...prices))} – ${fmtPrice(f.type,Math.max(...prices))}`)}
+          ${stat('wallet',f.type==='rent'?'Сарын нийт төлбөр':'Нийт худалдах үнэ',`${money(Math.min(...totals))} – ${money(Math.max(...totals))}`)}
+          ${stat('cal','Сүүлд шалгасан огноо',vd[vd.length-1],'хамгийн хуучин: '+vd[0])}
+        </div>
+        <p class="note">${ic('shield')} Захиалагдсан/түрээслэгдсэн/зарагдсан ${excl.status}, ${S().recheckDays}+ хоног дахин шалгаагүй ${excl.stale}, давхардсан ${excl.dup} бичлэгийг хассан.</p>
+      </div>
+      <div class="card pkg">
+        <div class="pkg-top">
+          <p class="eyebrow" style="position:relative">Дэлгэрэнгүй жагсаалтын багц</p>
+          <div class="price">${fmtT(price)}</div>
+          <p class="note" style="margin:2px 0 0;position:relative">${n} талбай · PDF + Excel · имэйлээр</p>
+        </div>
+        <div class="pkg-body">
+          <ul class="incl">
+            <li>${ic('check')}Барилгын нэр, хаяг, давхар</li>
+            <li>${ic('check')}Талбайн хэмжээ, зэрэглэл</li>
+            <li>${ic('check')}${unitOf(f.type)} үнэ ба ${f.type==='rent'?'сарын нийт төлбөр':'нийт үнэ'}</li>
+            <li>${ic('check')}НӨАТ, ашиглалтын зардал багтсан эсэх</li>
+            <li>${ic('check')}Нүүх боломжтой огноо</li>
+            <li>${ic('check')}Холбоо барих (нийтлэх зөвшөөрөлтэй)</li>
+            <li>${ic('check')}Сул төлөвийг баталгаажуулсан огноо</li>
+          </ul>
+          <button class="btn btn-gold btn-block" id="buyBtn">${ic('download')}Дэлгэрэнгүй жагсаалт авах</button>
+          <p class="note" style="text-align:center;margin:10px 0 0">${ic('lock')} QPay-ээр аюулгүй төлнө</p>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <div class="sec-head" style="margin:0 0 10px"><h3 style="margin:0" class="row">${ic('file')}Жишээ мөр</h3><span class="note">${ic('lock')} Нэр, хаяг, холбоо барих мэдээллийг халхалсан</span></div>
+      <div class="tscroll"><table class="data"><thead><tr><th>Барилга</th><th>Хаяг</th><th class="num">Давхар</th><th class="num">Талбай</th><th>Зэр.</th><th class="num">${unitOf(f.type)}</th><th class="num">${f.type==='rent'?'Сарын нийт':'Нийт үнэ'}</th><th>НӨАТ</th><th>Ашиглалт</th><th>Нүүх огноо</th><th>Холбоо барих</th><th>Баталгаажсан</th></tr></thead>
+      <tbody><tr><td class="masked">${esc(mask(x.building))}</td><td class="masked">${esc(x.district)} дүүрэг, •••••</td><td class="num">${x.floor}</td><td class="num">${x.area} м²</td><td><b>${x.grade}</b></td><td class="num">${fmt(x.price)}</td><td class="num">${fmt(x.total)}</td><td>${yn(x.vat)}</td><td>${yn(x.util)}</td><td>${x.availableFrom}</td><td class="masked">•••• ••••</td><td>${x.verifiedAt}</td></tr></tbody></table></div>
+    </div>`;
+    $('#buyBtn').onclick=openCheckout;
+  }
+  if(scroll)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function relax(k){
+  if(k==='grades'){selGrades.clear();$$('.chip').forEach(c=>c.classList.remove('on'))}
+  if(k==='area')$('#fArea').value='';
+  if(k==='price')$('#fPrice').value='';
+  if(k==='budget')$('#fBudget').value='';
+  if(k==='zone')$('#fZone').value='';
+  if(k==='district'){$('#fDistrict').value='';fillZones()}
+  runSearch(false);
+}
+
+/* ================= Modal ================= */
+let invTimer=null;
+function modal(html){$('#modalBody').innerHTML=html;$('#modal').hidden=false;document.body.style.overflow='hidden'}
+function closeModal(){$('#modal').hidden=true;document.body.style.overflow='';clearInterval(invTimer)}
+const mhead=(i,t)=>`<div class="mhead"><div class="mi">${ic(i)}</div><h3>${t}</h3></div>`;
+
+/* ================= Захиалга, QPay ================= */
+const findOrder=no=>DB.orders.find(o=>o.no.toUpperCase()===String(no).trim().toUpperCase());
+function openCheckout(){
+  const {f,list}=lastSearch, amount=calcPrice(list.length), vd=list.map(s=>s.verifiedAt).sort();
+  modal(`${mhead('card','Захиалга баталгаажуулах')}
+    <dl class="sum">
+      <dt>Сонгосон шүүлтүүр</dt><dd>${esc(filterSummary(f))}</dd>
+      <dt>Багцад багтах талбай</dt><dd>${list.length} талбай</dd>
+      <dt>Мэдээллийн огноо</dt><dd>${vd[0]} – ${vd[vd.length-1]} хооронд шалгасан</dd>
+      <dt>Файл</dt><dd>PDF + Excel</dd>
+      <dt>Төлөх дүн</dt><dd class="big">${fmtT(amount)}</dd>
+    </dl>
+    <label><span class="lt">${ic('mail')}Хүлээн авах имэйл</span><input type="email" id="coEmail" placeholder="name@company.mn" required></label>
+    <p class="note">Төлбөр баталгаажмагц татах холбоосыг энэ имэйл рүү илгээнэ. Захиалгын агуулга, үнэ одоо хадгалагдана: дараа нь өгөгдөл шинэчлэгдсэн ч таны авсан жагсаалт өөрчлөгдөхгүй.</p>
+    <div class="row"><button class="btn btn-primary" id="coGo">${ic('qr')}QPay нэхэмжлэх үүсгэх</button><span class="err" id="coErr"></span></div>`);
+  $('#coEmail').focus();
+  $('#coGo').onclick=()=>{
+    const email=$('#coEmail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('#coErr').textContent='Имэйл хаягаа зөв оруулна уу.';return}
+    const o={no:'IO-'+iso(new Date()).slice(2).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),
+      createdAt:nowStr(),email,type:f.type,filterText:filterSummary(f),count:list.length,items:list.map(snap),
+      dataFrom:vd[0],dataTo:vd[vd.length-1],amount,status:'pending',processed:[],events:[{at:nowStr(),msg:'Захиалга үүссэн'}],delivery:{status:'none',attempts:[]}};
+    newInvoice(o); DB.orders.unshift(o); save(); renderInvoice(o);
+  };
+}
+function newInvoice(o){
+  o.invoice={id:'INV-'+Math.random().toString(36).slice(2,10).toUpperCase(),expiresAt:Date.now()+S().invoiceMin*60000};
+  o.status='pending'; o.events.push({at:nowStr(),msg:`QPay нэхэмжлэх ${o.invoice.id} үүссэн${TEST_MODE?' (туршилт)':''}`});
+}
+function renderInvoice(o){
+  clearInterval(invTimer);
+  if(o.status==='paid')return renderSuccess(o);
+  if(o.status==='pending'&&Date.now()>o.invoice.expiresAt){o.status='expired';o.events.push({at:nowStr(),msg:'Нэхэмжлэхийн хугацаа дууссан'});save()}
+  if(o.status==='expired')return renderExpired(o);
+  modal(`${mhead('qr','QPay төлбөр')}
+    <p style="margin:0">Захиалга <b>${o.no}</b> · ${o.count} талбай · <b>${fmtT(o.amount)}</b></p>
+    ${TEST_MODE?testNote('<b>Туршилтын горим:</b> QPay-ийн эрх тохируулаагүй. Энэ QR нь бодит нэхэмжлэх биш, уншуулахад төлбөр хийгдэхгүй.'):''}
+    <div class="qpay">
+      <div class="qr-desk" id="qrBox"><div id="qr"></div><p class="note" style="text-align:center;margin-bottom:0">Банкны аппаараа QR уншуулна уу</p></div>
+      <div><p style="margin:0 0 10px;font-weight:600" class="row">${ic('phone')}Гар утсаар: банкны аппаа сонгоно уу</p>
+        <div class="banks">${BANKS.map(b=>`<button class="bank" ${TEST_MODE?'disabled title="Туршилтын горимд идэвхгүй"':''}>${b}</button>`).join('')}</div>
+        <button class="link qr-toggle" id="qrToggle" style="margin-top:10px">${ic('qr')}QR код харуулах</button>
+      </div>
+    </div>
+    <div class="status pending" id="invStatus">${ic('clock')}Төлбөр хүлээгдэж байна · нэхэмжлэх дуусах хүртэл <span id="cd"></span></div>
+    <p class="note">Төлсний дараа «Төлбөр шалгах» дарна уу. Цонхоо хаасан ч «Захиалга шалгах» хэсэгт <b>${o.no}</b> дугаар, имэйлээрээ үргэлжлүүлэх боломжтой.</p>
+    <div class="row"><button class="btn btn-primary" id="chk">${ic('refresh')}Төлбөр шалгах</button><span id="chkMsg" class="note"></span></div>
+    ${TEST_MODE?`<div class="testtools"><span>Тест:</span><button id="tPay">Төлбөр амжилттай болсныг дуурайх</button><button id="tExp">Нэхэмжлэхийн хугацааг дуусгах</button></div>`:''}`);
+  const text=`DEMO-QPAY|${o.invoice.id}|${o.no}|${o.amount}`;
+  try{new QRCode($('#qr'),{text,width:180,height:180,colorDark:'#081a3a',colorLight:'#ffffff'})}catch(e){$('#qr').innerHTML='<p class="note" style="padding:60px 10px;text-align:center">QR ачаалсангүй</p>'}
+  $('#qrToggle').onclick=()=>$('#qrBox').classList.toggle('show');
+  const tick=()=>{const ms=o.invoice.expiresAt-Date.now();if(ms<=0){clearInterval(invTimer);renderInvoice(o);return}$('#cd').textContent=`${Math.floor(ms/60000)}:${pad(Math.floor(ms/1000)%60)}`};
+  tick(); invTimer=setInterval(tick,1000);
+  $('#chk').onclick=()=>{ if(o.status==='paid')return renderSuccess(o);
+    $('#chkMsg').textContent=TEST_MODE?'Төлбөр хараахан баталгаажаагүй. Туршилтын горимд доорх тест товчоор дуурайна уу.':'Төлбөр хараахан баталгаажаагүй байна. Хэдэн секундын дараа дахин шалгана уу.'};
+  if(TEST_MODE){
+    $('#tPay').onclick=()=>{const pid='PAY-'+Math.random().toString(36).slice(2,8).toUpperCase();qpayCallback(o.no,pid);qpayCallback(o.no,pid);renderSuccess(o)};
+    $('#tExp').onclick=()=>{o.invoice.expiresAt=Date.now()-1;renderInvoice(o)};
+  }
+}
+function renderExpired(o){
+  modal(`${mhead('clock','Нэхэмжлэхийн хугацаа дууссан')}
+    <div class="status bad">${ic('alert')}Захиалга ${o.no} · ${fmtT(o.amount)}</div>
+    <p>Энэ нэхэмжлэхээр төлбөр хийгдээгүй тул таны данснаас мөнгө хасагдаагүй. Захиалгын агуулга, үнэ хадгалагдсан хэвээр — шинэ нэхэмжлэх үүсгээд төлнө үү.</p>
+    <button class="btn btn-primary" id="reInv">${ic('refresh')}Шинэ нэхэмжлэх үүсгэх</button>`);
+  $('#reInv').onclick=()=>{newInvoice(o);save();renderInvoice(o)};
+}
+/* Сервер талын QPay callback-ийн логик: нэг захиалгыг нэг л удаа боловсруулна */
+function qpayCallback(no,payId){
+  const o=findOrder(no); if(!o)return 'not_found';
+  if(o.status==='paid'||o.processed.includes(payId)){o.events.push({at:nowStr(),msg:`Давхар төлбөрийн мэдэгдэл (${payId}) — дахин боловсруулаагүй`});save();return 'duplicate'}
+  o.status='paid';o.paidAt=nowStr();o.processed.push(payId);
+  o.events.push({at:nowStr(),msg:`Төлбөр баталгаажсан (${payId})${TEST_MODE?' — туршилт':''}`});
+  deliver(o); save(); return 'ok';
+}
+function deliver(o){
+  o.delivery.status=TEST_MODE?'test':'sent';
+  o.delivery.attempts.push({at:nowStr(),result:TEST_MODE?'Туршилт — бодитоор илгээгээгүй':'Илгээсэн'});
+}
+const DELIV={none:['b-mut','—'],test:['b-warn','Туршилтын горим — имэйл илгээгдээгүй'],sent:['b-ok','Имэйлээр илгээсэн'],failed:['b-bad','Хүргэлт саатсан']};
+function renderSuccess(o){
+  clearInterval(invTimer);
+  const [cls,lbl]=DELIV[o.delivery.status];
+  modal(`<div class="okicon">${ic('check')}</div><h3>Төлбөр баталгаажлаа${TEST_MODE?' <span class="tag-demo">туршилт</span>':''}</h3>
+    ${TEST_MODE?testNote('Туршилтын горим: бодит төлбөр аваагүй, имэйл илгээгээгүй. Файлаа доорх товчоор шууд татна уу.'):''}
+    <dl class="sum">
+      <dt>Захиалгын дугаар</dt><dd>${o.no}</dd>
+      <dt>Имэйл</dt><dd>${esc(o.email)}</dd>
+      <dt>Багц</dt><dd>${o.count} талбай · ${esc(o.filterText)}</dd>
+      <dt>Мэдээллийн огноо</dt><dd>${o.dataFrom} – ${o.dataTo}</dd>
+      <dt>Төлсөн дүн</dt><dd>${fmtT(o.amount)}</dd>
+      <dt>Хүргэлтийн төлөв</dt><dd><span class="badge ${cls}">${lbl}</span></dd>
+    </dl>
+    ${o.delivery.status==='failed'?`<div class="status bad">${ic('alert')}Имэйл хүргэлт саатсан байна. «Имэйл дахин илгээх» дарах эсвэл доорх товчоор файлаа шууд татна уу. Нэмэлт төлбөр авахгүй.</div>`:''}
+    <div class="row"><button class="btn btn-primary" id="dlX">${ic('sheet')}Excel татах</button><button class="btn btn-dark" id="dlP">${ic('file')}PDF татах</button><button class="btn btn-ghost" id="rs">${ic('mail')}Имэйл дахин илгээх</button></div>
+    <p class="note" id="rsMsg">PDF: хэвлэх цонхонд «Save as PDF» сонгоно уу. Имэйл ирэхгүй бол spam хавтсаа шалгана уу. Дахин илгээхэд төлбөр авахгүй.</p>`);
+  $('#dlX').onclick=()=>downloadExcel(o);
+  $('#dlP').onclick=()=>downloadPDF(o);
+  $('#rs').onclick=()=>{o.delivery.attempts.push({at:nowStr(),result:TEST_MODE?'Дахин илгээх хүсэлт — туршилт':'Дахин илгээсэн'});if(!TEST_MODE)o.delivery.status='sent';o.events.push({at:nowStr(),msg:'Имэйл дахин илгээх хүсэлт (төлбөргүй)'});save();
+    $('#rsMsg').textContent=TEST_MODE?'Дахин илгээх хүсэлт бүртгэгдлээ. Туршилтын горим тул имэйл бодитоор илгээгээгүй. Нэмэлт төлбөр авахгүй.':'Имэйлийг дахин илгээлээ.'};
+}
+function orderRows(o){
+  const pu=o.type==='rent'?'Үнэ (₮/м²/сар)':'Үнэ (₮/м²)', tu=o.type==='rent'?'Сарын нийт (₮)':'Нийт үнэ (₮)';
+  return o.items.map((s,i)=>({'№':i+1,'Барилга':s.building,'Хаяг':s.address,'Дүүрэг':s.district,'Бүс':s.zone,'Давхар':s.floor,'Талбай (м²)':s.area,'Зэрэглэл':s.grade,[pu]:s.price,[tu]:s.total,'НӨАТ багтсан':yn(s.vat),'Ашиглалтын зардал багтсан':yn(s.util),'Нүүх боломжтой огноо':s.availableFrom,'Холбоо барих':s.contact,'Утас':s.phone,'Сул төлөв баталгаажсан':s.verifiedAt}));
+}
+function downloadExcel(o){
+  if(o.status!=='paid')return alert('Төлбөр баталгаажаагүй захиалгын файлыг татах боломжгүй.');
+  const rows=orderRows(o);
+  if(window.XLSX){
+    const wb=XLSX.utils.book_new(), ws=XLSX.utils.json_to_sheet(rows);
+    ws['!cols']=Object.keys(rows[0]).map(k=>({wch:Math.max(8,k.length+2)}));
+    XLSX.utils.book_append_sheet(wb,ws,'Жагсаалт');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['iOffice.mn — сул талбайн жагсаалт'],['Захиалга',o.no],['Шүүлтүүр',o.filterText],['Талбайн тоо',o.count],['Мэдээллийн огноо',o.dataFrom+' – '+o.dataTo],['Төлсөн',o.amount],['Анхааруулга','ДЕМО ӨГӨГДӨЛ — туршилтын горим']]),'Мэдээлэл');
+    XLSX.writeFile(wb,`ioffice_${o.no}.xlsx`);
+  }else{
+    const keys=Object.keys(rows[0]), csv='﻿'+[keys.join(','),...rows.map(r=>keys.map(k=>`"${String(r[k]).replace(/"/g,'""')}"`).join(','))].join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`ioffice_${o.no}.csv`;a.click();
+  }
+}
+function downloadPDF(o){
+  if(o.status!=='paid')return alert('Төлбөр баталгаажаагүй захиалгын файлыг татах боломжгүй.');
+  const rows=o.items.map((s,i)=>`<tr><td>${i+1}</td><td><b>${esc(s.building)}</b><br>${esc(s.address)}</td><td>${s.floor}</td><td>${s.area}</td><td>${s.grade}</td><td>${fmt(s.price)}</td><td>${fmt(s.total)}</td><td>${yn(s.vat)} / ${yn(s.util)}</td><td>${s.availableFrom}</td><td>${esc(s.contact)}<br>${esc(s.phone)}</td><td>${s.verifiedAt}</td></tr>`).join('');
+  const html=`<!doctype html><html><head><meta charset="utf-8"><title>iOffice.mn ${o.no}</title><style>body{font:10.5px Arial,sans-serif;color:#0e1a2f;margin:0}.hd{background:#081a3a;color:#fff;padding:12px 14px;border-bottom:3px solid #d6aa55}.hd h1{font-size:18px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #cdd7e5;padding:4px 5px;text-align:left;vertical-align:top}th{background:#e6edf7}.demo{background:#fdf3dc;padding:6px 8px;border:1px solid #f0d9a4;margin:8px 0}@page{size:A4 landscape;margin:12mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>
+  <div class="hd"><h1>iOffice.mn — Сул талбайн жагсаалт</h1>
+  <div>Захиалга: <b>${o.no}</b> · ${esc(o.filterText)} · ${o.count} талбай · Мэдээллийн огноо: ${o.dataFrom} – ${o.dataTo} · Үүсгэсэн: ${nowStr()}</div></div>
+  ${TEST_MODE?'<div class="demo"><b>ДЕМО ӨГӨГДӨЛ</b> — туршилтын горимоор үүсгэсэн файл. Бодит талбай биш.</div>':''}
+  <table><thead><tr><th>№</th><th>Барилга, хаяг</th><th>Давхар</th><th>м²</th><th>Зэр.</th><th>${unitOf(o.type)}</th><th>${o.type==='rent'?'Сарын нийт ₮':'Нийт үнэ ₮'}</th><th>НӨАТ / Ашиглалт</th><th>Нүүх огноо</th><th>Холбоо барих</th><th>Баталгаажсан</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
+  const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
+  const d=f.contentWindow.document;d.open();d.write(html);d.close();
+  setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),3000)},300);
+}
+
+/* ================= Зах зээлийн тойм ================= */
+function periods(){
+  const lm=new Date(TODAY.getFullYear(),TODAY.getMonth()-1,1), base=lm.getFullYear()*12+lm.getMonth();
+  const months=[];for(let k=0;k<6;k++){const d=new Date(lm.getFullYear(),lm.getMonth()-k,1),y=d.getFullYear(),m=d.getMonth(),end=new Date(y,m+1,0);
+    months.push({id:`m-${y}-${pad(m+1)}`,kind:'month',k,title:`${y} оны ${m+1}-р сарын тойм`,start:iso(d),end:iso(end),pub:iso(addDays(end,5))})}
+  const cq=Math.floor(TODAY.getMonth()/3), quarters=[];
+  for(let q=1;q<=4;q++){const qs=new Date(TODAY.getFullYear(),cq*3-3*q,1),y=qs.getFullYear(),qi=Math.floor(qs.getMonth()/3)+1,end=new Date(y,qs.getMonth()+3,0);
+    quarters.push({id:`q-${y}-${qi}`,kind:'quarter',k:base-(y*12+qs.getMonth()+1),title:`${y} оны ${qi}-р улирлын тайлан`,start:iso(qs),end:iso(end),pub:iso(addDays(end,10))})}
+  return {months,quarters};
+}
+const isPub=r=>DB.pubOverride[r.id]??(r.pub<=iso(TODAY));
+const factor=(t,g,k)=>1-k*(t==='rent'?0.005:0.0035)+(H(t+g+k)-.5)*0.014;
+function statsBy(type,k,keyOf,keys){
+  return keys.map(key=>{
+    const ss=DB.spaces.filter(s=>s.type===type&&BMAP[s.buildingId]&&keyOf(BMAP[s.buildingId])===key);
+    const pr=ss.map(s=>s.price*factor(type,BMAP[s.buildingId].grade,k));
+    const n=Math.max(0,ss.length-Math.round(H(`n${type}${key}${k}`)*Math.min(3,ss.length*.2)));
+    const vac=ss.filter(s=>s.status==='vacant').reduce((a,s)=>a+s.area,0)*(1+(H(`v${type}${key}${k}`)-.5)*.2);
+    const cn=Math.floor(H(`c${type}${key}${k}`)*5), med=n?median(pr):null;
+    return {key,med,n,vac,cn,closed:(cn>=2&&med)?med*(.91+H(`cp${type}${key}${k}`)*.05):null};
+  });
+}
+const allMed=(t,k)=>median(DB.spaces.filter(s=>s.type===t&&BMAP[s.buildingId]).map(s=>s.price*factor(t,BMAP[s.buildingId].grade,k)));
+const vacM2=(t,k)=>DB.spaces.filter(s=>s.type===t&&s.status==='vacant').reduce((a,s)=>a+s.area,0)*(1+(H('vac'+t+k)-.5)*.12);
+const nList=(t)=>DB.spaces.filter(s=>s.type===t).length;
+function reportKPI(r){
+  const pk=r.kind==='month'?r.k+1:r.k+3;
+  return {rent:allMed('rent',r.k),rentPrev:allMed('rent',pk),sale:allMed('sale',r.k),salePrev:allMed('sale',pk),vac:vacM2('rent',r.k),vacPrev:vacM2('rent',pk),n:nList('rent')+nList('sale')};
+}
+function kpiBlock(r,cls='kpis'){
+  const x=reportKPI(r), cmp=r.kind==='month'?'өмнөх сараас':'өмнөх улирлаас';
+  return `<div class="${cls}">
+    <div class="kpi"><div class="l">${ic('trend')}Түрээсийн медиан</div><div class="v">${fmtT(x.rent)}</div><div class="m">₮/м²/сар · зарласан үнэ<br>${chg((x.rent/x.rentPrev-1)*100)} ${cmp}</div></div>
+    <div class="kpi"><div class="l">${ic('building')}Худалдааны медиан</div><div class="v">${(x.sale/1e6).toFixed(2)} сая ₮</div><div class="m">₮/м² · зарласан үнэ<br>${chg((x.sale/x.salePrev-1)*100)} ${cmp}</div></div>
+    <div class="kpi"><div class="l">${ic('area')}Бүртгэлтэй сул талбай</div><div class="v">${fmt(x.vac)} м²</div><div class="m">түрээс<br>${chg((x.vac/x.vacPrev-1)*100)} ${cmp}</div></div>
+    <div class="kpi"><div class="l">${ic('chart')}Түүвэр</div><div class="v">${x.n} зар</div><div class="m">${r.start} – ${r.end}</div></div>
+  </div>`;
+}
+function bars(rows,t){
+  const max=Math.max(...rows.filter(r=>r.med).map(r=>r.med));
+  return rows.map(r=>`<div class="bar-row"><b>${esc(r.key)}</b><div class="bar-track"><div class="bar" style="width:${r.med?Math.max(3,r.med/max*100):0}%"></div></div><span class="num">${r.med?fmtPrice(t,r.med):'—'}</span></div>`).join('');
+}
+function statTable(t,cur,prev,keyLabel){
+  return `<div class="tscroll"><table class="data"><thead><tr><th>${keyLabel}</th><th class="num">Зарласан үнийн медиан (${unitOf(t)})</th><th class="num">Өөрчлөлт</th><th class="num">Түүвэр (n)</th><th class="num">Сул талбай (м²)</th><th class="num">Хаагдсан хэлцлийн медиан</th></tr></thead><tbody>
+  ${cur.map((c,i)=>{const p=prev[i];return `<tr><td><b>${esc(c.key)}</b></td><td class="num">${c.med?fmtPrice(t,c.med):'—'}${c.n&&c.n<3?' <span class="note">(түүвэр бага)</span>':''}</td><td class="num">${c.med&&p.med?chg((c.med/p.med-1)*100):'—'}</td><td class="num">${c.n}</td><td class="num">${fmt(c.vac)}</td><td class="num">${c.closed?fmtPrice(t,c.closed)+` <span class="note">(n=${c.cn})</span>`:'<span class="note">түүвэр хүрэлцээгүй</span>'}</td></tr>`}).join('')}
+  </tbody></table></div>`;
+}
+function openReport(id){
+  const {months,quarters}=periods(), r=[...months,...quarters].find(x=>x.id===id); if(!r)return;
+  const pk=r.kind==='month'?r.k+1:r.k+3, cmp=r.kind==='month'?'өмнөх сартай':'өмнөх улиралтай';
+  const g=t=>statsBy(t,r.k,b=>b.grade,GRADES), gp=t=>statsBy(t,pk,b=>b.grade,GRADES);
+  const d=t=>statsBy(t,r.k,b=>b.district,DISTRICTS), dp=t=>statsBy(t,pk,b=>b.district,DISTRICTS);
+  const x=reportKPI(r), rc=(x.rent/x.rentPrev-1)*100, top=d('rent').filter(z=>z.med).sort((a,b)=>b.med-a.med)[0];
+  let html=`<p class="eyebrow">${r.kind==='month'?'Сарын тойм':'Улирлын дэлгэрэнгүй тайлан'}</p>
+    <h2 style="font-size:26px">${r.title}</h2>
+    <div class="row"><span class="tag-demo">Демо өгөгдөл</span><span class="note">${ic('cal')} Хамрах хугацаа: ${r.start} – ${r.end} · Нийтэлсэн: ${r.pub}</span></div>
+    ${kpiBlock(r,'kpis k4')}
+    <h3 style="margin-top:24px" class="row">${ic('trend')}Түрээс — зэрэглэлээр</h3>${bars(g('rent'),'rent')}${statTable('rent',g('rent'),gp('rent'),'Зэрэглэл')}
+    <h3 style="margin-top:24px" class="row">${ic('building')}Худалдаа — зэрэглэлээр</h3>${statTable('sale',g('sale'),gp('sale'),'Зэрэглэл')}`;
+  if(r.kind==='quarter'){
+    html+=`<h3 style="margin-top:24px" class="row">${ic('pin')}Түрээс — дүүргээр</h3>${statTable('rent',d('rent'),dp('rent'),'Дүүрэг')}
+    <h3 style="margin-top:24px" class="row">${ic('pin')}Худалдаа — дүүргээр</h3>${statTable('sale',d('sale'),dp('sale'),'Дүүрэг')}
+    <h3 style="margin-top:24px">Дүгнэлт</h3>
+    <p>Улирлын түрээсийн зарласан үнийн медиан ${fmtT(x.rent)}/м²/сар болж, ${cmp} харьцуулахад ${Math.abs(rc).toFixed(1)}%-иар ${rc>=0?'өссөн':'буурсан'}. Хамгийн өндөр медиан ${top?top.key+' дүүрэгт ('+fmtT(top.med)+')':'—'} бүртгэгдсэн. Бүртгэлтэй сул түрээсийн талбай нийт ${fmt(x.vac)} м².</p>`;
+  }
+  html+=`<div class="method">${ic('info')}<div><b>Сул талбайн хувь:</b> тооцоогүй. Хотын нийт оффисын нөөцийн баталгаатай суурь өгөгдөл бүрдсэний дараа тооцно.</div></div>
+    <h3 style="margin-top:20px;font-size:16px">Аргачлал ба эх сурвалж</h3>
+    <ul class="note" style="font-size:13px;padding-left:18px">
+      <li><b>Зарласан үнэ</b> — тухайн хугацаанд iOffice.mn-д идэвхтэй байсан зарын ₮/м² медиан. <b>Хаагдсан хэлцэл</b> — эзэмшигч, брокероос баталгаажуулсан гэрээний үнэ; түүвэр 2-оос бага бол харуулахгүй.</li>
+      <li>Өөрчлөлт: ${cmp} (ижил урттай үе) харьцуулсан. НӨАТ багтсан эсэхийн ялгааг тэгшитгээгүй.</li>
+      <li>Ижил талбайн давхардсан бичлэгийг нэг гэж тоолсон.</li>
+      <li>Эх сурвалж: iOffice.mn мэдээллийн сан (эзэмшигчийн мэдээлэл, брокер, талбайн шалгалт). <b>Энэ тайлангийн бүх тоо демо өгөгдөл.</b></li>
+    </ul>`;
+  modal(html);
+}
+function weeks(){const dow=(TODAY.getDay()+6)%7, mon=addDays(TODAY,-dow), out=[];for(let i=0;i<5;i++){const s=addDays(mon,-7*i);out.push({i,start:iso(s),end:iso(addDays(s,6))})}return out}
+function weekNews(w){
+  const nv=DB.spaces.filter(s=>s.status==='vacant'&&s.verifiedAt>=w.start&&s.verifiedAt<=w.end).length;
+  const gone=2+Math.floor(H('g'+w.start)*6), sb=median(DB.spaces.filter(s=>s.type==='rent'&&BMAP[s.buildingId]?.district==='Сүхбаатар'&&BMAP[s.buildingId]?.grade==='B+').map(s=>s.price))*(1+(H('w'+w.start)-.5)*.02);
+  return [`${nv} сул талбай энэ хугацаанд дахин шалгагдаж баталгаажлаа.`,`${gone} талбай түрээслэгдэж эсвэл захиалагдаж сул жагсаалтаас хасагдлаа.`,`Сүхбаатар дүүргийн B+ зэрэглэлийн түрээсийн зарласан үнийн медиан ${fmtT(sb)}/м²/сар.`];
+}
+let archTab='month';
+function renderMarket(){
+  const {months,quarters}=periods(), pm=months.filter(isPub), pq=quarters.filter(isPub), lm=pm[0], lq=pq[0];
+  const feat=(r,label,btn,icon)=>r?`<article class="card feature"><div class="feature-head"><p class="eyebrow">${label}</p><h3>${r.title}</h3></div><div class="feature-body">${kpiBlock(r)}<button class="btn btn-primary" data-rep="${r.id}">${ic(icon)}${btn}</button></div></article>`:`<article class="card"><p>Нийтэлсэн ${label.toLowerCase()} алга.</p></article>`;
+  $('#marketBody').innerHTML=`
+    <div class="sec-head"><div><p class="eyebrow">Зах зээлийн тойм</p><h2>Сүүлийн тойм ба тайлан</h2></div><div class="row"><p class="sub" style="color:var(--mut);margin:0">7 хоног бүр мэдээ · сар бүр тойм · улирал бүр дэлгэрэнгүй тайлан</p><span class="tag-demo">Демо өгөгдөл</span></div></div>
+    <div class="grid2">
+      ${feat(lm,'Сарын тойм','Тойм унших','news')}
+      ${feat(lq,'Улирлын дэлгэрэнгүй тайлан','Тайлан унших','chart')}
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card"><div class="tabs" id="archTabs"><button data-a="week">${ic('news')}7 хоногийн мэдээ</button><button data-a="month">${ic('cal')}Сарын тойм</button><button data-a="quarter">${ic('chart')}Улирлын тайлан</button></div><div id="archBody"></div></div>
+      <div class="card subscribe"><p class="eyebrow">Имэйлээр авах</p><h3>Тоймыг имэйлээрээ аваарай</h3>
+        <p class="note" style="font-size:14px">Сарын тойм, улирлын тайлан нийтлэгдмэгц имэйлээр хүргэнэ.</p>
+        <form id="subForm" class="row"><input type="email" id="subEmail" placeholder="name@company.mn" required style="flex:1;min-width:200px"><button class="btn btn-gold">${ic('mail')}Бүртгүүлэх</button></form>
+        <p class="note" id="subMsg"></p>
+        <ul class="incl" style="margin:18px 0 0">
+          <li>${ic('news')}7 хоног бүрийн зах зээлийн товч мэдээ</li>
+          <li>${ic('cal')}Сарын тойм — зэрэглэл, дүүргээр м² үнийн медиан</li>
+          <li>${ic('chart')}Улирлын дэлгэрэнгүй тайлан, харьцуулалт</li>
+          <li>${ic('building')}Шинээр баталгаажсан сул талбайн тоо</li>
+          <li>${ic('shield')}Хүссэн үедээ захиалгаа цуцлах боломжтой</li>
+        </ul></div>
+    </div>`;
+  $$('[data-rep]',$('#marketBody')).forEach(b=>b.onclick=()=>openReport(b.dataset.rep));
+  const drawArch=()=>{
+    $$('#archTabs button').forEach(b=>b.classList.toggle('on',b.dataset.a===archTab));
+    let h='';
+    if(archTab==='week')h=weeks().map(w=>`<div class="li news" style="display:block"><div class="d">${ic('cal')} ${w.start} – ${w.end}${w.i===0?' · энэ 7 хоног':''} · <span class="tag-demo">Демо</span></div>${weekNews(w).map(t=>`<p>• ${esc(t)}</p>`).join('')}</div>`).join('');
+    else{const list=(archTab==='month'?months:quarters).filter(isPub);h=list.length?list.map(r=>`<div class="li"><div><div class="t">${ic(archTab==='month'?'news':'chart')}${r.title}</div><div class="d">${r.start} – ${r.end} · нийтэлсэн ${r.pub}</div></div><button class="btn btn-ghost btn-sm" data-rep="${r.id}">Унших ${ic('arrow')}</button></div>`).join(''):'<p class="note">Нийтэлсэн тайлан алга.</p>'}
+    $('#archBody').innerHTML=h; $$('[data-rep]',$('#archBody')).forEach(b=>b.onclick=()=>openReport(b.dataset.rep));
+  };
+  $$('#archTabs button').forEach(b=>b.onclick=()=>{archTab=b.dataset.a;drawArch()}); drawArch();
+  $('#subForm').onsubmit=e=>{e.preventDefault();const v=$('#subEmail').value.trim();if(!DB.subs.includes(v))DB.subs.push(v);save();$('#subEmail').value='';
+    $('#subMsg').textContent=TEST_MODE?'Бүртгэгдлээ. Туршилтын горим тул имэйл бодитоор илгээгдэхгүй.':'Бүртгэгдлээ.'};
+}
+
+/* ================= Зэрэглэл ================= */
+const GRADE_INFO=[
+ ['A+','Премиум','Хотын төвийн шилдэг байршил, 2015 оноос хойш баригдсан олон улсын стандартын барилга. Төвлөрсөн агааржуулалт, өндөр хурдны лифт, 24/7 хамгаалалт, газар доорх зогсоол.','linear-gradient(135deg,#f2d391,#b8862f)'],
+ ['A','Дээд','Бизнесийн бүсэд, орчин үеийн барилга. Агааржуулалт, хүрэлцээтэй лифт, зогсоол, мэргэжлийн барилгын менежменттэй.','linear-gradient(135deg,#0c2552,#081a3a)'],
+ ['B+','Сайн','Сайн байршилтай, шинэчлэгдсэн барилга. Лифт, хамгаалалт, хэсэгчилсэн зогсоолтой; инженерийн систем хангалттай.','linear-gradient(135deg,#1f5fe0,#133672)'],
+ ['B','Дундаж','Дундаж засвартай, үндсэн дэд бүтэц бүрэн. Зогсоол хязгаарлагдмал, үйлчилгээ стандарт түвшинд.','linear-gradient(135deg,#3b82f6,#1f5fe0)'],
+ ['C+','Хэмнэлттэй','Хуучин барилга, хэсэгчлэн засварласан. Үнэ хямд, үндсэн нөхцөл хангагдсан.','linear-gradient(135deg,#64748b,#3d4b63)'],
+ ['C','Энгийн','Засвар шаардлагатай, үйлчилгээ, зогсоол хязгаарлагдмал. Хамгийн хямд ангилал.','linear-gradient(135deg,#94a3b8,#64748b)']];
+function gradeHTML(){
+  return `<div class="gcards">${GRADE_INFO.map(([g,n,t,bg])=>`<div class="card gcard"><div class="gbadge" style="background:${bg}">${g}</div><div><h3>${n} зэрэглэл</h3><p>${t}</p></div></div>`).join('')}</div>
+  <div class="method">${ic('info')}<div><b>Хэрхэн тогтоодог вэ?</b> Барилга бүрийг 100 онооны системээр үнэлнэ: байршил (30), барилгын чанар, нас (25), инженерийн систем (20), менежмент, үйлчилгээ (15), зогсоол (10). Онооны дагуу 6 ангилалд хуваана. Зэрэглэлийг шинэ мэдээлэл ирэх бүрт, мөн жилд нэг удаа хянана. <i>Энэ аргачлалын жингүүд төсөл — баталгаажуулах шаардлагатай.</i></div></div>`;
+}
+
+/* ================= Админ ================= */
+let adminTab='import', pendingImport=null;
+function markCustom(){DB.dataMode='custom';save()}
+function hist(msg){DB.history.unshift({at:nowStr(),msg});DB.history=DB.history.slice(0,300)}
+function renderAdmin(){
+  $$('#adminTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===adminTab));
+  const body=$('#adminBody'), st=S();
+  if(adminTab==='import'){
+    const vac=DB.spaces.filter(s=>s.status==='vacant').length;
+    body.innerHTML=`<div class="grid2">
+      <div class="card"><h3 class="row">${ic('sheet')}Excel / CSV импорт</h3>
+        <p class="note" style="font-size:13.5px">Нэг мөр = нэг талбай. Барилгыг нэрээр нь таньж, байхгүй бол шинээр бүртгэнэ. Ижил «барилга + төрөл + давхар + талбай»-тай мөрийг давхардуулахгүй, шинэчилнэ. Зэрэглэл: A+, A, B+, B, C+, C (+A гэж бичсэн ч танина).</p>
+        <button class="btn btn-ghost" id="tplBtn">${ic('download')}Загвар файл татах (.xlsx)</button>
+        <label style="margin-top:14px">Файл сонгох<input type="file" id="impFile" accept=".xlsx,.xls,.csv"></label>
+        <div class="row" style="margin:10px 0"><label class="inline"><input type="radio" name="impMode" value="merge" checked> Нэмэх / шинэчлэх</label><label class="inline"><input type="radio" name="impMode" value="replace"> Бүх өгөгдлийг солих</label></div>
+        <div id="impPreview"></div></div>
+      <div class="card"><h3 class="row">${ic('chart')}Өгөгдлийн төлөв</h3>
+        <dl class="sum"><dt>Горим</dt><dd>${DB.dataMode==='custom'?'<span class="badge b-ok">Өөрийн өгөгдөл</span>':'<span class="badge b-warn">Демо өгөгдөл</span>'}</dd>
+        <dt>Барилга</dt><dd>${DB.buildings.length}</dd><dt>Талбай</dt><dd>${DB.spaces.length} (сул ${vac})</dd>
+        <dt>Захиалга</dt><dd>${DB.orders.length}</dd><dt>Тойм захиалагч</dt><dd>${DB.subs.length}</dd></dl>
+        <button class="btn btn-ghost" id="resetDemo">${ic('refresh')}Демо өгөгдөл рүү буцаах</button>
+        <h3 style="margin-top:20px;font-size:16px">Өөрчлөлтийн түүх</h3>
+        <div style="max-height:260px;overflow:auto">${DB.history.slice(0,40).map(h=>`<div class="li" style="padding:6px 0"><span style="font-size:13px">${esc(h.msg)}</span><span class="d">${h.at}</span></div>`).join('')||'<p class="note">Одоогоор өөрчлөлт алга.</p>'}</div></div></div>`;
+    $('#tplBtn').onclick=downloadTemplate;
+    $('#impFile').onchange=e=>readImport(e.target.files[0]);
+    $('#resetDemo').onclick=()=>{if(!confirm('Импортолсон болон засварласан талбайн мэдээлэл устаж, демо өгөгдөл сэргэнэ. Үргэлжлүүлэх үү?'))return;DB.dataMode='demo';const g=genDemo();DB.buildings=g.buildings;DB.spaces=g.spaces;idx();hist('Демо өгөгдөл сэргээсэн');save();refreshAll()};
+  }
+  if(adminTab==='spaces'){
+    body.innerHTML=`<div class="card"><h3 class="row">${ic('building')}Барилгууд (${DB.buildings.length})</h3><div class="tscroll" style="max-height:320px"><table class="data mini"><thead><tr><th>Барилга</th><th>Дүүрэг</th><th>Бүс</th><th>Зэрэглэл</th><th class="num">Талбай</th></tr></thead><tbody>
+      ${DB.buildings.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.district)}</td><td>${esc(b.zone)}</td><td><select data-bg="${b.id}">${GRADES.map(g=>`<option ${g===b.grade?'selected':''}>${g}</option>`).join('')}</select></td><td class="num">${DB.spaces.filter(s=>s.buildingId===b.id).length}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="card" style="margin-top:16px"><div class="sec-head" style="margin-bottom:8px"><h3 style="margin:0" class="row">${ic('area')}Талбайнууд</h3><div class="row mini"><input id="spQ" placeholder="Барилгаар хайх"><select id="spT"><option value="">Бүх төрөл</option><option value="rent">Түрээс</option><option value="sale">Худалдаа</option></select><select id="spS"><option value="">Бүх төлөв</option>${Object.entries(STATUS_LABEL).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div></div>
+      <div class="tscroll" id="spTable"></div></div>`;
+    $$('[data-bg]',body).forEach(sel=>sel.onchange=()=>{const b=BMAP[sel.dataset.bg];hist(`${b.name}: зэрэглэл ${b.grade} → ${sel.value}`);b.grade=sel.value;markCustom()});
+    const draw=()=>{const q=$('#spQ').value.toLowerCase(),t=$('#spT').value,s=$('#spS').value;
+      const rows=DB.spaces.filter(x=>{const b=BMAP[x.buildingId];return b&&(!q||b.name.toLowerCase().includes(q))&&(!t||x.type===t)&&(!s||x.status===s)}).slice(0,300);
+      $('#spTable').innerHTML=`<table class="data mini"><thead><tr><th>Барилга</th><th>Төрөл</th><th class="num">Давхар</th><th class="num">м²</th><th>Үнэ ₮/м²</th><th>Төлөв</th><th>Шалгасан</th><th>Эх сурвалж</th><th></th></tr></thead><tbody>
+      ${rows.map(x=>{const b=BMAP[x.buildingId],od=daysSince(x.verifiedAt)>=st.recheckDays;return `<tr><td>${esc(b.name)}<br><span class="note">${esc(b.district)} · ${b.grade}</span></td><td>${TYPE_LABEL[x.type]}</td><td class="num">${x.floor}</td><td class="num">${x.area}</td><td><input type="number" data-price="${x.id}" value="${x.price}"></td><td><select data-st="${x.id}">${Object.entries(STATUS_LABEL).map(([k,v])=>`<option value="${k}" ${k===x.status?'selected':''}>${v}</option>`).join('')}</select></td><td>${x.verifiedAt}${od?' <span class="badge b-bad">хугацаа хэтэрсэн</span>':''}</td><td class="note">${esc(x.source)}</td><td><button class="btn btn-ghost btn-sm" data-ver="${x.id}">Шалгасан ✓</button></td></tr>`}).join('')}</tbody></table>
+      <p class="note">${rows.length} мөр харуулж байна (дээд тал нь 300).</p>`;
+      wireSpaceEdits($('#spTable'),draw)};
+    ['spQ','spT','spS'].forEach(id=>$('#'+id).oninput=draw); draw();
+  }
+  if(adminTab==='recheck'){
+    const due=DB.spaces.filter(s=>['vacant','reserved'].includes(s.status)&&daysSince(s.verifiedAt)>=st.recheckDays-3).sort((a,b)=>a.verifiedAt.localeCompare(b.verifiedAt));
+    body.innerHTML=`<div class="card"><h3 class="row">${ic('clock')}Дахин шалгах хугацаа болсон талбай (${due.length})</h3><p class="note">Сул/захиалагдсан төлөвтэй, ${st.recheckDays} хоногоос дээш (эсвэл 3 хоногийн дотор хугацаа нь дуусах) шалгаагүй талбай. Хугацаа хэтэрсэн талбай төлбөртэй багцад орохгүй.</p>
+      <div class="tscroll" id="rcTable"><table class="data mini"><thead><tr><th>Барилга</th><th>Төрөл</th><th class="num">м²</th><th>Төлөв</th><th>Шалгасан</th><th>Хоног</th><th>Холбоо барих</th><th></th></tr></thead><tbody>
+      ${due.map(x=>{const b=BMAP[x.buildingId],d=daysSince(x.verifiedAt);return `<tr><td>${esc(b?.name)}<br><span class="note">${esc(b?.district)}</span></td><td>${TYPE_LABEL[x.type]}</td><td class="num">${x.area}</td><td><select data-st="${x.id}">${Object.entries(STATUS_LABEL).map(([k,v])=>`<option value="${k}" ${k===x.status?'selected':''}>${v}</option>`).join('')}</select></td><td>${x.verifiedAt}</td><td>${d>=st.recheckDays?`<span class="badge b-bad">${d-st.recheckDays} хоног хэтэрсэн</span>`:`<span class="badge b-warn">${st.recheckDays-d} хоног үлдсэн</span>`}</td><td>${esc(x.contactName)} · ${esc(x.contactPhone)}</td><td><button class="btn btn-ghost btn-sm" data-ver="${x.id}">Сул хэвээр ✓</button></td></tr>`}).join('')||'<tr><td colspan="8">Шалгах талбай алга.</td></tr>'}</tbody></table></div></div>`;
+    wireSpaceEdits($('#rcTable'),renderAdmin);
+  }
+  if(adminTab==='orders'){
+    body.innerHTML=`<div class="card"><h3 class="row">${ic('card')}Захиалга, QPay төлбөр, имэйл хүргэлт (${DB.orders.length})</h3>${TEST_MODE?testNote('Туршилтын горим: QPay, имэйлийн эрх тохируулаагүй. Бүх төлбөр, хүргэлт дуурайлга.'):''}
+      <div class="tscroll"><table class="data mini"><thead><tr><th>Дугаар</th><th>Огноо</th><th>Имэйл</th><th class="num">Талбай</th><th class="num">Дүн</th><th>Төлбөр</th><th>Хүргэлт</th><th>Үйлдэл</th></tr></thead><tbody>
+      ${DB.orders.map(o=>{const [c,l]=DELIV[o.delivery.status];const ps={pending:['b-mut','Хүлээгдэж буй'],paid:['b-ok','Төлсөн'],expired:['b-bad','Хугацаа дууссан']}[o.status];
+        return `<tr><td><b>${o.no}</b></td><td>${o.createdAt}</td><td>${esc(o.email)}</td><td class="num">${o.count}</td><td class="num">${fmt(o.amount)}</td><td><span class="badge ${ps[0]}">${ps[1]}</span></td><td><span class="badge ${c}">${l}</span><br><span class="note">${o.delivery.attempts.length} оролдлого</span></td>
+        <td class="row"><button class="btn btn-ghost btn-sm" data-ov="${o.no}">Үзэх</button>${o.status==='paid'?`<button class="btn btn-ghost btn-sm" data-dup="${o.no}">Давхар мэдэгдэл (тест)</button><button class="btn btn-ghost btn-sm" data-fail="${o.no}">Саатал (тест)</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="8">Захиалга алга.</td></tr>'}</tbody></table></div>
+      <div id="ordLog"></div></div>`;
+    $$('[data-ov]',body).forEach(b=>b.onclick=()=>{const o=findOrder(b.dataset.ov);$('#ordLog').innerHTML=`<h3 style="margin-top:18px;font-size:16px">${o.no} — үйл явдал</h3>${o.events.map(e=>`<div class="li" style="padding:6px 0"><span style="font-size:13px">${esc(e.msg)}</span><span class="d">${e.at}</span></div>`).join('')}`});
+    $$('[data-dup]',body).forEach(b=>b.onclick=()=>{const o=findOrder(b.dataset.dup);const r=qpayCallback(o.no,o.processed[0]);alert(r==='duplicate'?'Давхар мэдэгдлийг танин, дахин боловсруулаагүй. Захиалга нэг л удаа төлөгдсөн.':r);renderAdmin()});
+    $$('[data-fail]',body).forEach(b=>b.onclick=()=>{const o=findOrder(b.dataset.fail);o.delivery.status='failed';o.delivery.attempts.push({at:nowStr(),result:'Саатсан (тест)'});o.events.push({at:nowStr(),msg:'Имэйл хүргэлт саатсан (тест)'});save();renderAdmin()});
+  }
+  if(adminTab==='reports'){
+    const {months,quarters}=periods(), all=[...quarters,...months];
+    const nm=new Date(TODAY.getFullYear(),TODAY.getMonth()+1,0);
+    body.innerHTML=`<div class="card"><h3 class="row">${ic('news')}Тайлан нийтлэх</h3>
+      <p class="note" style="font-size:13.5px">Сар, улирал дуусахад тухайн үеийн өгөгдлөөр ноорог автоматаар үүснэ. Админ хянаж нийтэлсний дараа сайтад гарч, ${DB.subs.length} захиалагчид имэйлээр хүргэнэ. Дараагийн ноорог: <b>${iso(nm)}</b> (${TODAY.getFullYear()} оны ${TODAY.getMonth()+1}-р сар).</p>
+      <div class="tscroll"><table class="data mini"><thead><tr><th>Тайлан</th><th>Хугацаа</th><th>Төлөв</th><th>Үйлдэл</th></tr></thead><tbody>
+      ${all.map(r=>{const p=isPub(r),sent=DB.reportSends.filter(x=>x.id===r.id).length;return `<tr><td><b>${r.title}</b></td><td>${r.start} – ${r.end}</td><td>${p?'<span class="badge b-ok">Нийтэлсэн</span>':'<span class="badge b-warn">Ноорог</span>'}${sent?` <span class="note">· ${sent} удаа илгээсэн</span>`:''}</td>
+      <td class="row"><button class="btn btn-ghost btn-sm" data-rv="${r.id}">Харах</button><button class="btn btn-ghost btn-sm" data-pub="${r.id}">${p?'Нийтлэлийг цуцлах':'Нийтлэх'}</button>${p?`<button class="btn btn-ghost btn-sm" data-send="${r.id}">Захиалагчдад илгээх</button>`:''}</td></tr>`}).join('')}</tbody></table></div></div>`;
+    $$('[data-rv]',body).forEach(b=>b.onclick=()=>openReport(b.dataset.rv));
+    $$('[data-pub]',body).forEach(b=>b.onclick=()=>{const r=all.find(x=>x.id===b.dataset.pub);DB.pubOverride[r.id]=!isPub(r);hist(`${r.title}: ${DB.pubOverride[r.id]?'нийтэлсэн':'нийтлэлийг цуцалсан'}`);save();renderMarket();renderAdmin()});
+    $$('[data-send]',body).forEach(b=>b.onclick=()=>{DB.reportSends.push({id:b.dataset.send,at:nowStr(),n:DB.subs.length});save();alert(TEST_MODE?`Туршилтын горим: ${DB.subs.length} захиалагчид илгээх хүсэлт бүртгэгдлээ. Имэйл бодитоор илгээгээгүй.`:'Илгээлээ.');renderAdmin()});
+  }
+  if(adminTab==='settings'){
+    body.innerHTML=`<form class="card" id="setForm" style="max-width:680px"><h3 class="row">${ic('wallet')}Мэдээллийн багцын үнэ ба тохиргоо</h3>
+      <div class="split">
+        <label>Суурь үнэ (₮)<input type="number" name="base" value="${st.base}" min="0"></label>
+        <label>Нэг талбай тутамд (₮)<input type="number" name="perSpace" value="${st.perSpace}" min="0"></label>
+        <label>Дээд үнэ (₮)<input type="number" name="max" value="${st.max}" min="0"></label>
+        <label>Дахин шалгах хугацаа (хоног)<input type="number" name="recheckDays" value="${st.recheckDays}" min="1"></label>
+        <label>Нэхэмжлэхийн хугацаа (минут)<input type="number" name="invoiceMin" value="${st.invoiceMin}" min="1"></label>
+      </div>
+      <p class="note">Багцын үнэ = суурь + талбай тутамд × тоо (дээд үнээс хэтрэхгүй). Жишээ: 8 талбай → ${fmtT(calcPrice(8))}. Тохирох талбай 0 бол төлбөр авахгүй.</p>
+      <div class="row"><button class="btn btn-primary">Хадгалах</button><span class="note" id="setMsg"></span></div></form>`;
+    $('#setForm').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);for(const [k,v] of fd)DB.settings[k]=Math.max(0,Number(v)||0);hist('Тохиргоо шинэчилсэн');save();renderAdmin();renderLive();$('#setMsg').textContent='Хадгаллаа.'};
+  }
+}
+function wireSpaceEdits(root,redraw){
+  $$('[data-st]',root).forEach(sel=>sel.onchange=()=>{const s=DB.spaces.find(x=>x.id===sel.dataset.st),b=BMAP[s.buildingId];hist(`${b.name}, ${s.floor}-р давхар ${s.area}м²: төлөв ${STATUS_LABEL[s.status]} → ${STATUS_LABEL[sel.value]}`);s.status=sel.value;s.verifiedAt=iso(TODAY);markCustom();redraw()});
+  $$('[data-price]',root).forEach(inp=>inp.onchange=()=>{const s=DB.spaces.find(x=>x.id===inp.dataset.price),b=BMAP[s.buildingId],v=Math.round(Number(inp.value));if(!(v>0))return;hist(`${b.name}, ${s.floor}-р давхар ${s.area}м²: үнэ ${fmt(s.price)} → ${fmt(v)}`);s.price=v;markCustom()});
+  $$('[data-ver]',root).forEach(btn=>btn.onclick=()=>{const s=DB.spaces.find(x=>x.id===btn.dataset.ver),b=BMAP[s.buildingId];hist(`${b.name}, ${s.floor}-р давхар ${s.area}м²: ${STATUS_LABEL[s.status]} төлөвийг баталгаажуулсан`);s.verifiedAt=iso(TODAY);markCustom();redraw()});
+}
+const TPL_HEAD=['Барилга','Дүүрэг','Бүс','Хаяг','Зэрэглэл','Төрөл (Түрээс/Худалдаа)','Давхар','Талбай м²','Үнэ ₮/м² (түрээс: сард)','НӨАТ багтсан (Тийм/Үгүй)','Ашиглалтын зардал багтсан (Тийм/Үгүй)','Нүүх боломжтой огноо','Холбоо барих нэр','Утас','Төлөв (Сул/Захиалагдсан/Түрээслэгдсэн/Зарагдсан)','Шалгасан огноо','Эх сурвалж'];
+function downloadTemplate(){
+  if(!window.XLSX)return alert('Excel сан ачаалагдаагүй байна. Интернэт холболтоо шалгана уу.');
+  const ws=XLSX.utils.aoa_to_sheet([TPL_HEAD,['Жишээ тауэр','Сүхбаатар','Олимпын гудамж','Сүхбаатар дүүрэг, 1-р хороо','B+','Түрээс',5,150,58000,'Тийм','Үгүй',iso(addDays(TODAY,30)),'Б. Нэр','0000-0000','Сул',iso(TODAY),'Эзэмшигчийн мэдээлэл'],['Жишээ плаза','Хан-Уул','Зайсан','Хан-Уул дүүрэг, 11-р хороо','+A','Худалдаа',12,220,9800000,'Тийм','Тийм',iso(addDays(TODAY,60)),'Д. Нэр','0000-0000','Сул',iso(TODAY),'Брокер']]);
+  ws['!cols']=TPL_HEAD.map(h=>({wch:Math.max(12,Math.min(28,h.length+2))}));
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Талбай');XLSX.writeFile(wb,'ioffice_import_zagvar.xlsx');
+}
+const FIELD_ALIAS={building:['барилга','building'],district:['дүүрэг','district'],zone:['бүс','zone'],address:['хаяг','address'],grade:['зэрэглэл','grade'],type:['төрөл','type'],floor:['давхар','floor'],area:['талбай','area'],price:['үнэ','price'],vat:['нөат','vat'],util:['ашиглалт','util'],available:['нүүх','available'],contact:['холбоо барих','contact'],phone:['утас','phone'],status:['төлөв','status'],verified:['шалгасан','verified'],source:['эх сурвалж','source']};
+function normGrade(v){let s=String(v||'').trim().toUpperCase().replace(/\s/g,'').replace(/А/g,'A').replace(/В/g,'B').replace(/С/g,'C');if(s.startsWith('+'))s=s.slice(1)+'+';return GRADES.includes(s)?s:null}
+function normDistrict(v){const s=String(v||'').trim().replace(/\s*дүүрэг$/i,'');if(DIST_ALIAS[s.toUpperCase()])return DIST_ALIAS[s.toUpperCase()];return DISTRICTS.find(d=>d.toLowerCase()===s.toLowerCase())||null}
+function normType(v){const s=String(v||'').toLowerCase();return /түрээс|rent/.test(s)?'rent':/худалд|sale|зарах/.test(s)?'sale':null}
+function normStatus(v){const s=String(v||'').toLowerCase();if(!s)return 'vacant';if(/захиал|reserv/.test(s))return 'reserved';if(/түрээсл|leas/.test(s))return 'leased';if(/зараг|sold/.test(s))return 'sold';if(/сул|vacant/.test(s))return 'vacant';return null}
+const yes=v=>/^(тийм|yes|true|1|y)$/i.test(String(v).trim());
+function toISO(v){if(v instanceof Date&&!isNaN(v))return iso(v);if(typeof v==='number')return iso(new Date(Math.round((v-25569)*864e5)));const m=String(v||'').match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);return m?`${m[1]}-${pad(m[2])}-${pad(m[3])}`:''}
+async function readImport(file){
+  if(!file)return; const box=$('#impPreview');
+  if(!window.XLSX){box.innerHTML='<p class="err">Excel сан ачаалагдаагүй байна.</p>';return}
+  try{
+    const wb=/\.csv$/i.test(file.name)?XLSX.read(await file.text(),{type:'string',cellDates:true}):XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});
+    const raw=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
+    const ok=[],errors=[];
+    raw.forEach((row,i)=>{
+      const r={};for(const [h,v] of Object.entries(row)){const hl=h.trim().toLowerCase();for(const [f,al] of Object.entries(FIELD_ALIAS))if(r[f]===undefined&&al.some(a=>hl.startsWith(a))){r[f]=v;break}}
+      const e=[], d=normDistrict(r.district), g=normGrade(r.grade), t=normType(r.type), st=normStatus(r.status), area=Number(r.area), price=Number(String(r.price).replace(/[^\d.]/g,''));
+      if(!String(r.building||'').trim())e.push('барилгын нэр хоосон'); if(!d)e.push('дүүрэг буруу'); if(!g)e.push('зэрэглэл буруу'); if(!t)e.push('төрөл буруу'); if(!(area>0))e.push('талбай буруу'); if(!(price>0))e.push('үнэ буруу'); if(!st)e.push('төлөв буруу');
+      if(e.length){errors.push(`${i+2}-р мөр: ${e.join(', ')}`);return}
+      ok.push({building:String(r.building).trim(),district:d,zone:String(r.zone||'').trim()||'Бусад',address:String(r.address||'').trim()||`${d} дүүрэг`,grade:g,type:t,floor:Number(r.floor)||1,area:Math.round(area),price:Math.round(price),
+        vat:yes(r.vat),util:yes(r.util),availableFrom:toISO(r.available)||iso(TODAY),contactName:String(r.contact||'').trim(),contactPhone:String(r.phone||'').trim(),status:st,verifiedAt:toISO(r.verified)||iso(TODAY),source:String(r.source||'Импорт').trim()});
+    });
+    pendingImport=ok;
+    box.innerHTML=`<div class="status ${errors.length?'bad':'ok'}">${ic(errors.length?'alert':'check')}${ok.length} мөр зөв${errors.length?`, ${errors.length} мөр алдаатай (импортлохгүй)`:''}</div>
+      ${errors.length?`<div style="max-height:140px;overflow:auto" class="note">${errors.slice(0,50).map(esc).join('<br>')}</div>`:''}
+      ${ok.length?`<button class="btn btn-primary" id="impGo" style="margin-top:10px">${ok.length} мөрийг импортлох</button>`:''}`;
+    if(ok.length)$('#impGo').onclick=doImport;
+  }catch(err){box.innerHTML=`<p class="err">Файл уншихад алдаа гарлаа: ${esc(err.message)}</p>`}
+}
+function doImport(){
+  const mode=$('input[name=impMode]:checked').value; let nb=0,ns=0,nu=0;
+  if(mode==='replace'){if(!confirm('Одоо байгаа бүх барилга, талбайн мэдээлэл устана. Үргэлжлүүлэх үү?'))return;DB.buildings=[];DB.spaces=[];idx()}
+  const byName=Object.fromEntries(DB.buildings.map(b=>[b.name.toLowerCase(),b]));
+  for(const r of pendingImport){
+    let b=byName[r.building.toLowerCase()];
+    if(!b){b={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:r.building,district:r.district,zone:r.zone,address:r.address,grade:r.grade,floors:Math.max(r.floor,5)};DB.buildings.push(b);byName[b.name.toLowerCase()]=b;nb++}
+    else Object.assign(b,{district:r.district,zone:r.zone,address:r.address,grade:r.grade});
+    const ex=DB.spaces.find(s=>s.buildingId===b.id&&s.type===r.type&&s.floor===r.floor&&s.area===r.area);
+    const data={type:r.type,floor:r.floor,area:r.area,price:r.price,vat:r.vat,util:r.util,availableFrom:r.availableFrom,status:r.status,verifiedAt:r.verifiedAt,source:r.source,contactName:r.contactName,contactPhone:r.contactPhone};
+    if(ex){if(ex.price!==r.price||ex.status!==r.status)hist(`${b.name}, ${r.floor}-р давхар ${r.area}м²: импортоор шинэчилсэн (үнэ ${fmt(ex.price)}→${fmt(r.price)}, ${STATUS_LABEL[ex.status]}→${STATUS_LABEL[r.status]})`);Object.assign(ex,data);nu++}
+    else{DB.spaces.push({id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),buildingId:b.id,...data});ns++}
+  }
+  idx(); hist(`Импорт: ${nb} шинэ барилга, ${ns} шинэ талбай, ${nu} талбай шинэчилсэн`); pendingImport=null; markCustom(); refreshAll();
+  $('#impPreview').innerHTML=`<div class="status ok">${ic('check')}Импорт амжилттай: ${nb} шинэ барилга, ${ns} шинэ талбай, ${nu} шинэчилсэн.</div>`;
+}
+
+/* ================= Эхлүүлэх ================= */
+function refreshAll(){fillZones();renderMarket();renderLive();if(!$('#admin').hidden)renderAdmin();if(lastSearch&&!$('#results').hidden)runSearch(false)}
+function route(){
+  const h=location.hash;
+  if(h==='#admin'){$('#site').hidden=true;$('#admin').hidden=false;renderAdmin();window.scrollTo(0,0)}
+  else{const was=$('#site').hidden;$('#site').hidden=false;$('#admin').hidden=true;
+    if(h.length>1){const t=document.getElementById(h.slice(1));if(t)setTimeout(()=>t.scrollIntoView({behavior:was?'auto':'smooth'}),0)}else if(was)window.scrollTo(0,0)}
+}
+load();
+buildFilterUI();
+renderLive();
+$('#gradeTable').innerHTML=gradeHTML();
+renderMarket();
+$('#yr').textContent=TODAY.getFullYear();
+$$('#typeSeg button').forEach(b=>b.onclick=()=>{curType=b.dataset.type;$$('#typeSeg button').forEach(x=>x.classList.toggle('on',x===b));fillPrice()});
+$('#fGrades').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;c.classList.toggle('on');c.classList.contains('on')?selGrades.add(c.dataset.g):selGrades.delete(c.dataset.g)};
+$('#fDistrict').onchange=fillZones;
+$('#searchForm').onsubmit=e=>{e.preventDefault();runSearch()};
+$('#gradeHelp').onclick=()=>modal(`${mhead('star','Зэрэглэлийг хэрхэн тогтоодог вэ?')}<div style="margin-top:14px">${gradeHTML()}</div>`);
+$('#modalX').onclick=closeModal;
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal()});
+$('#checkForm').onsubmit=e=>{e.preventDefault();const o=findOrder($('#ckNo').value);
+  if(!o||o.email.toLowerCase()!==$('#ckEmail').value.trim().toLowerCase()){$('#ckErr').textContent='Захиалга олдсонгүй. Дугаар, имэйлээ шалгана уу.';return}
+  $('#ckErr').textContent='';renderInvoice(o)};
+$$('#adminTabs button').forEach(b=>b.onclick=()=>{adminTab=b.dataset.t;renderAdmin()});
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
