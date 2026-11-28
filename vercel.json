@@ -1,20 +1,19 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
-    },
-    {
-      "source": "/",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
-      ]
-    }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/site.mjs": {"includeFiles": "{web/**,src/*.json,src/*.ttf}", "maxDuration": 25}
+  },
+  "rewrites": [
+    {"source": "/", "destination": "/api/site?__route=/"},
+    {"source": "/office-grades", "destination": "/api/site?__route=/office-grades"},
+    {"source": "/office-grades/:id", "destination": "/api/site?__route=/office-grades/:id"},
+    {"source": "/photo/:id", "destination": "/api/site?__route=/photo/:id"},
+    {"source": "/market-reports", "destination": "/api/site?__route=/market-reports"},
+    {"source": "/admin", "destination": "/api/site?__route=/admin"},
+    {"source": "/admin/:view", "destination": "/api/site?__route=/admin/:view"},
+    {"source": "/assets/:name", "destination": "/api/site?__route=/assets/:name"},
+    {"source": "/api/v1/:path*", "destination": "/api/site?__route=/api/v1/:path*"}
   ]
 }
