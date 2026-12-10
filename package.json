@@ -1,1 +1,8 @@
-{"name":"ioffice-ibcs","version":"1.0.0","private":true,"scripts":{"dev":"node server.cjs","start":"node server.cjs","build":"node --check public/app.js","test":"node --test"}}
+{
+  "name": "ioffice-mn",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "dev": "node dev-server.js" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.19.0" }
+}

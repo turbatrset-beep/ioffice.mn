@@ -1,5 +1,940 @@
-<!doctype html>
-<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iOffice.mn · Тун удахгүй</title>
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOffice.mn · Оффисоо байршлаар нь сонго</title>
+<meta name="description" content="Улаанбаатарын оффисын түрээсийн зах зээл: 16 байршлын 1 м²-ийн дундаж түрээс, оффисын зэрэглэл (IBCS 2026), улирлын тайлан, мэдээ. Оффисын хүсэлтээ илгээгээрэй.">
+<meta property="og:title" content="iOffice.mn · Оффисоо байршлаар нь сонго">
+<meta property="og:image" content="/img/hero.jpg">
+<meta name="theme-color" content="#1BA4EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 22 26%22%3E%3Cpath d=%22M11 0C4.9 0 0 4.8 0 10.8 0 18.4 11 26 11 26s11-7.6 11-15.2C22 4.8 17.1 0 11 0z%22 fill=%22%23FF7A45%22/%3E%3Ccircle cx=%2211%22 cy=%2210.5%22 r=%224%22 fill=%22white%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f0e4;color:#531f31;font-family:Arial,sans-serif}main{display:grid;grid-template-columns:1fr 1fr;min-height:100svh}section{padding:clamp(28px,5vw,92px);display:flex;flex-direction:column;justify-content:space-between;gap:55px}.brand{font-family:Georgia,serif;font-size:2rem;letter-spacing:-.06em}h1{font-family:Georgia,serif;font-weight:400;line-height:1.13;letter-spacing:-.045em;font-size:clamp(34px,4.1vw,84px);margin:0}small{font:inherit;display:block;font-size:.69em;margin-top:.4em}p{border-top:1px solid #bfa6a1;padding-top:1.2em;font-size:1.1rem;margin:0}img{width:100%;height:100svh;object-fit:cover;display:block}@media(max-width:700px){main{grid-template-columns:1fr}section{gap:34px}img{height:50svh;object-position:center 60%}}
-</style></head><body><main><section><div class="brand">iOffice.mn</div><h1>Ажлын орон сууцаа <small>www.iOffice.mn-ээс</small></h1><p lang="en">Coming soon…</p></section><img src="/office.webp" alt="Хот руу харсан том цонхтой оффисын хурлын өрөө"></main></body></html>
+/* VOICE: confident market guide for Ulaanbaatar office tenants
+   IDEA: a property market bulletin: city skyline cover, a request slip on top, the zone and grade ledger below
+   PICTURE: a drawn Ulaanbaatar skyline (Bogd Khan mountains, sail tower, government palace) behind the title
+   COLOUR and TYPE: brand Sky #1BA4EC, Sky 700 #0A73B8 buttons, Navy #0B2545 text, Coral #FF7A45 pin; Inter
+   LAYOUT: white header, hero with floating request card, zone price bar, four cards, then zones, grades, report, news */
+:root{color-scheme:light;--sky:#1BA4EC;--sky7:#0A73B8;--sky1:#E8F6FE;--navy:#0B2545;--coral:#FF7A45;--mute:#5B6B80;--line:#E3E8EF;--bg:#F5F8FB;--ok:#14936F;--okbg:#E3F7F0;--warn:#A35A00;--warnbg:#FFF2DE;--bad:#C2363B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;overflow-anchor:none}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;--hd:Montserrat,Inter,system-ui,sans-serif;color:var(--navy);background:#fff;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+.sw{display:flex;gap:6px;padding:6px 8px;background:var(--navy);align-items:center}
+.sw a{padding:6px 12px;border-radius:8px;text-decoration:none;color:#C9D6E6;font-weight:600;font-size:13px;min-height:36px;display:flex;align-items:center}
+.sw a.on{background:#fff;color:var(--navy)}
+.sw .tag{margin-left:auto;font-size:12px;color:#9FB2C8;padding-right:6px}
+.logo{display:flex;align-items:center;font-weight:800;font-size:28px;letter-spacing:-.03em;color:var(--navy);text-decoration:none;line-height:1}
+.logo svg{width:.78em;height:.95em;margin-right:.04em;transform:translateY(-.06em)}
+.logo .mn{color:var(--coral)}
+.hdr{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.hdr .inr{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(4vw,16px)}
+.hdr nav{display:flex;gap:4px}
+.hdr nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:17px;padding:10px 16px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+.hdr nav a:hover{background:var(--sky1)}
+.hero{position:relative;overflow:hidden;background:#CFE6F6;min-height:600px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right bottom}
+.hero::before{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(240,248,254,.55),rgba(240,248,254,0) 55%)}
+.hero .wrap{position:relative;max-width:1240px;margin:0 auto;padding:48px max(4vw,16px) 96px;display:grid;grid-template-columns:minmax(0,600px);gap:22px;align-items:start}
+.hero h1{font-size:clamp(36px,5.4vw,68px);line-height:1.02;margin:0;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.hero p{font-size:clamp(17px,1.6vw,21px);margin:14px 0 0;font-weight:500}
+.hero h1,.hero p{text-shadow:0 1px 18px rgba(255,255,255,.85)}
+.qf{background:#fff;border-radius:18px;padding:6px;box-shadow:0 20px 60px rgba(11,37,69,.22);position:relative;max-width:560px}
+.qf.open{border-radius:18px 18px 0 0}
+#qbody{position:absolute;left:0;right:0;top:100%;background:#fff;padding:14px 20px 20px;border-top:1px solid var(--line);border-radius:0 0 18px 18px;box-shadow:0 30px 60px rgba(11,37,69,.25);z-index:30}
+.hero{overflow:visible}.hero>img{overflow:hidden}.hero .wrap{z-index:5}
+.qh{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;text-align:left;cursor:pointer;padding:10px 12px;min-height:60px;border-radius:14px}
+.qh .qt{font-size:22px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.qh .vac{flex:1;font-size:14px;line-height:1.3;color:var(--mute);border-left:1px solid var(--line);padding-left:14px}
+.qh .vac b{color:var(--coral);font-size:17px}
+.qh .chev{width:40px;height:40px;flex:none;border-radius:50%;background:var(--sky7);position:relative}
+.qh .chev::after{content:'';position:absolute;left:14px;top:12px;width:10px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.qf.open .qh .chev{background:var(--sky1)}.qf.open .qh .chev::after{border-color:var(--sky7);transform:rotate(-135deg);top:17px}
+.qh:focus-visible{outline:3px solid var(--coral)}
+.opt{font-weight:500;color:#8796A8}
+.req{border:0;padding:0;margin:0}.req legend{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px;padding:0}
+.rq{display:flex;flex-wrap:wrap;gap:6px}
+.rc{position:relative;cursor:pointer}.rc input{position:absolute;opacity:0;width:1px;height:1px}
+.rc span{display:flex;align-items:center;min-height:40px;padding:6px 14px;border:1.5px solid #CBD5E1;border-radius:999px;font-size:14px;font-weight:600;color:var(--navy);background:#fff}
+.rc input:checked+span{background:var(--sky7);border-color:var(--sky7);color:#fff}
+.rc input:checked+span::before{content:'✓';margin-right:6px}
+.rc input:focus-visible+span{outline:2px solid var(--coral);outline-offset:2px}
+.qf h2{margin:0 0 12px;font-size:24px;letter-spacing:-.01em}
+.qf .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--navy)}
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.qg .full{grid-column:1/-1}
+.qf label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.qi{width:100%;border:1px solid #CBD5E1;border-radius:8px;padding:9px 10px;font-size:16px;min-height:44px;background:#fff}
+.qi:focus{outline:2px solid var(--sky);border-color:transparent}
+textarea.qi{min-height:64px;resize:vertical}
+.qbtn{width:100%;margin-top:12px;background:var(--sky7);color:#fff;border:0;border-radius:10px;min-height:48px;font-weight:700;font-size:17px;cursor:pointer}
+.qbtn:disabled{opacity:.6}
+.qe{color:var(--bad);font-size:13px;margin:6px 0 0}
+.qopen{position:fixed;right:20px;bottom:88px;z-index:15;background:var(--sky7);color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;box-shadow:0 10px 30px rgba(11,37,69,.25);min-height:48px;cursor:pointer}
+.pbar{position:relative;z-index:2;max-width:1240px;margin:-56px auto 0;padding:0 max(4vw,16px)}
+.pbar .inr{background:#fff;border-radius:18px 18px 0 0;box-shadow:0 16px 50px rgba(11,37,69,.14);display:grid;grid-template-columns:auto minmax(0,1.2fr) auto minmax(0,1fr) auto;align-items:center;gap:20px;padding:16px 22px}
+.pbar b.l{font-size:18px;white-space:nowrap;min-width:190px}
+.pbar .inr.r2{border-radius:0 0 18px 18px;border-top:1px solid var(--line);box-shadow:0 26px 50px rgba(11,37,69,.12)}
+.cta.ghost{background:var(--sky1);color:var(--sky7);font-size:16px}
+.pbar .cta{min-width:250px}
+.pbar .sep{width:1px;height:48px;background:var(--line)}
+.pbar .avg{text-align:center}
+.pbar .avg span{display:block;font-size:14px;font-weight:600}
+.pbar .avg strong{font-size:26px;color:var(--sky7);white-space:nowrap}
+.cta{background:var(--sky7);color:#fff;border:0;border-radius:12px;padding:14px 26px;font-weight:700;font-size:18px;cursor:pointer;min-height:52px;white-space:nowrap}
+.cards{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card4{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(11,37,69,.06);transition:transform .2s,box-shadow .2s}
+.card4:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(11,37,69,.12)}
+.card4:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.card4 svg{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.card4 .t{padding:14px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card4 h3{margin:0;font-size:21px;line-height:1.15}
+.card4 p{margin:0;font-size:14px;color:var(--mute)}
+.card4 .go{margin-top:auto;align-self:flex-end;width:36px;height:36px;border-radius:50%;background:var(--sky1);color:var(--sky7);display:grid;place-items:center;font-weight:700}
+.card4.dark{background:var(--navy);color:#fff;position:relative}
+.card4.dark .t{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(11,37,69,.95) 40%)}
+.card4.dark svg{aspect-ratio:auto;height:100%}
+.card4.dark h3{font-size:24px}.card4.dark p{color:#C9D6E6}
+.sec{padding:clamp(40px,6vw,80px) max(4vw,16px)}
+.sec.alt{background:var(--bg)}
+.sec .wrap{max-width:1240px;margin:0 auto}
+.sec h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+.sec .lead{color:var(--mute);margin:0 0 26px;max-width:46em}
+.zg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.zc{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#0A73B8;cursor:pointer;border:0;padding:0;text-align:left;color:#fff;display:block;width:100%}
+.zc>img,.zc>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.zc:hover>img,.zc:hover>svg{transform:scale(1.04)}
+.zc::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,22,48,0) 40%,rgba(8,22,48,.5) 62%,rgba(8,22,48,.92) 100%)}
+.zc .t{position:absolute;left:16px;right:16px;bottom:16px;z-index:1}
+.zc .t b{display:block;font-size:clamp(20px,2.1vw,28px);font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.zc .t span{display:block;font-size:15px;font-weight:600;color:#E3EEF8;margin-top:6px}
+.zc .t em{font-style:normal;font-weight:800;color:#fff;font-size:17px}
+.zc:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;cursor:pointer;color:var(--navy);min-height:44px;font-weight:600}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.gbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;margin-top:20px}
+.gsum{background:var(--navy);color:#fff;border-radius:18px;padding:24px}
+.gsum .g{font-size:64px;font-weight:800;line-height:1;color:var(--sky)}
+.gsum .gn{font-size:20px;font-weight:700;margin-top:4px}
+.gfil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
+.gb{font-style:normal;font-weight:700;color:var(--sky7)}
+.chip b{margin-right:4px}
+.std{font-size:26px;margin:48px 0 6px;line-height:1.2}.std small{display:block;font-size:17px;color:var(--sky7);font-weight:700;margin-top:4px}
+.gsum .n{display:flex;gap:28px;margin:18px 0}.gsum .n b{display:block;font-size:26px}.gsum .n span{font-size:13px;color:#9FB2C8}
+.gsum p{margin:0;color:#C9D6E6}
+.glist{border:1px solid var(--line);border-radius:18px;padding:8px 18px;max-height:420px;overflow:auto}
+.glist .r{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.glist .r:last-child{border:0}.glist .r span{color:var(--mute);text-align:right}
+.prin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+.pc{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.pc .no{width:30px;height:30px;border-radius:50%;background:var(--sky1);color:var(--sky7);font-weight:800;display:grid;place-items:center;font-size:14px}
+.pc b{display:block;margin:8px 0 4px;font-size:15px;line-height:1.25}
+.pc p{margin:0;font-size:13px;color:var(--mute)}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.scale div{border-radius:12px;padding:10px 12px;color:#fff;font-size:13px}.scale b{display:block;font-size:20px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.kpi div{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff}
+.kpi span{font-size:13px;color:var(--mute);font-weight:600}.kpi b{display:block;font-size:28px;letter-spacing:-.02em;white-space:nowrap}
+.kpi small{color:var(--mute);font-size:13px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.rcard{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff}
+.rcard h3{margin:0 0 4px;font-size:19px}.rcard .s{margin:0 0 14px;font-size:14px;color:var(--mute)}
+.hb{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px;margin-bottom:9px}
+.hb .tr{height:14px;background:var(--sky1);border-radius:99px;overflow:hidden}.hb .tr i{display:block;height:100%;background:var(--sky);border-radius:99px}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.hb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.find{margin:18px 0 0;padding-left:20px}.find li{margin-bottom:8px}
+.note2{font-size:13px;color:var(--mute);margin-top:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nc{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.nc .m{font-size:13px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap}
+.nc .tag2{background:var(--sky1);color:var(--sky7);border-radius:6px;padding:1px 8px;font-weight:600}
+.nc h3{margin:0;font-size:18px;line-height:1.25}
+.nc p{margin:0;font-size:15px;color:#33475B}
+.nc a{margin-top:auto;color:var(--sky7);font-weight:600;font-size:14px}
+.foot{background:var(--navy);color:#C9D6E6;padding:32px max(4vw,16px);font-size:14px}
+.foot .wrap{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.foot .logo{color:#fff;font-size:22px}
+.foot .about{flex-basis:100%;margin:6px 0 0;font-size:12px;line-height:1.5;color:#8FA3BA;max-width:70em}
+.ai{position:fixed;right:20px;bottom:20px;z-index:25;background:var(--sky7);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:700;font-size:17px;display:flex;gap:8px;align-items:center;box-shadow:0 12px 30px rgba(10,115,184,.35);cursor:pointer;min-height:52px}
+.aip{position:fixed;right:20px;bottom:84px;z-index:26;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));background:#fff;border-radius:18px;box-shadow:0 24px 70px rgba(11,37,69,.3);display:flex;flex-direction:column;overflow:hidden}
+.aip header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.aip header button{background:none;border:0;color:#fff;font-size:24px;width:40px;height:40px;cursor:pointer}
+.aim{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.aim div{max-width:88%;padding:10px 13px;border-radius:14px;font-size:15px;white-space:pre-wrap}
+.aim .u{align-self:flex-end;background:var(--sky7);color:#fff}
+.aim .b{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.aisug{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px;background:var(--bg)}
+.aisug button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+.aif{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.aif input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;min-height:44px}
+.aif button{background:var(--sky7);color:#fff;border:0;border-radius:10px;padding:0 16px;font-weight:700;min-height:44px;cursor:pointer}
+.zm{position:fixed;inset:0;background:rgba(11,37,69,.5);z-index:40;display:grid;place-items:center;padding:16px}
+.zm .p{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:24px;position:relative}
+.zm .p h3{margin:0 0 4px;font-size:26px}
+.zm .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;z-index:60}
+.mu{color:var(--mute)}
+@media(max-width:1000px){.prin{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.rgrid,.gbox{grid-template-columns:1fr}}
+@media(max-width:860px){.qh{flex-wrap:wrap}.qh .qt{flex:1}.qh .chev{order:2}.qh .vac{order:3;flex-basis:100%;border-left:0;padding-left:0;font-size:14px}
+ .hdr .inr{flex-wrap:wrap;padding:10px 16px 0;gap:4px}.hdr nav{display:flex!important;width:100%;overflow-x:auto;margin:0 -8px;scrollbar-width:none}.hdr nav a{font-size:15px;padding:8px 10px;white-space:nowrap}
+ .ai{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%;font-size:0;gap:0}.ai svg{width:24px;height:24px}
+ .qf.open{padding:6px 16px 16px;border-radius:18px}#qbody{position:static;box-shadow:none;padding:12px 0 0;border-radius:0}.hero{overflow:hidden}.hero .wrap{grid-template-columns:1fr;padding:28px 16px 24px}.hero{min-height:380px;display:flex;align-items:flex-end}.hero .wrap{width:100%}.hero>img{object-position:88% bottom}.hero h1{font-size:34px}.hero p{font-size:16px;margin-top:8px}.qh{gap:10px;padding:8px}.qh .qt{font-size:18px}.qh .vac{font-size:13px;padding-left:10px}.hero::before{background:linear-gradient(180deg,rgba(240,248,254,.75),rgba(240,248,254,.1) 45%,rgba(11,37,69,.05))}
+ .pbar{margin-top:0;padding-top:16px}.pbar .inr{grid-template-columns:1fr;gap:10px;padding:14px 16px}.pbar .inr.r2{box-shadow:none}.pbar b.l{min-width:0}.pbar .cta{min-width:0;width:100%}.pbar .avg strong{font-size:22px}.pbar .sep{display:none}.pbar .avg{text-align:left}
+ .zg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.zc .t{left:12px;right:12px;bottom:12px}.zc .t b{font-size:18px}.zc .t span{font-size:13px}}
+@media(max-width:600px){.qg .mf{grid-column:1/-1}.cards,.ngrid{grid-template-columns:1fr}.gfil{grid-template-columns:1fr}.hero h1{font-size:30px}.scale{grid-template-columns:repeat(2,minmax(0,1fr))}.hb{grid-template-columns:minmax(0,1fr) 84px}.hb .tr{grid-column:1/-1;grid-row:2}.logo{font-size:24px}.ai{padding:12px 16px}.qopen{bottom:86px}}
+@media(prefers-reduced-motion:reduce){.zc>img,.zc>svg,.card4{transition:none}}
+/* mobile: compact, fewer words (Eegii 2026-12-10) */
+@media(max-width:600px){
+ body{font-size:15px}
+ .mx,.sec .lead,.card4 p,.card4 .go,.gsum p,.pc p,.note2,.qh .opt,.zc .t span:nth-of-type(1),.hero p,.req~div,.rq .rc:nth-child(n+5),.pbar b.l,.nc p,.nc .m span:nth-child(3),.std+.lead,.foot .wrap>span:last-of-type{display:none!important}
+ .hero{min-height:300px}.hero h1{font-size:26px;line-height:1.1}.hero .wrap{padding:20px 14px 16px;gap:12px}
+ .qh{min-height:48px;padding:6px 8px}.qh .qt{font-size:17px}.qh .vac{font-size:12px}.qh .chev{width:34px;height:34px}.qh .chev::after{left:11px;top:9px;width:9px;height:9px}.qf.open .qh .chev::after{top:14px}
+ .qf label,.req legend{font-size:12px;margin-bottom:2px}.qi{min-height:42px;padding:7px 10px}.qg{gap:8px 10px}.rc span{min-height:36px;padding:4px 11px;font-size:13px}.qbtn{min-height:46px;font-size:16px}
+ .pbar{padding:12px 12px 0}.pbar .inr{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 14px}.pbar .inr .qi{grid-column:1/-1}.pbar .avg span{font-size:11px;font-weight:500;color:var(--mute)}.pbar .avg strong{font-size:18px}.pbar .cta{width:auto;min-height:44px;padding:8px 14px;font-size:14px;white-space:normal;line-height:1.2;max-width:150px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 12px 0}.card4 .t{padding:10px 12px}.card4 h3,.card4.dark h3{font-size:15px}.card4.dark svg{aspect-ratio:16/10;height:auto}.card4.dark .t{position:static;background:none}
+ .sec{padding:32px 12px}.sec h2{font-size:22px;margin-bottom:14px}
+ .zg{gap:8px}.zc .t{left:10px;right:10px;bottom:10px}.zc .t b{font-size:16px}.zc .t span{font-size:12px;margin-top:3px}.zc .t em{font-size:14px}
+ .chips{gap:6px}.chip{padding:6px 12px;min-height:40px;font-size:14px}#gch .chip{font-size:0;padding:6px 14px}#gch .chip b{font-size:15px;margin:0}
+ .gbox{gap:12px;margin-top:12px}.gsum{padding:16px}.gsum .g{font-size:42px}.gsum .gn{font-size:16px}.gsum .n{margin:10px 0 0;gap:20px}.gsum .n b{font-size:20px}
+ .glist{padding:4px 12px;max-height:320px}.glist .r{font-size:13px;padding:8px 0}
+ .std{font-size:19px;margin-top:28px}.std small{font-size:13px}.prin{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}.pc{padding:8px 10px;display:flex;align-items:center;gap:8px}.pc b{margin:0;font-size:13px}.pc .no{width:24px;height:24px;font-size:12px;flex:none}
+ .scale{gap:6px}.scale div{padding:8px 10px;font-size:11px}.scale b{font-size:16px}
+ .kpi{gap:8px}.kpi div{padding:10px 12px}.kpi b{font-size:20px}.kpi span,.kpi small{font-size:11px}
+ .rcard{padding:14px}.rcard h3{font-size:16px}.rcard .s{font-size:12px;margin-bottom:8px}.hb{font-size:12px;margin-bottom:6px}.hb .tr{height:8px}
+ .find{font-size:13px;padding-left:16px}.find li:nth-child(n+4){display:none}
+ .nc{padding:12px}.nc h3{font-size:15px}.nc .m{font-size:12px}.nc a{font-size:13px}.ngrid{gap:10px}
+ .foot{padding:20px 14px;font-size:12px}.foot .logo{font-size:18px}.foot .about{font-size:11px}
+ .logo{font-size:22px}.hdr nav a{font-size:14px;padding:6px 8px;min-height:40px}
+}
+
+/* headings, pins, motion (final) */
+.hero h1,.sec h2,.card4 h3,.zc .t b,.std,.qh .qt,.gsum .g,.gsum .gn,.rcard h3,.nc h3,.pbar b.l,.zm .p h3,.kpi b{font-family:var(--hd);letter-spacing:-.02em}
+.hero h1{font-weight:800}.sec h2{font-weight:800}.card4 h3{font-weight:700}
+.hero p.slogan{display:inline-block;font-family:var(--hd);font-weight:700;font-size:clamp(17px,1.8vw,22px);color:#fff;background:var(--coral);padding:6px 16px;border-radius:999px;margin-top:16px;text-shadow:none;box-shadow:0 8px 24px rgba(255,122,69,.35)}
+.hdr nav a.on{color:var(--sky7);background:var(--sky1)}
+.zpin{position:absolute;top:12px;left:12px;z-index:2;width:30px;height:36px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.zpin svg{width:100%;height:100%;display:block;transform-origin:50% 100%;transition:transform .25s}
+.zc:hover .zpin svg,.zc:focus-visible .zpin svg{transform:translateY(-4px) scale(1.08)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}.rv.rvon{opacity:1;transform:none}
+.sec.arrive h2{animation:arr .9s ease}
+@keyframes arr{0%{color:var(--coral)}100%{color:inherit}}
+.nc p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:600px){
+ .hero p.slogan{display:inline-block!important;font-size:15px;padding:5px 12px;margin-top:8px}
+ .zpin{top:8px;left:8px;width:22px;height:27px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px 12px;padding:0 12px}.tabs .chip{flex:none}
+ .nc p{display:-webkit-box!important;-webkit-line-clamp:2;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.sec.arrive h2{animation:none}}
+/* ---------- admin ---------- */
+.shell{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 57px)}
+.side{background:var(--navy);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.side .logo{color:#fff;font-weight:700;font-size:22px;display:flex;align-items:center;gap:5px;padding:0 10px 20px}
+.side .logo .mn{color:var(--coral)}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:#C9D6E6;text-decoration:none;font-weight:500}
+.nav a.on{background:var(--sky);color:#fff}
+.nav svg,.mnav svg{width:20px;height:20px;flex:none}
+.me{margin-top:auto;border-top:1px solid rgba(255,255,255,.12);padding:14px 10px 0;font-size:13px;color:#9FB2C8}
+.me select{width:100%;margin-top:6px;background:#132f55;color:#fff;border:1px solid #2a4870;border-radius:8px;padding:8px;min-height:40px}
+main{padding:28px clamp(16px,3vw,40px) 40px;max-width:1200px;width:100%}
+h1.t{font-size:26px;margin:0 0 4px;line-height:1.15}
+.sub{color:var(--mute);margin:0 0 22px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.btn{background:var(--sky7);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;min-height:44px;margin-bottom:16px}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px;margin:0}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #F3C7C9}
+.lab{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.in{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-height:44px;font-size:16px}
+.in:focus{outline:2px solid var(--sky);border-color:transparent}
+.fld{margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.st .k{color:var(--mute);font-size:13px;font-weight:600}.st .v{font-size:30px;font-weight:700;margin-top:4px}.st .v.s{color:var(--sky7)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.flt{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.flt .in{width:auto;flex:1;min-width:160px}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:600;font-size:12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.ck{cursor:pointer}tr.ck:hover td{background:var(--sky1)}
+.mu{color:var(--mute)}.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.s-new{background:var(--sky1);color:var(--sky7)}.s-contacted{background:var(--warnbg);color:var(--warn)}.s-offer{background:#EEEAFE;color:#5B3CC4}.s-won{background:var(--okbg);color:var(--ok)}.s-lost{background:#EEF1F5;color:var(--mute)}
+.r-owner{background:#FFE9DF;color:#B4461A}.r-staff{background:var(--sky1);color:var(--sky7)}
+.off{opacity:.5}
+.bar{height:8px;background:var(--sky1);border-radius:99px;overflow:hidden;grid-column:1/-1}.bar i{display:block;height:100%;background:var(--sky)}
+.zr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-bottom:12px;font-size:14px}
+.perm{display:grid;grid-template-columns:1fr 110px 110px;font-size:14px}.perm>div{padding:9px 12px;border-bottom:1px solid var(--line)}
+.perm .h{font-weight:600;color:var(--mute);font-size:12px}.perm .c{text-align:center}.yes{color:var(--ok);font-weight:700}.no{color:#B7C2D0}
+.modal{position:fixed;inset:0;background:rgba(11,37,69,.45);display:flex;justify-content:flex-end;z-index:30}
+.panel{background:#fff;width:100%;max-width:520px;height:100%;overflow:auto;padding:26px}
+.panel h2{margin:0 0 4px;font-size:22px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:8px;font-size:14px;margin:18px 0}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:500}
+.x{float:right;background:none;border:0;font-size:26px;cursor:pointer;width:44px;height:44px;margin:-10px -10px 0 0}
+.err{color:var(--bad);font-size:14px}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;z-index:40}
+.note{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.mnav{display:none}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.side{display:none}
+ .mnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:20}
+ .mnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 10px;font-size:11px;color:var(--mute);text-decoration:none;min-height:56px}
+ .mnav a.on{color:var(--sky7);font-weight:600}
+ main{padding-bottom:90px}.g4{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.hm{display:none}.perm{grid-template-columns:1fr 80px 70px}
+ .mrole{display:block!important}}
+.mrole{display:none;margin-bottom:14px}
+/* production */
+.sw,.mrole,.foot .wrap>span:last-of-type{display:none!important}
+html{scroll-padding-top:80px}
+body.signedout .side nav,body.signedout #mnav,body.signedout .side .me{visibility:hidden}
+.login{max-width:380px;margin:8vh auto 0}
+</style>
+</head>
+<body>
+<nav class="sw" aria-label="Хэсэг солих"><a href="#form" id="swf">Вэбсайт</a><a href="#home" id="swa">Админ самбар</a><span class="tag">Туршилтын хувилбар</span></nav>
+<div id="vpub">
+<header class="hdr"><div class="inr">
+ <a class="logo" href="#form" data-go="top" aria-label="iOffice.mn"><svg viewBox="0 0 22 26" aria-hidden="true"><path d="M11 0C4.9 0 0 4.8 0 10.8 0 18.4 11 26 11 26s11-7.6 11-15.2C22 4.8 17.1 0 11 0z" fill="#FF7A45"/><circle cx="11" cy="6.2" r="2" fill="#fff"/><rect x="9.3" y="9.4" width="3.4" height="8.2" rx="1.5" fill="#fff"/></svg>office<span class="mn">.mn</span></a>
+ <nav aria-label="Үндсэн цэс"><a href="#form" data-go="pz">16 байршил</a><a href="#form" data-go="pg">Зэрэглэл</a><a href="#form" data-go="pr">Тайлан</a><a href="#form" data-go="pn">Мэдээлэл</a></nav>
+</div></header>
+
+<section class="hero" id="top">
+ <img id="heroimg" src="img/hero.jpg" alt="">
+ <div class="wrap">
+  <div><h1>Улаанбаатарын оффисын зах зээл</h1><p class="slogan">Оффисоо байршлаар нь сонго</p></div>
+  <form class="qf" id="qf" novalidate aria-labelledby="qft">
+   <button type="button" class="qh" id="qtog" aria-expanded="false" aria-controls="qbody"><span class="qt" id="qft">Оффисын хүсэлт</span><span class="vac">Манайд одоогоор <b id="vacn">521</b> сул оффисын талбай байна</span><span class="chev" aria-hidden="true"></span></button>
+   <div id="qbody" class="hide"><div class="qg">
+    <div class="full"><label for="q_zone">Байршил</label><select class="qi" id="q_zone"><option value="">Сонгох</option></select></div>
+    <div><label for="q_area">Талбай (м²)</label><input class="qi" id="q_area" type="number" inputmode="numeric" min="10" placeholder="100"></div>
+    <div><label for="q_budget">Сарын төсөв (₮)</label><input class="qi" id="q_budget" inputmode="numeric" placeholder="8 000 000"></div>
+    <div class="full"><label for="q_name">Нэр, компани</label><input class="qi" id="q_name" autocomplete="organization" placeholder="Б. Болд, Монгол Тех ХХК"></div>
+    <div class="mf"><label for="q_phone">Холбогдох дугаар</label><input class="qi" id="q_phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="9911 2233"></div>
+    <div class="mf"><label for="q_email">Имэйл <span class="opt">(заавал биш)</span></label><input class="qi" id="q_email" type="email" autocomplete="email" placeholder="name@company.mn"></div>
+    <fieldset class="full req"><legend>Нэмэлт шаардлага</legend><div class="rq" id="q_req"></div></fieldset>
+    <div class="full"><label for="q_note">Бусад шаардлага, тодорхой байршил</label><input class="qi" id="q_note" placeholder="Жишээ нь: Их дэлгүүрийн ойр, 5-аас дээш давхарт"></div>
+   </div>
+   <p class="qe" id="qerr" role="alert"></p>
+   <button class="qbtn" id="qsend">Хүсэлт илгээх</button></div>
+  </form>
+ </div>
+</section>
+
+<div class="pbar"><div class="inr">
+ <b class="l">16 байршлаас сонгох</b>
+ <select class="qi" id="bz" aria-label="Байршил сонгох"></select>
+ <div class="sep"></div>
+ <div class="avg" aria-live="polite"><span>1 м²-ийн сарын дундаж түрээс</span><strong id="bavg">— ₮/м²/сар</strong></div>
+ <button class="cta" id="bcta">Оффис хүсэлтээ илгээе</button>
+</div><div class="inr r2">
+ <b class="l">Зэрэглэлээр харах</b>
+ <select class="qi" id="bg" aria-label="Зэрэглэл сонгох"></select>
+ <div class="sep"></div>
+ <div class="avg" aria-live="polite"><span>1 м²-ийн сарын дундаж түрээс</span><strong id="bgavg">— ₮/м²/сар</strong></div>
+ <button class="cta ghost" id="bgl">Барилгын нэрс харах</button>
+</div></div>
+
+<div class="cards">
+ <button class="card4" data-go="pz"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#EEF7FD"/><g stroke="#fff" stroke-width="3"><path d="M30 120 L60 70 L110 60 L130 95 L100 140 L50 150Z" fill="#9FD3F5"/><path d="M110 60 L170 40 L200 80 L170 110 L130 95Z" fill="#6CBEF0"/><path d="M200 80 L260 60 L295 100 L250 135 L215 120 L170 110Z" fill="#3FA9EC"/><path d="M100 140 L130 95 L170 110 L215 120 L200 170 L140 175Z" fill="#1E88D0"/><path d="M215 120 L250 135 L280 165 L235 185 L200 170Z" fill="#8CCBF3"/><path d="M50 150 L100 140 L140 175 L90 188Z" fill="#B9E2FA"/></g><path d="M170 112c-10 0-17 7-17 16 0 12 17 26 17 26s17-14 17-26c0-9-7-16-17-16z" fill="#FF7A45"/><circle cx="170" cy="127" r="5" fill="#fff"/></svg>
+  <span class="t"><h3>16 байршил</h3><p>Улаанбаатар хотын оффисын зах зээлийг 16 байршилд ангилан, байршлаар хайх, харьцуулах боломжтой.</p><span class="go">→</span></span></button>
+ <button class="card4" data-go="pg"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#CFEAFB"/><path d="M60 200 L60 40 L230 20 L230 200Z" fill="#1B5E8C"/><path d="M230 20 L300 50 L300 200 L230 200Z" fill="#0B3C61"/><g stroke="#7CC6F0" stroke-width="2" opacity=".7"><path d="M60 70 L230 54M60 100 L230 88M60 130 L230 122M60 160 L230 156M100 36 L100 200M140 31 L140 200M180 27 L180 200"/></g><g fill="#FFC94D" opacity=".85"><rect x="106" y="108" width="30" height="12"/><rect x="186" y="132" width="40" height="18"/><rect x="66" y="142" width="30" height="14"/></g><text x="168" y="88" font-family="Inter,sans-serif" font-size="46" font-weight="800" fill="#fff">A+</text></svg>
+  <span class="t"><h3>Оффисын зэрэглэл (A+ – C)</h3><p>IBCS 2026 стандартаар: Premium, Grade A, Upper Grade B, Standard, Economy.</p><span class="go">→</span></span></button>
+ <button class="card4" data-go="pr"><svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#F3F6F8"/><rect x="0" y="160" width="320" height="40" fill="#E4D9C8"/><path d="M70 40 h180 a6 6 0 0 1 6 6 v108 h-192 v-108 a6 6 0 0 1 6-6z" fill="#1F2A36"/><rect x="72" y="46" width="176" height="104" fill="#fff"/><path d="M50 154 h220 l14 14 h-248z" fill="#C9D2DB"/><g fill="#1BA4EC"><rect x="92" y="112" width="12" height="26"/><rect x="110" y="100" width="12" height="38"/><rect x="128" y="90" width="12" height="48"/><rect x="146" y="80" width="12" height="58"/><rect x="164" y="68" width="12" height="70"/></g><circle cx="214" cy="100" r="22" fill="none" stroke="#E8F6FE" stroke-width="12"/><path d="M214 78 a22 22 0 0 1 21 28" fill="none" stroke="#0A73B8" stroke-width="12"/><circle cx="34" cy="150" r="18" fill="#6CAE75"/><rect x="28" y="150" width="12" height="16" fill="#B07A4F"/></svg>
+  <span class="t"><h3>Зах зээлийн тайлан</h3><p>Түрээсийн үнэ, байршил, зэрэглэлийн 2026 оны I–III улирлын тайлан.</p><span class="go">→</span></span></button>
+ <button class="card4 dark" data-go="pn"><svg viewBox="0 0 320 300" aria-hidden="true"><rect width="320" height="300" fill="#4F6B82"/><rect x="0" y="0" width="320" height="140" fill="#8FB8D6"/><g fill="#6F93AF"><rect x="20" y="60" width="40" height="80"/><rect x="70" y="40" width="30" height="100"/><rect x="230" y="50" width="40" height="90"/></g><path d="M40 170 L250 120 L290 250 L80 300Z" fill="#F4F1EA"/><path d="M60 180 L230 140 L236 160 L66 200Z" fill="#2B3A48"/><g fill="#B7BDC4"><path d="M72 212 L240 172 L243 180 L75 220Z"/><path d="M78 232 L246 192 L249 200 L81 240Z"/></g><rect x="150" y="200" width="70" height="44" transform="rotate(-13 185 222)" fill="#7FA9C9"/><ellipse cx="270" cy="100" rx="26" ry="10" fill="#fff"/><rect x="246" y="70" width="48" height="30" rx="6" fill="#fff"/></svg>
+  <span class="t"><h3>7 хоногийн мэдээ</h3><p>Дотоод, гадаад, томоохон хотуудын оффисын зах зээлийн мэдээ.</p></span></button>
+</div>
+
+<section class="sec" id="pz"><div class="wrap">
+ <h2>16 байршил</h2><p class="lead">Улаанбаатарын оффисын барилгуудыг 16 байршилд ангилсан. Байршил бүрийн 1 м²-ийн сарын дундаж түрээсийг харуулав. Байршил дээр дарж дэлгэрэнгүйг үзнэ үү.</p>
+ <div class="zg" id="zg"><p class="mu">Байршлууд ачаалж байна…</p></div>
+</div></section>
+
+<section class="sec alt" id="pg"><div class="wrap">
+ <h2>Оффисын зэрэглэл</h2><p class="lead">Зэрэглэл сонгоход тухайн зэрэглэлийн барилгуудын нэрс гарч ирнэ. Барилга тус бүрийн үнийг нийтэд харуулахгүй, зөвхөн дундаж үнийг харуулна.</p>
+ <div class="chips" id="gch" role="tablist"></div>
+ <div class="gbox"><div class="gsum" id="gsum"></div><div><div class="gfil"><select class="qi" id="gz" aria-label="Байршлаар шүүх"><option value="">Бүх байршил</option></select><input class="qi" id="gq" type="search" placeholder="Оффисын нэрээр хайх" aria-label="Оффисын нэрээр хайх"></div><div class="glist" id="glist"></div></div></div>
+ <h3 class="std">Зэрэглэл тогтоох арга зүй<small>iOffice Building Classification Standard 2026 (IBCS 2026)</small></h3>
+ <p class="lead" style="margin-bottom:6px">Олон улсад түгээмэл хэрэглэгддэг BOMA-гийн A, B, C ангиллын шалгуурыг үндэслэн Монголын нөхцөлд тохируулсан IBCS 2026 стандарт. Барилга бүрийг 10 зарчмаар тус бүр 10 онооны жинтэйгээр, нийт 100 оноогоор үнэлнэ.</p>
+ <div class="prin" id="prin"></div>
+ <div class="scale"><div style="background:#0B2545"><b>A+</b>Premium Office<br>90–100 оноо</div><div style="background:#0A73B8"><b>A</b>Grade A Office<br>80–89 оноо</div><div style="background:#1878B8"><b>B+</b>Upper Grade B<br>70–79 оноо</div><div style="background:#5B6B80"><b>B</b>Standard Office<br>60–69 оноо</div><div style="background:#6E7D8F"><b>C</b>Economy Office<br>60-аас доош</div></div>
+</div></section>
+
+<section class="sec" id="pr"><div class="wrap">
+ <h2 id="rtitle">Оффисын зах зээлийн тайлан</h2><p class="lead" id="rintro"></p>
+ <div class="kpi" id="kpi"></div>
+ <div class="rgrid">
+  <div class="rcard"><h3>Байршил тус бүрийн дундаж түрээс</h3><p class="s">₮ / м² / сар, ихээс бага руу</p><div id="rz"></div></div>
+  <div><div class="rcard" style="margin-bottom:18px"><h3>Зэрэглэлээр</h3><p class="s">Дундаж түрээс ба барилгын тоо</p><div id="rg"></div></div>
+   <div class="rcard mx"><h3>Үнийн хүрээ</h3><p class="s">Барилгын тоо, ₮ / м² / сар</p><div id="rb"></div></div></div>
+ </div>
+ <div class="rcard" style="margin-top:18px"><h3>Гол дүгнэлт</h3><ul class="find" id="rf"></ul><p class="note2" id="rnote"></p></div>
+</div></section>
+
+<section class="sec alt" id="pn"><div class="wrap">
+ <h2>Мэдээлэл</h2><p class="lead">Оффисын түрээсийн зах зээлийн дотоод, гадаад, томоохон хотуудын сүүлийн мэдээ.</p>
+ <div class="tabs" id="ntabs"></div><div class="ngrid" id="nlist"><p class="mu">Мэдээ ачаалж байна…</p></div>
+</div></section>
+
+<footer class="foot"><div class="wrap"><a class="logo" href="#form" data-go="top"><svg viewBox="0 0 22 26" aria-hidden="true"><path d="M11 0C4.9 0 0 4.8 0 10.8 0 18.4 11 26 11 26s11-7.6 11-15.2C22 4.8 17.1 0 11 0z" fill="#FF7A45"/><circle cx="11" cy="6.2" r="2" fill="#fff"/><rect x="9.3" y="9.4" width="3.4" height="8.2" rx="1.5" fill="#fff"/></svg>office<span class="mn">.mn</span></a><span>Оффисоо байршлаар нь сонго · Улаанбаатар</span><span>Туршилтын хувилбар</span><p class="about">Манай сайт нь Улаанбаатар хотын оффис барилгын чанарын үнэлгээ, түрээсийн үнийн индекс, сул талбайн статистик, хөрөнгө оруулалтын судалгаа нийлүүлдэг мэргэжлийн платформ юм.</p></div></footer>
+
+<button class="ai" id="aib" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.4 2.4.9-2.4.9L19 21.6l-.9-2.4-2.4-.9 2.4-.9z"/></svg>AI Chat</button>
+<div class="aip hide" id="aip" role="dialog" aria-label="AI Chat"><header>iOffice.mn AI туслах<button id="aix" aria-label="Хаах">×</button></header>
+ <div class="aim" id="aim"><div class="b">Сайн байна уу! Би байршил тус бүрийн дундаж түрээс, оффисын зэрэглэл, зах зээлийн мэдээний талаар хариулна. Юу сонирхож байна?</div></div>
+ <div class="aisug" id="aisug"><button>Хамгийн хямд байршил аль нь вэ?</button><button>A зэрэглэлийн барилгууд</button><button>100 м² оффис хэд болох вэ?</button></div>
+ <form class="aif" id="aif"><input id="aiq" placeholder="Асуултаа бичнэ үү" aria-label="Асуулт" autocomplete="off"><button>Илгээх</button></form></div>
+</div>
+
+<section id="vadmin" class="hide">
+ <div class="shell">
+  <aside class="side"><div class="logo"><svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 0C4.9 0 0 4.8 0 10.8 0 18.4 11 26 11 26s11-7.6 11-15.2C22 4.8 17.1 0 11 0z" fill="#FF7A45"/><circle cx="11" cy="6.2" r="1.9" fill="#fff"/><rect x="9.4" y="9.4" width="3.2" height="8" rx="1.4" fill="#fff"/></svg><span>office<span class="mn">.mn</span></span></div>
+   <nav class="nav" id="nav"></nav>
+   <div class="me"><label for="asrole">Дараах эрхээр харах (туршилт)</label><select id="asrole"><option value="owner">Үндсэн админ</option><option value="staff">Ажилтан</option></select></div></aside>
+  <main id="main"><p class="mu">Ачаалж байна…</p></main>
+ </div>
+ <nav class="mnav" id="mnav"></nav>
+</section>
+
+<script>
+// iOffice.mn: connects the page to its own server (/api) on Vercel
+(()=>{
+ const J=async(u,o)=>{const r=await fetch(u,{credentials:'same-origin',headers:{'content-type':'application/json'},...o});const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch{}if(!r.ok){const e=new Error(d?.error||('HTTP '+r.status));e.status=r.status;throw e}return d};
+ let me=null;const meP=()=>me||(me=J('/api/auth').catch(()=>({admin:false})));
+ const subs={};
+ const snap=rows=>({docs:rows.map(r=>({id:r.id,data:()=>r.data}))});
+ async function refresh(c){const L=subs[c];if(!L||!L.size)return;try{const rows=await J('/api/db?c='+encodeURIComponent(c));L.forEach(s=>s.fn(snap(rows)))}catch(e){L.forEach(s=>s.err&&s.err(e))}}
+ async function write(c,id,op,data){await J('/api/db',{method:'POST',body:JSON.stringify({c,id,op,data})});refresh(c);if(c==='buildings'||c==='zones')setTimeout(()=>refresh('public'),2500)}
+ const db={collection:c=>({
+  onSnapshot(fn,err){const s={fn,err};(subs[c]=subs[c]||new Set()).add(s);refresh(c);
+   let t=null;meP().then(m=>{t=setInterval(()=>{if(document.visibilityState==='visible')refresh(c)},m.admin?20000:300000)});
+   return()=>{subs[c].delete(s);clearInterval(t)}},
+  doc:id=>({set:d=>write(c,id,'set',d),update:d=>write(c,id,'update',d),delete:()=>write(c,id,'delete')})})};
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Object.keys(subs).forEach(refresh)});
+ const user={canEdit:async()=>!!(await meP()).admin,role:async()=>(await meP()).role||'staff',me:meP};
+ let aiOn=null;
+ const sample=async(msgs,opt={})=>{
+  const q=String(msgs[0]?.content||'').split('\n\nАСУУЛТ: ').pop();
+  const history=[{role:'user',content:q},...msgs.slice(1)].map(m=>({role:m.role,content:String(m.content).slice(0,600)})).slice(-7);
+  try{const r=await J('/api/ai',{method:'POST',body:JSON.stringify({history})});opt.onText?.({text:r.text});return{text:r.text}}
+  catch(e){const x=new Error('ai');x.code=e.status===429?'rate_limited':'error';throw x}};
+ window.claude={use:async n=>{
+  if(n==='db')return db;if(n==='user')return user;
+  if(n==='sample'){if(aiOn===null)aiOn=await J('/api/ai').then(r=>!!r.enabled).catch(()=>false);return aiOn?sample:null}
+  return null}};
+ if(location.pathname.replace(/\/+$/,'')==='/admin'&&(!location.hash||location.hash==='#form'))history.replaceState(null,'','/#home');
+})();
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>n==null||n===''?'—':Number(n).toLocaleString('en-US').replace(/,/g,' ')+' ₮';
+const mln=n=>(n/1e6).toLocaleString('en-US',{maximumFractionDigits:1});
+const dt=ms=>{if(!ms)return'—';const d=new Date(ms),p=x=>String(x).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2200)};
+const STATUS={new:'Шинэ',contacted:'Холбогдсон',offer:'Санал илгээсэн',won:'Гэрээ хийсэн',lost:'Цуцлагдсан'};
+const AREAS=['50 м² хүртэл','50–150 м²','150–300 м²','300+ м²'];
+const AREA_MID={'50 м² хүртэл':50,'50–150 м²':100,'150–300 м²':225,'300+ м²':300};
+const GRADES=['A+','A','B+','B','C'];
+const ROLES={owner:{label:'Үндсэн админ',perms:['leads.edit','leads.export','buildings.edit','zones.edit','leads.delete','admins.manage']},staff:{label:'Ажилтан',perms:['leads.edit','leads.export','buildings.edit','zones.edit']}};
+const PERM={'leads.edit':'Бүртгэл харах, төлөв засах','leads.export':'Excel-д хуулах','buildings.edit':'Барилга нэмэх, засах','zones.edit':'Бүс нэмэх, засах','leads.delete':'Бүртгэл устгах','admins.manage':'Админ нэмэх, эрх өөрчлөх'};
+let db=null,user=null,isAdmin=false,asRole='owner';
+const S={zones:[],buildings:[],leads:[],staff:[],news:[],settings:[],pub:null};const subs={};
+const can=p=>ROLES[asRole].perms.includes(p);
+const zname=id=>S.zones.find(z=>z.id===id)?.name||'';
+
+// ---------- public site ----------
+const PRIN=[
+ ['Байршил','Хотын төв, бизнесийн бүстэй ойр, орчны нэр хүнд'],
+ ['Хүртээмж ба тээвэр','Нийтийн тээвэр, гол замд ойр, явган хүний хүртээмж'],
+ ['Зогсоол','Оффисын талбайд ногдох зогсоолын тоо, дулаан зогсоол'],
+ ['Барилгын бүтэц ба нас','Ашиглалтад орсон он, фасад, газар хөдлөлтийн тэсвэр'],
+ ['Нийтийн талбай, заслал','Лобби, коридор, ариун цэврийн өрөөний чанар'],
+ ['Инженерийн систем','Агааржуулалт, халаалт, цахилгааны нөөц, эрчим хүчний хэмнэлт'],
+ ['Лифт','Лифтний тоо, хурд, хүлээх хугацаа, ачааны лифт'],
+ ['Аюулгүй байдал','Галын систем, хамгаалалт, камер, нэвтрэх хяналт'],
+ ['Технологи ба холбоо','Шилэн кабель, олон операторын сонголт, ухаалаг систем'],
+ ['Менежмент ба үйлчилгээ','Мэргэжлийн менежмент, засвар, цэвэрлэгээ, 24/7 үйлчилгээ']];
+const GDESC={'A+':'Шилдэг байршил, олон улсын түвшний барилга, инженерийн систем ба менежменттэй.','A':'Төвийн байршил, өндөр чанартай заслал, мэргэжлийн менежменттэй орчин үеийн барилга.','B+':'Сайн чанар, тохь тухтай орчин, дунджаас дээгүүр боломжтой үнэ.','B':'Стандарт оффис, үндсэн шаардлага хангасан, боломжийн үнэтэй.','C':'Хуучин эсвэл энгийн барилга, хамгийн хямд түрээстэй.'};
+const GNAME={'A+':'Premium Office','A':'Grade A Office','B+':'Upper Grade B','B':'Standard Office','C':'Economy Office'};
+const gl=g=>g+' · '+(GNAME[g]||'');
+const P={g:'A',gz:'',gq:'',nt:'all'};
+const pubZones=()=>S.zones.filter(z=>z.active!==false);
+const zst=id=>S.pub?.zones?.[id]||{n:0,avg:null};
+const perm2=n=>n?Number(n).toLocaleString('en-US').replace(/,/g,' '):'—';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function goTo(id){if(location.hash&&location.hash!=='#form'){location.hash='form';setTimeout(()=>goTo(id),80);return}
+ const el=$('#'+id);if(!el)return;const off=($('.hdr')?.offsetHeight||64)+(document.querySelector('.sw')?.offsetHeight||0)*0+6;
+ const tgt=()=>Math.max(0,Math.min(id==='top'?0:el.getBoundingClientRect().top+scrollY-off,document.documentElement.scrollHeight-innerHeight));
+ if(RM.matches){scrollTo(0,tgt());}else{const y0=scrollY,t0=performance.now(),D=Math.min(900,350+Math.abs(tgt()-y0)/8);cancelAnimationFrame(goTo.r);const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);scrollTo(0,y0+(tgt()-y0)*e);if(k<1)goTo.r=requestAnimationFrame(step)};goTo.r=requestAnimationFrame(step)}
+ if(id!=='top'){el.classList.remove('arrive');void el.offsetWidth;el.classList.add('arrive')}}
+// active section in the header nav
+const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.hdr nav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['pz','pg','pr','pn'].forEach(id=>{const el=$('#'+id);if(el)navObs.observe(el)});
+// gentle reveal of blocks as they come into view
+const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rvon');revObs.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.sec .wrap>*').forEach(el=>{el.classList.add('rv');revObs.observe(el)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();if(a.dataset.go==='pn'&&a.classList.contains('card4'))P.nt='all';goTo(a.dataset.go)});
+
+function renderPublic(){
+ const zs=pubZones();if(!zs.length)return;
+ const opts=zs.map(z=>`<option value="${esc(z.id)}">${esc(z.name)}</option>`).join('');
+ const bz=$('#bz'),qz=$('#q_zone'),gz=$('#gz');const bv=bz.value,qv=qz?.value,gv=gz.value;
+ const bg=$('#bg'),bgv=bg.value;bg.innerHTML=GRADES.map(g=>`<option value="${g}">${esc(gl(g))}</option>`).join('');bg.value=bgv||'A';
+ bz.innerHTML=opts;bz.value=bv||zs[1]?.id||zs[0].id;if(qz){qz.innerHTML='<option value="">Сонгох</option>'+opts;qz.value=qv}gz.innerHTML='<option value="">Бүх байршил</option>'+opts;gz.value=gv;
+ barAvg();renderZG();renderGrades();renderReport();
+}
+function barAvg(){const s=zst($('#bz').value);$('#bavg').textContent=s.avg?perm2(s.avg)+' ₮/м²/сар':'Мэдээлэл бэлтгэгдэж байна';const g=S.pub?.grades?.[$('#bg').value];$('#bgavg').textContent=g?.avg?perm2(g.avg)+' ₮/м²/сар':'—';$('#bgl').textContent=g?.n?g.n+' барилгын нэрс харах':'Барилгын нэрс харах'}
+$('#bz').onchange=barAvg;$('#bg').onchange=barAvg;
+$('#bgl').onclick=()=>{P.g=$('#bg').value;P.gq='';$('#gq').value='';renderGrades();goTo('pg')};
+$('#bcta').onclick=()=>{openQF();if($('#q_zone'))$('#q_zone').value=$('#bz').value;goTo('top');setTimeout(()=>$('#q_area')?.focus(),400)};
+
+// zone grid
+function bsvg(i){
+ const sk=[['#5FA8E8','#1560B0'],['#78B8EE','#1E6FC0'],['#4F9BE0','#0D4F99'],['#8AC3F2','#2A78C8']][i%4],t=i%4,w=[118,96,132,104][(i>>2)%4],h=[300,250,330,280][(i+1)%4],x=150-w/2,y=400-h;
+ let win='';for(let r=0;r<Math.floor((h-40)/26);r++)for(let c=0;c<Math.floor((w-24)/22);c++)win+=`<rect x="${x+14+c*22}" y="${y+28+r*26}" width="12" height="15" rx="2" fill="${(r*3+c+i)%7===0?'#FFC94D':'#1BA4EC'}" opacity="${(r*3+c+i)%7===0?'.95':'.55'}"/>`;
+ const top=t===0?`<rect x="148" y="${y-46}" width="4" height="46" fill="#0B2545"/>`:t===1?`<path d="M${x} ${y}L150 ${y-40}L${x+w} ${y}Z" fill="#E8F6FE"/>`:t===2?`<rect x="${x+16}" y="${y-22}" width="${w-32}" height="22" fill="#D6F0FF"/>`:`<rect x="${x+w-30}" y="${y-34}" width="22" height="34" fill="#E8F6FE"/>`;
+ const side=i%3===0?`<rect x="${x-62}" y="${y+120}" width="56" height="${h-120}" fill="#0B2545" opacity=".85"/>`:`<rect x="${x+w+8}" y="${y+150}" width="50" height="${h-150}" fill="#E8F6FE" opacity=".9"/>`;
+ return`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="zg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk[0]}"/><stop offset="1" stop-color="${sk[1]}"/></linearGradient></defs><rect width="300" height="400" fill="url(#zg${i})"/><circle cx="${60+(i*37)%180}" cy="70" r="26" fill="#fff" opacity=".35"/>${side}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y}" width="${Math.round(w*.18)}" height="${h}" fill="#D6F0FF"/>${top}${win}</svg>`}
+const okImg=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
+const ZDEF=Object.fromEntries(['z01','z03','z04','z05','z07','z08','z09','z12'].map(z=>[z,'img/'+z+'.jpg']));
+function zoneArt(z,i){return okImg(z.photo)?`<img src="${z.photo}" alt="">`:ZDEF[z.id]?`<img src="${ZDEF[z.id]}" alt="">`:bsvg(i)}
+function renderZG(){const zs=pubZones();$('#zg').innerHTML=zs.map((z,i)=>{const s=zst(z.id);return`<button type="button" class="zc" data-zone="${esc(z.id)}">${zoneArt(z,i)}<span class="zpin" aria-hidden="true"><svg viewBox="0 0 22 26"><path d="M11 0C4.9 0 0 4.8 0 10.8 0 18.4 11 26 11 26s11-7.6 11-15.2C22 4.8 17.1 0 11 0z" fill="#FF7A45"/><circle cx="11" cy="10.5" r="4" fill="#fff"/></svg></span><span class="t"><b>${esc(z.name)}</b><span>Оффис түрээс</span><span>${s.avg?`<em>${perm2(s.avg)} ₮</em> /м²/сар · ${s.n} барилга`:'Мэдээлэл удахгүй нэмэгдэнэ'}</span></span></button>`}).join('')}
+$('#zg').onclick=e=>{const b=e.target.closest('[data-zone]');if(b)zoneModal(b.dataset.zone)};
+function zoneModal(id){
+ const z=S.zones.find(x=>x.id===id);if(!z)return;const s=zst(id);
+ const names=GRADES.flatMap(g=>(S.pub?.grades?.[g]?.names||[]).filter(n=>n.zone===id).map(n=>({...n,g})));
+ const m=document.createElement('div');m.className='zm';
+ m.innerHTML=`<div class="p" role="dialog" aria-label="${esc(z.name)}"><button class="x" aria-label="Хаах">×</button><h3>${esc(z.name)}</h3>
+ <p class="mu" style="margin:0 0 14px">${s.n||0} барилга бүртгэлтэй</p>
+ <div class="kpi" style="grid-template-columns:1fr 1fr"><div><span>1 м²-ийн сарын дундаж</span><b>${s.avg?perm2(s.avg)+' ₮':'—'}</b></div><div><span>100 м² оффис, сард</span><b>${s.avg?'≈ '+mln(s.avg*100)+' сая ₮':'—'}</b></div></div>
+ <div class="chips" style="margin-bottom:12px">${GRADES.map(g=>`<span class="chip" style="cursor:default" title="${GNAME[g]}">${g}: ${s.grades?.[g]||0}</span>`).join('')}</div>
+ <div class="glist" style="max-height:260px">${names.map(n=>`<div class="r"><b>${esc(n.name)}</b><span>${esc(gl(n.g))}</span></div>`).join('')||'<p class="mu">Барилгын жагсаалт удахгүй нэмэгдэнэ.</p>'}</div>
+ <button class="qbtn" id="zmq">Энэ байршилд оффис хүсэх</button></div>`;
+ document.body.append(m);const c=()=>m.remove();m.onclick=e=>{if(e.target===m)c()};m.querySelector('.x').onclick=c;
+ m.querySelector('#zmq').onclick=()=>{c();openQF();if($('#q_zone'))$('#q_zone').value=id;goTo('top');setTimeout(()=>$('#q_area')?.focus(),400)};
+}
+
+// grades
+$('#gch').innerHTML=GRADES.map(g=>`<button class="chip" role="tab" data-g="${g}"><b>${g}</b> ${GNAME[g]}</button>`).join('');
+$('#gch').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;P.g=b.dataset.g;P.gq='';$('#gq').value='';renderGrades()};
+$('#gz').onchange=e=>{P.gz=e.target.value;renderGrades()};
+$('#gq').oninput=e=>{P.gq=e.target.value.trim().toLowerCase();renderGrades()};
+$('#prin').innerHTML=PRIN.map((p,i)=>`<div class="pc"><span class="no">${i+1}</span><b>${p[0]}</b><p>${p[1]}</p><p style="margin-top:6px;font-weight:600;color:var(--sky7)">0–10 оноо</p></div>`).join('');
+function renderGrades(){
+ document.querySelectorAll('#gch .chip').forEach(c=>{c.classList.toggle('on',c.dataset.g===P.g);c.setAttribute('aria-selected',c.dataset.g===P.g)});
+ const g=S.pub?.grades?.[P.g]||{n:0,avg:null,names:[]};
+ $('#gsum').innerHTML=`<div class="g">${P.g}</div><div class="gn">${GNAME[P.g]}</div><div class="n"><div><b>${g.n}</b><span>барилга</span></div><div><b>${g.avg?perm2(g.avg)+' ₮':'—'}</b><span>1 м²-ийн сарын дундаж</span></div></div><p>${GDESC[P.g]}</p>`;
+ const src=P.gq?GRADES.flatMap(x=>(S.pub?.grades?.[x]?.names||[]).map(n=>({...n,g:x}))):(g.names||[]).map(n=>({...n,g:P.g}));
+ const list=src.filter(n=>(!P.gz||n.zone===P.gz)&&(!P.gq||n.name.toLowerCase().includes(P.gq))).sort((a,b)=>a.name.localeCompare(b.name));
+ $('#glist').innerHTML=(P.gq?`<p class="mu" style="margin:8px 0">«${esc(P.gq)}» хайлтаар бүх зэрэглэлээс ${list.length} барилга олдлоо</p>`:'')+(list.map(n=>`<div class="r"><b>${esc(n.name)}</b><span>${esc(zname(n.zone))}${P.gq?` · <em class="gb">${esc(n.g)}</em>`:''}</span></div>`).join('')||'<p class="mu">Энэ шүүлтүүрт барилга алга.</p>');
+}
+
+// report
+const RDEF={title:'2026 оны I–III улирал',asof:'2026 оны 3-р улирлын байдлаар',intro:'Улаанбаатар хотын оффисын түрээсийн дундаж үнэ, байршил ба зэрэглэлийн бүтэц. Тайлан нь админ хэсэгт оруулсан Excel файлаас автоматаар шинэчлэгдэнэ.'};
+const site=()=>(S.settings||[]).find(x=>x.id==='site')||{};
+const rmeta=()=>({...RDEF,...Object.fromEntries(Object.entries((S.settings||[]).find(x=>x.id==='report')||{}).filter(([k,v])=>k!=='id'&&v))});
+function hbars(rows,max,fmt){return rows.map(r=>`<div class="hb"><span class="nm" title="${esc(r.l)}">${esc(r.l)}</span><span class="tr"><i style="width:${max?r.v/max*100:0}%"></i></span><span class="v">${fmt(r)}</span></div>`).join('')}
+function renderReport(){
+ const p=S.pub;if(!p)return;
+ const zr=pubZones().map(z=>({l:z.name,v:zst(z.id).avg||0,n:zst(z.id).n})).filter(r=>r.v).sort((a,b)=>b.v-a.v);
+ const top=zr[0],low=zr[zr.length-1];const gA=p.grades?.A,gB=p.grades?.B;
+ $('#kpi').innerHTML=`<div><span>Нийт барилга</span><b>${p.total}</b><small>${zr.length} байршилд мэдээлэлтэй</small></div><div><span>Дундаж түрээс</span><b>${perm2(p.avg)} ₮</b><small>1 м², сард</small></div><div><span>Хамгийн өндөр байршил</span><b>${top?perm2(top.v)+' ₮':'—'}</b><small>${esc(top?.l||'')}</small></div><div><span>Хамгийн боломжийн байршил</span><b>${low?perm2(low.v)+' ₮':'—'}</b><small>${esc(low?.l||'')}</small></div>`;
+ $('#rz').innerHTML=hbars(zr,top?.v,r=>perm2(r.v)+' ₮');
+ const gr=GRADES.map(g=>({l:gl(g)+' · '+(p.grades?.[g]?.n||0),v:p.grades?.[g]?.avg||0}));
+ $('#rg').innerHTML=hbars(gr,Math.max(...gr.map(r=>r.v)),r=>perm2(r.v)+' ₮');
+ const bands=p.bands||[];$('#rb').innerHTML=hbars(bands.map(b=>({l:b.l,v:b.n})),Math.max(1,...bands.map(b=>b.n)),r=>r.v+' барилга');
+ const share=(p.grades?.['B+']?.n||0)+(p.grades?.B?.n||0);
+ const f=[];
+ if(top&&low)f.push(`Байршлуудын хооронд үнийн зөрүү их: ${top.l} байршилд 1 м² дунджаар ${perm2(top.v)} ₮ байхад ${low.l} байршилд ${perm2(low.v)} ₮, буюу ${(top.v/low.v).toFixed(1)} дахин ялгаатай.`);
+ if(p.total)f.push(`Зах зээлийн гол хэсгийг B+ ба B зэрэглэлийн барилгууд эзэлж байна: ${share} барилга, нийтийн ${Math.round(share/p.total*100)}%.`);
+ if(p.grades?.['A+']?.avg&&p.grades?.C?.avg)f.push(`A+ зэрэглэлийн оффисын дундаж түрээс (${perm2(p.grades['A+'].avg)} ₮) нь C зэрэглэлийнхээс ${(p.grades['A+'].avg/p.grades.C.avg).toFixed(1)} дахин өндөр.`);
+ if(gA?.avg&&gB?.avg)f.push(`A зэрэглэл рүү шилжихэд 1 м² тутамд дунджаар ${perm2(gA.avg-gB.avg)} ₮-өөр нэмэгдэнэ: 100 м² оффисын хувьд сард ≈ ${mln((gA.avg-gB.avg)*100)} сая ₮.`);
+ const empty=pubZones().filter(z=>!zst(z.id).n).map(z=>z.name);if(empty.length)f.push(`${empty.join(', ')} байршлын мэдээллийг дараагийн тайланд нэмж оруулна.`);
+ $('#rf').innerHTML=f.map(x=>`<li>${esc(x)}</li>`).join('');
+ const M=rmeta();$('#rtitle').textContent='Оффисын зах зээлийн тайлан: '+M.title;$('#rintro').textContent=M.intro;
+ $('#rnote').textContent=`Эх сурвалж: iOffice.mn-ийн барилгын мэдээллийн сан, ${p.total} барилга, ${M.asof}. ${p.updated?'Сүүлд шинэчилсэн: '+new Date(p.updated).toLocaleDateString('en-CA')+'. ':''}Улирал тус бүрийн өөрчлөлтийн харьцуулалтыг дараагийн тайлангаас эхлэн оруулна. Барилга тус бүрийн үнийг нийтэлдэггүй.`;
+}
+
+// news
+const NCAT={all:'Бүгд',domestic:'Дотоод',global:'Гадаад',city:'Томоохон хотууд'};
+$('#ntabs').innerHTML=Object.entries(NCAT).map(([k,v])=>`<button class="chip" data-nt="${k}">${v}</button>`).join('');
+$('#ntabs').onclick=e=>{const b=e.target.closest('[data-nt]');if(!b)return;P.nt=b.dataset.nt;renderNews()};
+function renderNews(){
+ document.querySelectorAll('#ntabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.nt===P.nt));
+ const L=(S.news||[]).filter(n=>n.published!==false&&(P.nt==='all'||n.cat===P.nt)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ $('#nlist').innerHTML=L.map(n=>`<article class="nc"><div class="m"><span class="tag2">${NCAT[n.cat]||''}</span><span>${esc(n.date||'')}</span><span>${esc(n.source||'')}</span></div><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p>${/^https:\/\//.test(n.url||'')?`<a href="${esc(n.url)}" target="_blank" rel="noopener">Эх сурвалж →</a>`:''}</article>`).join('')||'<p class="mu">Энэ ангилалд мэдээ алга.</p>';
+}
+
+// quick request form
+const REQ=['Зогсоол','Тодорхой байршил','Хуваалттай','Тавилгатай','Хурлын өрөө','Гал тогоо','24/7 нэвтрэх','Агуулах'];
+$('#q_req').innerHTML=REQ.map((r,i)=>`<label class="rc"><input type="checkbox" value="${esc(r)}"><span>${esc(r)}</span></label>`).join('');
+function setQF(open){$('#qbody').classList.toggle('hide',!open);$('#qtog').setAttribute('aria-expanded',open);$('#qf').classList.toggle('open',open)}
+function openQF(){setQF(true)}
+$('#qtog').onclick=()=>setQF($('#qbody').classList.contains('hide'));
+const areaLabel=m=>m<50?'50 м² хүртэл':m<=150?'50–150 м²':m<=300?'150–300 м²':'300+ м²';
+$('#q_budget').oninput=e=>{const d=e.target.value.replace(/\D/g,'');e.target.value=d?Number(d).toLocaleString('en-US').replace(/,/g,' '):''};
+$('#qf').onsubmit=async e=>{
+ e.preventDefault();const v=id=>$('#'+id).value.trim();
+ const zone=v('q_zone'),am=Math.round(+v('q_area')||0),bud=+v('q_budget').replace(/\D/g,'')||0,phone=v('q_phone'),email=v('q_email');
+ const reqs=[...document.querySelectorAll('#q_req input:checked')].map(x=>x.value),note=v('q_note');
+ const er=[];if(!zone)er.push('байршлаа сонгоно уу');if(!/^[+\d][\d\s-]{6,}$/.test(phone))er.push('холбогдох дугаараа зөв оруулна уу');if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))er.push('имэйлээ шалгана уу');
+ if(er.length){$('#qerr').textContent='Илгээхийн өмнө '+er.join(', ')+'.';return}
+ if(!db){$('#qerr').textContent='Холболт бэлэн болоогүй байна. Түр хүлээгээд дахин илгээнэ үү.';return}
+ $('#qerr').textContent='';$('#qsend').disabled=true;
+ const comment=[reqs.length?'Шаардлага: '+reqs.join(', '):'',note].filter(Boolean).join('. ');
+ const L={source:'quick',company:v('q_name'),contact_name:'',phone,email,purpose:'rent',area:am?areaLabel(am):'',area_m2:am||null,zones:[zone],budget_min:bud,budget_max:bud,requirements:reqs,comment,status:'new',assigned:'',note:'',created_at:Date.now()};
+ try{await db.collection('leads').doc(newId('l')).set(L);
+  $('#qbody').innerHTML='<p style="font-size:17px;margin:4px 0 8px"><b>Баярлалаа!</b> Таны хүсэлтийг хүлээж авлаа. Манай зөвлөх ажлын 1 өдрийн дотор холбогдоно.</p><button type="button" class="qbtn" id="qagain">Шинэ хүсэлт</button>';
+  $('#qagain').onclick=()=>location.reload();
+ }catch{$('#qerr').textContent='Илгээж чадсангүй. Дахин оролдоно уу.';$('#qsend').disabled=false}
+};
+
+// hero photo
+const HERO0=$('#heroimg').src;
+function renderHero(){const st=site(),h=st.hero;$('#heroimg').src=okImg(h)?h:HERO0;$('#vacn').textContent=st.vacant>=0&&st.vacant!==''&&st.vacant!=null?Number(st.vacant).toLocaleString('en-US').replace(/,/g,' '):'521';renderReport()}
+
+// AI chat
+let sample=null;const chat=[];
+$('#aib').onclick=async()=>{const p=$('#aip');const open=p.classList.toggle('hide');$('#aib').setAttribute('aria-expanded',!open);if(!open)$('#aiq').focus()};
+$('#aix').onclick=()=>{$('#aip').classList.add('hide');$('#aib').setAttribute('aria-expanded','false')};
+$('#aisug').onclick=e=>{const b=e.target.closest('button');if(b){$('#aiq').value=b.textContent;$('#aif').requestSubmit()}};
+function aiCtx(){const p=S.pub||{};return JSON.stringify({zones:pubZones().map(z=>({name:z.name,avg_mnt_per_m2_month:zst(z.id).avg,buildings:zst(z.id).n,grades:zst(z.id).grades})),grades:Object.fromEntries(GRADES.map(g=>[g,{name:GNAME[g],count:p.grades?.[g]?.n,avg:p.grades?.[g]?.avg,buildings:(p.grades?.[g]?.names||[]).map(n=>n.name+' ('+zname(n.zone)+')')}])),overall_avg:p.avg,method:'IBCS 2026 (iOffice Building Classification Standard 2026): '+PRIN.map(x=>x[0]).join(', '),vacant_offices:site().vacant??521,news:(S.news||[]).map(n=>n.date+' '+n.title+': '+n.summary)})}
+function addMsg(t,cls){const d=document.createElement('div');d.className=cls;d.textContent=t;$('#aim').append(d);$('#aim').scrollTop=1e9;return d}
+$('#aif').onsubmit=async e=>{
+ e.preventDefault();const q=$('#aiq').value.trim();if(!q)return;$('#aiq').value='';$('#aisug').classList.add('hide');addMsg(q,'u');
+ const out=addMsg('Бодож байна…','b');
+ try{sample=sample||await claude.use('sample');if(!sample){out.textContent='AI туслах одоогоор ажиллахгүй байна. Оффисын хүсэлт илгээвэл манай зөвлөх холбогдоно.';return}
+  chat.push({role:'user',content:q});
+  const sys=`Чи iOffice.mn сайтын оффисын түрээсийн туслах. Зөвхөн монгол хэлээр, товч (3-6 өгүүлбэр) хариул. Зөвхөн доорх өгөгдлийг ашигла. Барилга тус бүрийн үнийг мэдэхгүй, хэлэхгүй: зөвхөн бүсийн ба зэрэглэлийн дундаж үнийг хэл. Үнэ нь 1 м²-ийн сарын түрээс, төгрөгөөр. Тодорхой санал авах бол хуудасны дээд хэсгийн "Оффисын хүсэлт" цонхыг бөглөхийг санал болго. Мэдэхгүй зүйлээ зохиож болохгүй.\nӨГӨГДӨЛ:${aiCtx()}`;
+  const msgs=[{role:'user',content:sys+'\n\nАСУУЛТ: '+chat[0].content},...chat.slice(1)];
+  const r=await sample(msgs,{modelTier:'quick',cache:false,onText:({text})=>{out.textContent=text}});
+  out.textContent=r.text;chat.push({role:'assistant',content:r.text});
+ }catch(x){out.textContent=x?.code==='rate_limited'?'Түр хүлээгээд дахин асуугаарай.':'Хариулж чадсангүй. Оффисын хүсэлт илгээвэл манай зөвлөх холбогдоно.';chat.pop()}
+};
+
+// ---------- admin shell ----------
+const I={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',leads:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',buildings:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/>',report:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',news:'<path d="M4 4h13v16H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/>',zones:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',admins:'<path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>'};
+const PAGES=[['home','Хянах самбар','Нүүр'],['leads','Хүсэлтүүд','Хүсэлт'],['buildings','Барилгууд','Барилга'],['zones','Байршлууд','Байршил'],['news','Мэдээ','Мэдээ'],['report','Тайлан','Тайлан'],['admins','Админ ба эрх','Админ']];
+const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+$('#nav').innerHTML=PAGES.map(([id,t])=>`<a href="#${id}" data-p="${id}">${ico(id)}<span>${t}</span></a>`).join('');
+$('#mnav').innerHTML=PAGES.map(([id,,s])=>`<a href="#${id}" data-p="${id}">${ico(id)}<span>${s}</span></a>`).join('');
+$('#asrole').onchange=e=>{asRole=e.target.value;route()};
+const roleBox=()=>`<div class="mrole"><label class="lab" for="asrole2">Дараах эрхээр харах (туршилт)</label><select class="in" id="asrole2"><option value="owner"${asRole==='owner'?' selected':''}>Үндсэн админ</option><option value="staff"${asRole==='staff'?' selected':''}>Ажилтан</option></select></div>`;
+
+function route(){
+ const p=location.hash.slice(1)||'form';const admin=p!=='form';
+ $('#vpub').classList.toggle('hide',admin);$('#vadmin').classList.toggle('hide',!admin);
+ $('#swf').classList.toggle('on',!admin);$('#swa').classList.toggle('on',admin);
+ if(!admin)return;
+ document.querySelectorAll('[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+ if(!db){$('#main').innerHTML='<p class="mu">Өгөгдлийн сантай холбогдож байна…</p>';return}
+ if(!isAdmin){loginView();return}
+ if(document.querySelector('.modal'))return;
+ ({home,leads,buildings,zones,news,report,admins}[p]||home)();
+ const r2=$('#asrole2');if(r2)r2.onchange=e=>{asRole=e.target.value;$('#asrole').value=asRole;route()};
+}
+window.addEventListener('hashchange',()=>{document.querySelector('.modal')?.remove();route()});
+const pill=s=>`<span class="pill s-${esc(s)}">${STATUS[s]||esc(s)}</span>`;
+function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="panel" role="dialog">${html}</div>`;document.body.append(m);const c=()=>{m.remove();route()};m.onclick=e=>{if(e.target===m)c()};m.querySelector('.x').onclick=c;return[m,c]}
+function confirmIn(btn,fn){if(btn.dataset.sure){fn();return}btn.dataset.sure=1;btn.textContent='Дахин дарж баталгаажуулна уу'}
+
+// ---------- dashboard ----------
+function home(){
+ const L=S.leads,wk=Date.now()-7*864e5;
+ const cnt={};L.forEach(l=>(l.zones||[]).forEach(z=>cnt[z]=(cnt[z]||0)+1));
+ const top=S.zones.map(z=>({n:z.name,c:cnt[z.id]||0})).sort((a,b)=>b.c-a.c).slice(0,6),mx=Math.max(1,...top.map(t=>t.c));
+ const rec=[...L].sort((a,b)=>b.created_at-a.created_at).slice(0,5);
+ $('#main').innerHTML=roleBox()+`<h1 class="t">Хянах самбар</h1><p class="sub">Сайтаар ирсэн оффисын хүсэлтийн товч мэдээлэл</p>
+ <div class="g4"><div class="card st"><div class="k">Нийт хүсэлт</div><div class="v">${L.length}</div></div><div class="card st"><div class="k">Шинэ</div><div class="v s">${L.filter(l=>l.status==='new').length}</div></div><div class="card st"><div class="k">Сүүлийн 7 хоногт</div><div class="v">${L.filter(l=>l.created_at>=wk).length}</div></div><div class="card st"><div class="k">Барилга</div><div class="v">${S.buildings.length}</div></div></div>
+ <div class="two"><div class="tbl"><table><thead><tr><th>Сүүлд ирсэн</th><th class="hm">Талбай</th><th>Төлөв</th></tr></thead><tbody>${rec.map(l=>`<tr class="ck" data-id="${esc(l.id)}"><td><b>${esc(lname(l))}</b><div class="mu">${esc(l.phone||l.email||'')} · ${dt(l.created_at)}</div></td><td class="hm">${esc(larea(l))}</td><td>${pill(l.status)}</td></tr>`).join('')||'<tr><td colspan="3" class="mu">Одоогоор бүртгэл алга. Вэбсайтын «Оффисын хүсэлт» цонхыг бөглөж туршаад үзээрэй.</td></tr>'}</tbody></table></div>
+ <div class="card"><b>Хамгийн их сонгогдсон бүс</b><div style="height:14px"></div>${top.map(t=>`<div class="zr"><span>${esc(t.n)}</span><b>${t.c}</b><div class="bar"><i style="width:${t.c/mx*100}%"></i></div></div>`).join('')}</div></div>
+ <div class="card" style="margin-top:14px"><b>Нүүр хуудас</b><div class="fld" style="margin:10px 0 14px;max-width:340px"><label class="lab" for="hvac">«Сул оффисын талбай» тоо</label><input class="in" id="hvac" inputmode="numeric" value="${esc(String(site().vacant??521))}"></div><p class="mu" style="margin:4px 0 12px;font-size:14px">Нүүрний зураг: Улаанбаатарын хотын хөрх зэрэг хэвтээ зураг. Оруулаагүй бол үндсэн зураг харагдана.</p>
+ <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><div style="width:220px;aspect-ratio:16/7;border-radius:10px;overflow:hidden;background:var(--sky1)" id="hthumb"></div><div><input type="file" id="hf" accept="image/*" class="in" style="padding:8px;max-width:300px"><div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" id="hsave">Хадгалах</button><button class="btn ghost sm" id="hrm">Зургийг арилгах</button></div><p class="err" id="herr"></p></div></div></div>`;
+ bindLeads();heroAdmin();
+}
+
+// ---------- leads ----------
+const F={q:'',st:'',z:''};
+function leads(){
+ $('#main').innerHTML=roleBox()+`<div class="top"><div><h1 class="t">Хүсэлтүүд</h1><p class="sub">Сайтын «Оффисын хүсэлт»-ээр ирсэн түрээслэгчид</p></div>${can('leads.export')?'<button class="btn ghost" id="xl">Excel-д хуулах</button>':''}</div>
+ <div class="flt"><input class="in" id="fq" placeholder="Компани, нэр, утас хайх" value="${esc(F.q)}"><select class="in" id="fs"><option value="">Бүх төлөв</option>${Object.entries(STATUS).map(([k,v])=>`<option value="${k}"${F.st===k?' selected':''}>${v}</option>`).join('')}</select><select class="in" id="fz"><option value="">Бүх бүс</option>${S.zones.map(z=>`<option value="${esc(z.id)}"${F.z===z.id?' selected':''}>${esc(z.name)}</option>`).join('')}</select></div><div class="tbl" id="lt"></div>`;
+ const draw=()=>{
+  const q=F.q.toLowerCase();
+  const rows=S.leads.filter(l=>(!F.st||l.status===F.st)&&(!F.z||(l.zones||[]).includes(F.z))&&(!q||[l.company,l.contact_name,l.phone,l.email].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.created_at-a.created_at);
+  $('#lt').innerHTML=`<table><thead><tr><th>Компани / Нэр</th><th class="hm">Утас</th><th class="hm">Талбай</th><th class="hm">Бүс</th><th class="hm">Төсөв, сард</th><th>Төлөв</th><th class="hm">Хариуцагч</th></tr></thead><tbody>${rows.map(l=>`<tr class="ck" data-id="${esc(l.id)}"><td><b>${esc(lname(l))}</b><div class="mu">${esc(l.contact_name||l.email||'')} · ${dt(l.created_at).slice(0,10)}</div></td><td class="hm">${esc(l.phone||l.email)}</td><td class="hm">${esc(larea(l))}</td><td class="hm" style="max-width:220px">${esc((l.zones||[]).map(zname).join(', '))}</td><td class="hm">${lbud(l)}</td><td>${pill(l.status)}</td><td class="hm">${esc(S.staff.find(s=>s.id===l.assigned)?.name||'—')}</td></tr>`).join('')||'<tr><td colspan="7" class="mu">Илэрц алга</td></tr>'}</tbody></table>`;
+  bindLeads();
+  if($('#xl'))$('#xl').onclick=async()=>{const t=[['Огноо','Компани','Нэр','Утас','И-мэйл','Нүүх огноо','Талбай','Бүс','Төсөв','Төлөв','Нэмэлт шаардлага'].join('\t'),...rows.map(l=>[dt(l.created_at),l.company,l.contact_name,l.phone,l.email,l.move_date||'',larea(l),(l.zones||[]).map(zname).join(', '),lbud(l),STATUS[l.status],(l.comment||'').replace(/\s+/g,' ')].join('\t'))].join('\n');try{await navigator.clipboard.writeText(t);toast(`${rows.length} мөр хуулагдлаа. Excel-д Ctrl+V дарж буулгана.`)}catch{toast('Хуулж чадсангүй')}};
+ };
+ let t;$('#fq').oninput=e=>{F.q=e.target.value;clearTimeout(t);t=setTimeout(draw,200)};
+ $('#fs').onchange=e=>{F.st=e.target.value;draw()};$('#fz').onchange=e=>{F.z=e.target.value;draw()};
+ draw();
+}
+function bindLeads(){document.querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>openLead(tr.dataset.id))}
+function openLead(id){
+ const l=S.leads.find(x=>x.id===id);if(!l)return;
+ const a=l.area_m2||AREA_MID[l.area]||100;
+ const mt=S.buildings.filter(b=>(l.zones||[]).includes(b.zone)&&b.price_m2&&(!l.budget_max||b.price_m2*a<=l.budget_max)).sort((x,y)=>y.price_m2-x.price_m2).slice(0,20);
+ const[m,close]=modal(`<button class="x" aria-label="Хаах">×</button><h2>${esc(lname(l))}</h2><div class="mu">${dt(l.created_at)}</div>
+ <dl class="kv"><dt>Нэр, компани</dt><dd>${esc([l.contact_name,l.company].filter(Boolean).join(', ')||'—')}</dd><dt>Утас</dt><dd>${esc(l.phone||'—')}</dd><dt>И-мэйл</dt><dd>${esc(l.email||'—')}</dd><dt>Байршил</dt><dd>${esc((l.zones||[]).map(zname).join(', '))}</dd><dt>Талбай</dt><dd>${esc(larea(l))}</dd><dt>Сарын төсөв</dt><dd>${lbud(l)}</dd><dt>Нүүх огноо</dt><dd>${esc(l.move_date||'—')}</dd><dt>Нэмэлт шаардлага</dt><dd>${esc(l.comment||'—')}</dd></dl>
+ <div class="fld"><label class="lab" for="ls">Төлөв</label><select class="in" id="ls">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}"${k===l.status?' selected':''}>${v}</option>`).join('')}</select></div>
+ <div class="fld"><label class="lab" for="la">Хариуцагч</label><select class="in" id="la"><option value="">—</option>${S.staff.filter(s=>s.active!==false).map(s=>`<option value="${esc(s.id)}"${s.id===l.assigned?' selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
+ <div class="fld"><label class="lab" for="ln">Дотоод тэмдэглэл</label><textarea class="in" id="ln" rows="3">${esc(l.note||'')}</textarea></div>
+ <button class="btn" id="sv">Хадгалах</button> ${can('leads.delete')?'<button class="btn danger" id="dl">Устгах</button>':''}<p class="err" id="me"></p>
+ <h3 style="margin:22px 0 4px">Тохирох барилгууд (${mt.length})</h3><p class="mu" style="margin:0 0 10px;font-size:13px">Сонгосон бүсэд${l.budget_max?`, ${a} м² × м² үнэ нь ${mln(l.budget_max)} сая ₮-д багтах`:''} (зөвхөн админд харагдана)</p>
+ <div class="tbl"><table><tbody>${mt.map(b=>`<tr><td><b>${esc(b.name)}</b><div class="mu">${esc(zname(b.zone))} · ${esc(b.grade||'')}</div></td><td class="num">${money(b.price_m2)}/м²<div class="mu">≈ ${mln(b.price_m2*a)} сая/сар</div></td></tr>`).join('')||'<tr><td class="mu">Тохирох барилга олдсонгүй</td></tr>'}</tbody></table></div>`);
+ m.querySelector('#sv').onclick=async()=>{try{await patch('leads',id,{status:$('#ls').value,assigned:$('#la').value,note:$('#ln').value});toast('Хадгалагдлаа');close()}catch{$('#me').textContent='Хадгалж чадсангүй'}};
+ const d=m.querySelector('#dl');if(d)d.onclick=()=>confirmIn(d,async()=>{await db.collection('leads').doc(id).delete();toast('Устгагдлаа');close()});
+}
+
+// ---------- buildings ----------
+const B={q:'',z:''};
+function buildings(){
+ $('#main').innerHTML=roleBox()+`<div class="top"><div><h1 class="t">Барилгууд</h1><p class="sub">Оффисын барилгын жагсаалт (${S.buildings.length}). Барилга тус бүрийн үнэ зөвхөн энд харагдана, сайтад зөвхөн дундаж үнэ гарна.</p></div>${can('buildings.edit')?'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="ix">Excel файл оруулах</button><button class="btn" id="nb">+ Барилга нэмэх</button></div>':''}</div><div id="impbox"></div>
+ <div class="flt"><input class="in" id="bq" placeholder="Барилгын нэр хайх" value="${esc(B.q)}"><select class="in" id="bz"><option value="">Бүх бүс</option>${S.zones.map(z=>`<option value="${esc(z.id)}"${B.z===z.id?' selected':''}>${esc(z.name)}</option>`).join('')}</select></div><div class="tbl" id="bt"></div>`;
+ const zs=Object.fromEntries(S.zones.map((z,i)=>[z.id,i]));
+ const draw=()=>{const q=B.q.toLowerCase();const rows=S.buildings.filter(b=>(!B.z||b.zone===B.z)&&(!q||b.name.toLowerCase().includes(q))).sort((a,b)=>(zs[a.zone]??99)-(zs[b.zone]??99)||(a.no||0)-(b.no||0));
+  $('#bt').innerHTML=`<table><thead><tr><th>Барилгын нэр</th><th>Зэрэглэл</th><th class="num">Үнэ м²</th><th class="hm">Бүс</th></tr></thead><tbody>${rows.map(b=>`<tr class="ck" data-b="${esc(b.id)}"><td><b>${esc(b.name)}</b><div class="mu" style="display:none"></div></td><td>${esc(b.grade||'—')}</td><td class="num">${money(b.price_m2)}</td><td class="hm">${esc(zname(b.zone)||'—')}</td></tr>`).join('')||'<tr><td colspan="4" class="mu">Илэрц алга</td></tr>'}</tbody></table>`;
+  if(can('buildings.edit'))document.querySelectorAll('[data-b]').forEach(tr=>tr.onclick=()=>editB(S.buildings.find(b=>b.id===tr.dataset.b)))};
+ let t;$('#bq').oninput=e=>{B.q=e.target.value;clearTimeout(t);t=setTimeout(draw,200)};$('#bz').onchange=e=>{B.z=e.target.value;draw()};
+ if($('#nb'))$('#nb').onclick=()=>editB({});if($('#ix'))$('#ix').onclick=importUI;draw();
+}
+function editB(b){
+ const[m,close]=modal(`<button class="x" aria-label="Хаах">×</button><h2>${b.id?'Барилга засах':'Барилга нэмэх'}</h2><div style="height:18px"></div>
+ <div class="fld"><label class="lab" for="b1">Барилгын нэр</label><input class="in" id="b1" value="${esc(b.name||'')}"></div>
+ <div class="fld"><label class="lab" for="b2">Үнэ м² (₮)</label><input class="in" id="b2" type="number" inputmode="numeric" value="${esc(b.price_m2??'')}"></div>
+ <div class="fld"><label class="lab" for="b3">Зэрэглэл</label><select class="in" id="b3"><option value="">—</option>${GRADES.map(g=>`<option${g===b.grade?' selected':''}>${g}</option>`).join('')}</select></div>
+ <div class="fld"><label class="lab" for="b4">Бүс</label><select class="in" id="b4"><option value="">—</option>${S.zones.map(z=>`<option value="${esc(z.id)}"${z.id===b.zone?' selected':''}>${esc(z.name)}</option>`).join('')}</select></div>
+ <button class="btn" id="bs">Хадгалах</button> ${b.id?'<button class="btn danger" id="bd">Устгах</button>':''}<p class="err" id="be"></p>`);
+ m.querySelector('#bs').onclick=async()=>{const d={name:$('#b1').value.trim(),price_m2:$('#b2').value?Math.round(+$('#b2').value):null,grade:$('#b3').value,zone:$('#b4').value,no:b.no||Date.now()};if(!d.name){$('#be').textContent='Нэр оруулна уу';return}try{await save('buildings',b.id||newId('b'),d);toast('Хадгалагдлаа');close()}catch{$('#be').textContent='Хадгалж чадсангүй'}};
+ const d=m.querySelector('#bd');if(d)d.onclick=()=>confirmIn(d,async()=>{await db.collection('buildings').doc(b.id).delete();close()});
+}
+
+// ---------- zones ----------
+function zones(){
+ const tot=S.buildings.length||1;
+ const st=z=>{const bs=S.buildings.filter(b=>b.zone===z.id),pr=bs.filter(b=>b.price_m2);return{n:bs.length,avg:pr.length?Math.round(pr.reduce((s,b)=>s+b.price_m2,0)/pr.length):null,l:S.leads.filter(l=>(l.zones||[]).includes(z.id)).length,g:Object.fromEntries(GRADES.map(g=>[g,bs.filter(b=>b.grade===g).length]))}};
+ $('#main').innerHTML=roleBox()+`<div class="top"><div><h1 class="t">Байршлууд</h1><p class="sub">Бүртгэлийн цэсэнд харагдах бүсүүд ба бүс бүрийн тайлан</p></div>${can('zones.edit')?'<button class="btn" id="nz">+ Бүс нэмэх</button>':''}</div>
+ <div class="tbl"><table><thead><tr><th>№</th><th>Бүс</th><th class="num">Барилга</th><th class="num hm">Эзлэх хувь</th><th class="num hm">Дундаж үнэ м²</th>${GRADES.map(g=>`<th class="num hm">${g}</th>`).join('')}<th class="num">Бүртгэл</th>${can('zones.edit')?'<th></th>':''}</tr></thead><tbody>
+ ${S.zones.map((z,i)=>{const s=st(z);return`<tr class="${z.active===false?'off':''}"><td class="mu">${i+1}</td><td><b>${esc(z.name)}</b>${z.active===false?'<div class="mu">Сайтад нуусан</div>':''}</td><td class="num">${s.n}</td><td class="num hm">${(s.n/tot*100).toFixed(1)}%</td><td class="num hm">${money(s.avg)}</td>${GRADES.map(g=>`<td class="num hm">${s.g[g]}</td>`).join('')}<td class="num">${s.l}</td>${can('zones.edit')?`<td><button class="btn ghost sm" data-z="${esc(z.id)}">Засах</button></td>`:''}</tr>`}).join('')}</tbody></table></div>`;
+ if($('#nz'))$('#nz').onclick=()=>editZ({});
+ document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>editZ(S.zones.find(z=>z.id===b.dataset.z)));
+}
+function shrink(f,W=600,H=800,q=.72){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{c=document.createElement('canvas');c.width=W;c.height=H;const r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;c.getContext('2d').drawImage(im,(W-w)/2,(H-h)/2,w,h);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',q))};im.onerror=no;im.src=u})}
+function editZ(z){
+ const[m,close]=modal(`<button class="x" aria-label="Хаах">×</button><h2>${z.id?'Бүс засах':'Бүс нэмэх'}</h2><div style="height:18px"></div>
+ <div class="fld"><label class="lab" for="z1">Бүсийн нэр</label><input class="in" id="z1" value="${esc(z.name||'')}"></div>
+ ${z.id?`<div class="fld"><span class="lab">Нүүр хуудасны зураг (босоо)</span><div style="display:flex;gap:14px;align-items:center"><div class="zthumb" id="zt">${zoneArt(z,S.zones.indexOf(z))}</div><div><input type="file" id="zf" accept="image/*" class="in" style="padding:8px"><button type="button" class="btn ghost sm" id="zx" style="margin-top:8px">Зургийг арилгах</button></div></div><p class="mu" style="font-size:13px">Зураг оруулаагүй бол зурмал барилга харагдана.</p></div>
+ <div class="fld"><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="z2"${z.active!==false?' checked':''} style="width:20px;height:20px"> Сайт дээр харагдана</label></div>`:''}
+ <button class="btn" id="zs">Хадгалах</button><p class="err" id="ze"></p>`);
+ let photo=z.photo||'';
+ const zf=m.querySelector('#zf');if(zf)zf.onchange=async()=>{const f=zf.files[0];if(!f)return;try{photo=await shrink(f);$('#zt').innerHTML=`<img src="${photo}" alt="">`}catch{$('#ze').textContent='Зургийг уншиж чадсангүй'}};
+ const zx=m.querySelector('#zx');if(zx)zx.onclick=()=>{photo='';$('#zt').innerHTML=bsvg(S.zones.indexOf(z))};
+ m.querySelector('#zs').onclick=async()=>{const name=$('#z1').value.trim();if(!name){$('#ze').textContent='Нэр оруулна уу';return}
+  const d={name,sort:z.sort??(Math.max(0,...S.zones.map(x=>x.sort||0))+1),active:z.id?$('#z2').checked:true,photo:z.id?photo:''};
+  try{await save('zones',z.id||newId('z'),d);toast('Хадгалагдлаа');close()}catch{$('#ze').textContent='Хадгалж чадсангүй'}};
+}
+
+// ---------- admins & roles ----------
+function admins(){
+ const r=Object.entries(ROLES);
+ $('#main').innerHTML=roleBox()+`<div class="top"><div><h1 class="t">Админ ба эрх</h1><p class="sub">Админ хэсэгт нэвтрэх хүмүүс ба тэдний эрх</p></div>${can('admins.manage')?'<button class="btn" id="na">+ Админ нэмэх</button>':''}</div>
+ ${asRole==='staff'?'<div class="note">Та одоо «Ажилтан»-ы эрхээр харж байна: админ нэмэх, засах товч харагдахгүй.</div>':''}
+ <div class="tbl" style="margin-bottom:20px"><table><thead><tr><th>Нэр</th><th class="hm">И-мэйл</th><th>Эрх</th><th class="hm">Төлөв</th>${can('admins.manage')?'<th></th>':''}</tr></thead><tbody>
+ ${S.staff.sort((a,b)=>(a.role==='owner'?0:1)-(b.role==='owner'?0:1)||(b.active!==false)-(a.active!==false)).map(a=>`<tr class="${a.active===false?'off':''}"><td><b>${esc(a.name)}</b><div class="mu">${esc(a.phone||'')}</div></td><td class="hm">${esc(a.email)}</td><td><span class="pill r-${a.role==='owner'?'owner':'staff'}">${ROLES[a.role]?.label||'—'}</span></td><td class="hm">${a.active===false?'Хаасан':'Идэвхтэй'}</td>${can('admins.manage')?`<td><button class="btn ghost sm" data-a="${esc(a.id)}">Засах</button></td>`:''}</tr>`).join('')||'<tr><td colspan="5" class="mu">Админ алга</td></tr>'}</tbody></table></div>
+ <div class="card"><b>Эрхийн түвшин</b><p class="mu" style="margin:4px 0 10px;font-size:14px">Ямар эрхтэй хүн юу хийж чадах вэ</p>
+ <div class="perm"><div class="h">Үйлдэл</div>${r.map(([,x])=>`<div class="h c">${x.label}</div>`).join('')}${Object.entries(PERM).map(([p,t])=>`<div>${t}</div>${r.map(([,x])=>`<div class="c">${x.perms.includes(p)?'<span class="yes">✓</span>':'<span class="no">—</span>'}</div>`).join('')}`).join('')}</div></div>`;
+ if($('#na'))$('#na').onclick=()=>editA({});
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>editA(S.staff.find(a=>a.id===b.dataset.a)));
+}
+function editA(a){
+ const[m,close]=modal(`<button class="x" aria-label="Хаах">×</button><h2>${a.id?'Админ засах':'Шинэ админ нэмэх'}</h2><div style="height:18px"></div>
+ <div class="fld"><label class="lab" for="a1">Нэр</label><input class="in" id="a1" value="${esc(a.name||'')}"></div>
+ <div class="fld"><label class="lab" for="a2">И-мэйл (нэвтрэх нэр)</label><input class="in" id="a2" type="email" value="${esc(a.email||'')}"></div>
+ <div class="fld"><label class="lab" for="a3">Утас</label><input class="in" id="a3" value="${esc(a.phone||'')}"></div>
+ <div class="fld"><label class="lab" for="a4">Эрх</label><select class="in" id="a4">${Object.entries(ROLES).map(([k,x])=>`<option value="${k}"${k===(a.role||'staff')?' selected':''}>${x.label}</option>`).join('')}</select></div>
+ ${a.id?`<div class="fld"><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="a5"${a.active!==false?' checked':''} style="width:20px;height:20px"> Идэвхтэй (нэвтэрч чадна)</label></div>`:''}
+ <div class="fld"><label class="lab" for="a6">Нууц үг${a.id?" (солих бол л бичнэ)":" (8+ тэмдэгт)"}</label><input class="in" id="a6" type="password" autocomplete="new-password"></div>
+ <button class="btn" id="as">Хадгалах</button><p class="err" id="ae"></p>`);
+ m.querySelector('#as').onclick=async()=>{
+  const d={name:$('#a1').value.trim(),email:$('#a2').value.trim(),phone:$('#a3').value.trim(),role:$('#a4').value,active:a.id?$('#a5').checked:true};
+  if(!d.name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){$('#ae').textContent='Нэр, и-мэйлээ зөв оруулна уу';return}
+  const pw=$('#a6').value;if(pw||!a.id){if(pw.length<8){$('#ae').textContent='Нууц үг 8-аас дээш тэмдэгт байна';return}d.password=pw}
+  const owners=S.staff.filter(s=>s.role==='owner'&&s.active!==false&&s.id!==a.id).length+(d.role==='owner'&&d.active?1:0);
+  if(!owners){$('#ae').textContent='Дор хаяж нэг идэвхтэй үндсэн админ байх ёстой';return}
+  try{await save('staff',a.id||newId('a'),d);toast('Хадгалагдлаа');close()}catch{$('#ae').textContent='Хадгалж чадсангүй'}};
+}
+
+
+// ---------- lead helpers ----------
+const lname=l=>l.company||l.contact_name||l.phone||l.email||'Нэргүй хүсэлт';
+const larea=l=>l.area_m2?l.area_m2+' м²':(l.area||'—');
+const lbud=l=>!l.budget_max?'—':l.budget_min&&l.budget_min!==l.budget_max?`${mln(l.budget_min)}–${mln(l.budget_max)} сая ₮`:`${mln(l.budget_max)} сая ₮`;
+
+// ---------- public stats (only averages and names leave the admin data) ----------
+function computeStats(){
+ const B=S.buildings,pr=B.filter(b=>b.price_m2>0),avg=a=>a.length?Math.round(a.reduce((s,b)=>s+b.price_m2,0)/a.length/100)*100:null;
+ const zones={};S.zones.forEach(z=>{const zb=B.filter(b=>b.zone===z.id);zones[z.id]={n:zb.length,avg:avg(zb.filter(b=>b.price_m2>0)),grades:Object.fromEntries(GRADES.map(g=>[g,zb.filter(b=>b.grade===g).length]))}});
+ const grades=Object.fromEntries(GRADES.map(g=>{const gb=B.filter(b=>b.grade===g);return[g,{n:gb.length,avg:avg(gb.filter(b=>b.price_m2>0)),names:gb.map(b=>({name:b.name,zone:b.zone||''}))}]}));
+ const edges=[0,40000,60000,80000,100000,Infinity],lab=['40 000 ₮ хүртэл','40–60 мянга','60–80 мянга','80–100 мянга','100 000 ₮-өөс дээш'];
+ const bands=lab.map((l,i)=>({l,n:pr.filter(b=>b.price_m2>=edges[i]&&b.price_m2<edges[i+1]).length}));
+ return{total:B.length,avg:avg(pr),zones,grades,bands};
+}
+let statT=0;
+function syncStats(){
+ if(!isAdmin||!db||!S.buildings.length||!S.zones.length)return;
+ clearTimeout(statT);statT=setTimeout(async()=>{
+  const st=computeStats(),cur=S.pub?{total:S.pub.total,avg:S.pub.avg,zones:S.pub.zones,grades:S.pub.grades,bands:S.pub.bands}:null;
+  if(JSON.stringify(st)===JSON.stringify(cur))return;
+  try{await db.collection('public').doc('stats').set({...st,updated:Date.now()})}catch(e){console.warn('stats',e)}
+ },1500);
+}
+
+// ---------- hero photo (admin) ----------
+function heroAdmin(){
+ const cur=(S.settings||[]).find(x=>x.id==='site')?.hero||'';let ph=cur;
+ const th=()=>{$('#hthumb').innerHTML=okImg(ph)?`<img src="${ph}" alt="" style="width:100%;height:100%;object-fit:cover">`:`<img src="${HERO0}" alt="" style="width:100%;height:100%;object-fit:cover">`};th();
+ $('#hf').onchange=async()=>{const f=$('#hf').files[0];if(!f)return;try{ph=await shrink(f,1600,700,.7);th()}catch{$('#herr').textContent='Зургийг уншиж чадсангүй'}};
+ $('#hrm').onclick=()=>{ph='';th()};
+ $('#hsave').onclick=async()=>{const vc=$('#hvac').value.replace(/\D/g,'');try{const {id,...cur}=site();await db.collection('settings').doc('site').set({...cur,hero:ph,vacant:vc===''?521:+vc});toast('Хадгалагдлаа')}catch{$('#herr').textContent='Хадгалж чадсангүй (зураг хэт том байж магадгүй)'}};
+}
+
+// ---------- Excel import (admin) ----------
+function loadXLSX(){return window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=no;document.head.append(s)})}
+function importUI(){
+ $('#impbox').innerHTML=`<div class="card" style="margin-bottom:16px"><b>Excel файлаас барилгын жагсаалт оруулах</b><p class="mu" style="font-size:14px;margin:4px 0 12px">«Барилгууд» хуудастай файл: Барилгын нэр, Үнэ м.кв, Зэрэглэл, Бүс баганатай. Оруулсан жагсаалт одоогийнхыг бүхэлд нь солино. Файл нийтэд харагдахгүй.</p>
+ <input type="file" id="xf" accept=".xlsx,.xls" class="in" style="padding:8px;max-width:360px"><div id="xres" style="margin-top:12px"></div></div>`;
+ $('#xf').onchange=async()=>{
+  const f=$('#xf').files[0];if(!f)return;$('#xres').innerHTML='<p class="mu">Уншиж байна…</p>';
+  try{
+   const X=await loadXLSX(),wb=X.read(await f.arrayBuffer());
+   const ws=wb.Sheets['Барилгууд']||wb.Sheets[wb.SheetNames[0]],rows=X.utils.sheet_to_json(ws,{header:1,defval:''});
+   const hi=rows.findIndex(r=>r.some(c=>/барилгын нэр/i.test(String(c))));if(hi<0)throw new Error('«Барилгын нэр» гарчигтай мөр олдсонгүй');
+   const H=rows[hi].map(c=>String(c).trim().toLowerCase()),col=re=>H.findIndex(h=>re.test(h));
+   const cN=col(/барилгын нэр/),cP=col(/үнэ/),cG=col(/зэрэглэл/),cZ=col(/^бүс/);
+   const zid=Object.fromEntries(S.zones.map(z=>[z.name.trim().toLowerCase(),z.id]));const unk=new Set();
+   const list=rows.slice(hi+1).filter(r=>String(r[cN]).trim()&&!/^жишээ/i.test(String(r[0]))).map((r,i)=>{const zn=String(r[cZ]??'').trim(),z=zid[zn.toLowerCase()]||'';if(zn&&!z)unk.add(zn);const g=String(r[cG]??'').trim().toUpperCase();const p=Math.round(Number(String(r[cP]).replace(/[^\d.]/g,'')))||null;return{name:String(r[cN]).trim(),price_m2:p,grade:GRADES.includes(g)?g:'',zone:z,no:i+1}});
+   if(!list.length)throw new Error('Барилга олдсонгүй');
+   $('#xres').innerHTML=`<p><b>${list.length}</b> барилга олдлоо. Үнэтэй: ${list.filter(b=>b.price_m2).length}, бүстэй: ${list.filter(b=>b.zone).length}.</p>${unk.size?`<p class="err">Бүсийн жагсаалтад байхгүй бүс: ${esc([...unk].join(', '))}. Эдгээр барилга бүсгүй орно.</p>`:''}<button class="btn" id="xgo">Одоогийн ${S.buildings.length} барилгыг солих</button>`;
+   $('#xgo').onclick=async()=>{
+    $('#xgo').disabled=true;const old=S.buildings.map(b=>b.id),keep=new Set();let k=0;
+    for(const b of list){const id='b'+String(b.no).padStart(3,'0');keep.add(id);await db.collection('buildings').doc(id).set(b);if(++k%10===0)$('#xgo').textContent=`Хадгалж байна ${k}/${list.length}`}
+    for(const id of old)if(!keep.has(id))await db.collection('buildings').doc(id).delete();
+    toast(list.length+' барилга орлоо');$('#impbox').innerHTML='';
+   };
+  }catch(e){$('#xres').innerHTML=`<p class="err">${esc(e.message||'Файлыг уншиж чадсангүй')}</p>`}
+ };
+}
+
+// ---------- news (admin) ----------
+function news(){
+ const L=[...(S.news||[])].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ $('#main').innerHTML=roleBox()+`<div class="top"><div><h1 class="t">Мэдээ</h1><p class="sub">Сайтын «Мэдээлэл» хэсэгт гарна. Гарчиг, товч агуулгаа бичээд «Нийтлэх» дарахад л болно.</p></div></div>
+ <div class="card" style="margin-bottom:16px"><b>Шинэ мэдээ</b><div style="height:10px"></div>
+ <div class="fld"><input class="in" id="q1" placeholder="Гарчиг" aria-label="Гарчиг"></div>
+ <div class="fld"><textarea class="in" id="q2" rows="3" placeholder="Товч агуулга (2–3 өгүүлбэр)" aria-label="Товч агуулга"></textarea></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px" id="q3" role="radiogroup" aria-label="Ангилал">${['domestic','global','city'].map((k,i)=>`<button type="button" class="btn ${i?'ghost':''} sm" data-c="${k}" aria-pressed="${!i}">${NCAT[k]}</button>`).join('')}</div>
+ <details style="margin-bottom:10px"><summary class="mu" style="cursor:pointer;min-height:36px">Эх сурвалж, холбоос, огноо (заавал биш)</summary><div class="g4" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px"><input class="in" id="q4" placeholder="Эх сурвалж" aria-label="Эх сурвалж"><input class="in" id="q5" placeholder="https://…" aria-label="Холбоос"><input class="in" id="q6" type="date" value="${today}" aria-label="Огноо"></div></details>
+ <button class="btn" id="qpub">Нийтлэх</button><p class="err" id="qe"></p></div>
+ <div class="tbl"><table><thead><tr><th>Огноо</th><th>Гарчиг</th><th class="hm">Ангилал</th><th>Сайтад</th><th></th></tr></thead><tbody>${L.map(n=>`<tr class="${n.published===false?'off':''}"><td class="num" style="text-align:left;white-space:nowrap">${esc(n.date)}</td><td><b>${esc(n.title)}</b><div class="mu" style="font-size:13px">${esc(n.source||'')}</div></td><td class="hm">${NCAT[n.cat]||''}</td><td><button class="btn ${n.published===false?'ghost':''} sm" data-tg="${esc(n.id)}">${n.published===false?'Нуусан':'Харагдана'}</button></td><td><button class="btn ghost sm" data-ed="${esc(n.id)}">Засах</button></td></tr>`).join('')||'<tr><td colspan="5" class="mu">Мэдээ алга</td></tr>'}</tbody></table></div>`;
+ let cat='domestic';
+ $('#q3').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;$('#q3').querySelectorAll('[data-c]').forEach(x=>{const on=x===b;x.classList.toggle('ghost',!on);x.setAttribute('aria-pressed',on)})};
+ $('#qpub').onclick=async()=>{const d={title:$('#q1').value.trim(),summary:$('#q2').value.trim(),cat,date:$('#q6').value||today,source:$('#q4').value.trim()||'iOffice.mn',url:$('#q5').value.trim(),published:true};
+  if(!d.title){$('#qe').textContent='Гарчиг бичнэ үү';return}if(d.url&&!/^https:\/\//.test(d.url)){$('#qe').textContent='Холбоос https:// -ээр эхэлнэ';return}
+  $('#qpub').disabled=true;try{await db.collection('news').doc(newId('n')).set(d);toast('Нийтэллээ')}catch{$('#qe').textContent='Хадгалж чадсангүй';$('#qpub').disabled=false}};
+ document.querySelectorAll('[data-tg]').forEach(b=>b.onclick=async()=>{const n=S.news.find(x=>x.id===b.dataset.tg);try{await db.collection('news').doc(n.id).update({published:n.published===false});toast(n.published===false?'Сайтад харагдана':'Нууслаа')}catch{toast('Өөрчилж чадсангүй')}});
+ document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>editN(S.news.find(n=>n.id===b.dataset.ed)));
+}
+function editN(n){
+ const[m,close]=modal(`<button class="x" aria-label="Хаах">×</button><h2>${n.id?'Мэдээ засах':'Мэдээ нэмэх'}</h2><div style="height:16px"></div>
+ <div class="fld"><label class="lab" for="n1">Гарчиг</label><input class="in" id="n1" value="${esc(n.title||'')}"></div>
+ <div class="fld"><label class="lab" for="n2">Товч агуулга</label><textarea class="in" id="n2" rows="4">${esc(n.summary||'')}</textarea></div>
+ <div class="fld"><label class="lab" for="n3">Ангилал</label><select class="in" id="n3">${['domestic','global','city'].map(k=>`<option value="${k}"${k===n.cat?' selected':''}>${NCAT[k]}</option>`).join('')}</select></div>
+ <div class="fld"><label class="lab" for="n4">Огноо</label><input class="in" id="n4" type="date" value="${esc(n.date||'')}"></div>
+ <div class="fld"><label class="lab" for="n5">Эх сурвалж</label><input class="in" id="n5" value="${esc(n.source||'')}"></div>
+ <div class="fld"><label class="lab" for="n6">Холбоос (https://…)</label><input class="in" id="n6" value="${esc(n.url||'')}"></div>
+ <div class="fld"><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="n7"${n.published!==false?' checked':''} style="width:20px;height:20px"> Сайтад нийтлэх</label></div>
+ <button class="btn" id="ns">Хадгалах</button> ${n.id?'<button class="btn danger" id="nd">Устгах</button>':''}<p class="err" id="ne"></p>`);
+ m.querySelector('#ns').onclick=async()=>{const d={title:$('#n1').value.trim(),summary:$('#n2').value.trim(),cat:$('#n3').value,date:$('#n4').value,source:$('#n5').value.trim(),url:$('#n6').value.trim(),published:$('#n7').checked};
+  if(!d.title){$('#ne').textContent='Гарчиг оруулна уу';return}if(d.url&&!/^https:\/\//.test(d.url)){$('#ne').textContent='Холбоос https:// -ээр эхэлнэ';return}
+  try{await db.collection('news').doc(n.id||newId('n')).set(d);toast('Хадгалагдлаа');close()}catch{$('#ne').textContent='Хадгалж чадсангүй'}};
+ const d=m.querySelector('#nd');if(d)d.onclick=()=>confirmIn(d,async()=>{await db.collection('news').doc(n.id).delete();close()});
+}
+
+// ---------- market report (admin) ----------
+function report(){
+ const M=rmeta(),p=S.pub||{},zn=Object.values(p.zones||{}).filter(z=>z.n).length;
+ $('#main').innerHTML=roleBox()+`<div class="top"><div><h1 class="t">Зах зээлийн тайлан</h1><p class="sub">Excel файл оруулахад сайтын «Тайлан» хэсэг автоматаар шинэчлэгдэнэ. Файл болон барилга тус бүрийн үнэ нийтэд харагдахгүй, зөвхөн дундаж үзүүлэлт гарна.</p></div><a class="btn ghost" href="#form" id="rview" style="text-decoration:none">Сайтад харах</a></div>
+ <div class="g4"><div class="card st"><div class="k">Барилга</div><div class="v">${p.total||0}</div></div><div class="card st"><div class="k">Дундаж ₮/м²</div><div class="v">${p.avg?perm2(p.avg):'—'}</div></div><div class="card st"><div class="k">Мэдээлэлтэй бүс</div><div class="v">${zn}/16</div></div><div class="card st"><div class="k">Сүүлд шинэчилсэн</div><div class="v" style="font-size:20px">${p.updated?new Date(p.updated).toLocaleDateString('en-CA'):'—'}</div></div></div>
+ <div class="two"><div class="card"><b>1. Тайлангийн шинэ файл оруулах</b><p class="mu" style="font-size:14px;margin:4px 0 0">Улирал бүр шинэчилсэн Excel файлаа энд оруулна. Бүс, зэрэглэл, үнийн дүн шинжилгээ ба гол дүгнэлт дахин тооцоологдоно.</p><div id="impbox" style="margin-top:12px"></div></div>
+ <div class="card"><b>2. Тайлангийн гарчиг</b><div style="height:10px"></div>
+ <div class="fld"><label class="lab" for="r1">Хугацаа</label><input class="in" id="r1" value="${esc(M.title)}"></div>
+ <div class="fld"><label class="lab" for="r2">Мэдээллийн огноо</label><input class="in" id="r2" value="${esc(M.asof)}"></div>
+ <div class="fld"><label class="lab" for="r3">Товч танилцуулга</label><textarea class="in" id="r3" rows="3">${esc(M.intro)}</textarea></div>
+ <button class="btn" id="rsave">Хадгалах</button><p class="err" id="rerr"></p></div></div>`;
+ if(can('buildings.edit')){importUI();$('#impbox .card').style.cssText='border:0;padding:0;margin:0;box-shadow:none'}else $('#impbox').innerHTML='<p class="mu">Файл оруулах эрх зөвхөн үндсэн админд байна.</p>';
+ $('#rview').onclick=e=>{e.preventDefault();goTo('pr')};
+ $('#rsave').onclick=async()=>{try{await db.collection('settings').doc('report').set({title:$('#r1').value.trim(),asof:$('#r2').value.trim(),intro:$('#r3').value.trim()});toast('Хадгалагдлаа')}catch{$('#rerr').textContent='Хадгалж чадсангүй'}};
+}
+
+
+// ---------- production: admin sign-in ----------
+function loginView(){
+ document.body.classList.add('signedout');
+ $('#main').innerHTML=`<div class="login"><h1 class="t">Админ нэвтрэх</h1><p class="sub">iOffice.mn-ийн удирдлагын хэсэг</p>
+ <form id="lf" novalidate><div class="fld"><label class="lab" for="l1">И-мэйл</label><input class="in" id="l1" type="email" autocomplete="username" required></div>
+ <div class="fld"><label class="lab" for="l2">Нууц үг</label><input class="in" id="l2" type="password" autocomplete="current-password" required></div>
+ <button class="btn" id="lb" style="width:100%">Нэвтрэх</button><p class="err" id="le" role="alert"></p></form>
+ <p class="mu" style="font-size:13px;margin-top:18px"><a href="#form">← Вэбсайт руу буцах</a></p></div>`;
+ $('#lf').onsubmit=async e=>{e.preventDefault();$('#le').textContent='';$('#lb').disabled=true;
+  try{const r=await fetch('/api/auth',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({action:'login',email:$('#l1').value.trim(),password:$('#l2').value})});
+   if(r.ok){location.reload();return}const d=await r.json().catch(()=>({}));$('#le').textContent=d.error||'Нэвтэрч чадсангүй'}
+  catch{$('#le').textContent='Сүлжээний алдаа'}$('#lb').disabled=false};
+ setTimeout(()=>$('#l1')?.focus(),50);
+}
+async function logout(){try{await fetch('/api/auth',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({action:'logout'})})}catch{}location.hash='form';location.reload()}
+(()=>{const me=document.querySelector('.side .me');if(me){me.innerHTML='<div id="who" style="font-size:13px;color:#C9D6E6;margin-bottom:8px"></div><button class="btn ghost sm" id="lo" style="width:100%">Гарах</button>';$('#lo').onclick=logout;setTimeout(async()=>{const m=await window.claude.use('user').then(u=>u.me()).catch(()=>null);if(m?.admin)$('#who').textContent=(m.name||m.email)+' · '+(m.role==='owner'?'Үндсэн админ':'Ажилтан')},300)}})();
+
+// ---------- data ----------
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function save(col,id,data){await db.collection(col).doc(id).set(data)}
+async function patch(col,id,data){await db.collection(col).doc(id).update(data)}
+const inAdmin=()=>!$('#vadmin').classList.contains('hide');
+function listen(col){
+ if(subs[col]||!db)return;
+ subs[col]=db.collection(col).onSnapshot(q=>{
+  const rows=q.docs.map(d=>({id:d.id,...d.data()}));
+  if(col==='public'){S.pub=rows.find(r=>r.id==='stats')||null;renderPublic()}
+  else S[col]=rows;
+  if(col==='zones'){S.zones.sort((a,b)=>(a.sort||0)-(b.sort||0));renderPublic()}
+  if(col==='news')renderNews();
+  if(col==='settings')renderHero();
+  if(col==='buildings'||col==='zones')syncStats();
+  if(isAdmin&&inAdmin()&&!document.querySelector('.modal'))route();
+ },e=>console.warn(col,e));
+}
+
+// ---------- start ----------
+renderGrades();renderNews();route();
+(async()=>{
+ const t=setTimeout(()=>{if(!db)$('#qerr').textContent='Холбогдож чадсангүй. Хуудсаа дахин ачаална уу.'},10000);
+ db=await claude.use('db');user=await claude.use('user');clearTimeout(t);
+ if(!db){$('#zg').innerHTML='<p class="mu">Өгөгдлийн сан холбогдсонгүй (түр хүлээгээд дахин ачаална уу).</p>';return}
+ isAdmin=!!((await user?.canEdit())??false);if(isAdmin){asRole=(await user.role())==='owner'?'owner':'staff';document.body.classList.remove('signedout')}
+ ['zones','public','news','settings'].forEach(listen);
+ if(isAdmin)['buildings','leads','staff'].forEach(listen);
+ route();
+})();
+
+}
+</script>
+</body>
+</html>
